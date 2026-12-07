@@ -24,7 +24,12 @@ Bundesland and period of a name with Bayes' rule.
 
 - **Wikidata notability bias:** Wikidata contains people notable enough to have an entry, so the data
   is skewed towards men and older birth years.
+- **Conditions:** first names are conditioned on gender, period ("vor 1900", then decades from the 1900s
+  to the 2020s) and the 16 Bundesländer; surnames on the Bundesland only; villages on 13 Bundesländer.
 - **Recent years only cover Bayern and NRW:** the newborn statistics come from München, Köln and Bonn.
+  For the 2010s and 2020s there is (almost) no data for the other 14 Bundesländer. For these combinations
+  the model combines what it learned about the Bundesland (from earlier decades) with what it learned
+  about the decade (from Bayern and NRW), so these names are an extrapolation, not observed data.
 - **Name positions differ between sources:** Köln (2019 onwards) and Bonn count first given names only;
   Köln 2010–2018 and München count all given names of a child (first, second, third, ...).
 - **Small counts in München:** for privacy, München publishes "4 oder weniger" (2025: "5 oder weniger")
