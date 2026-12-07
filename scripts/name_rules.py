@@ -9,6 +9,7 @@ name is "foreign".
 """
 import re
 import unicodedata
+import zlib
 
 # Letters, optionally joined by single hyphens, apostrophes or spaces:
 # "Anna-Lena", "D'Angelo", "Groß Kreutz". [^\W\d_] means "any Unicode letter".
@@ -50,3 +51,14 @@ def is_valid_name(name):
         return False
     # Every letter must be a Latin letter: "ß", "ğ", "ș", "ạ" pass; Cyrillic or Greek letters do not.
     return all(unicodedata.name(c, "").startswith("LATIN") for c in name if c.isalpha())
+
+
+def split_of(name):
+    """Deterministic 80/10/10 train/val/test split from a hash of the lowercased name.
+
+    The same name always lands in the same split, also when it occurs in several
+    states or with different capitalization ("Sinning" / "sinning"), so no test
+    name is ever seen in training.
+    """
+    bucket = zlib.crc32(name.lower().encode("utf-8")) % 10
+    return "train" if bucket < 8 else ("val" if bucket == 8 else "test")

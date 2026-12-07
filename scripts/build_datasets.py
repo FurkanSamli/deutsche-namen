@@ -24,13 +24,18 @@ Conditions (bins), chosen from the counts printed by stats.py:
 - Surnames: state only (surnames change little over time).
 - Villages: 13 states (see clean_geonames.py), not handled here.
 
+Train/val/test split by name (hash of the lowercased name, see name_rules.py):
+a name is in exactly one split, so test names are never seen in training.
+
 Outputs:
-  data/processed/first_names.csv  name, gender, period, state, year, source, count
-  data/processed/surnames.csv     name, state, count
+  data/processed/first_names.csv  name, gender, period, state, year, source, count, split
+  data/processed/surnames.csv     name, state, count, split
 """
 from pathlib import Path
 
 import pandas as pd
+
+from name_rules import split_of
 
 PROCESSED = Path("data/processed")
 
@@ -90,6 +95,12 @@ def main():
     print()
     first = apply_threshold(first, first_totals, MIN_FIRST_NAME_COUNT, "first names")
     surnames = apply_threshold(surnames, surname_totals, MIN_SURNAME_COUNT, "surnames")
+
+    for df, label in ((first, "first names"), (surnames, "surnames")):
+        df["split"] = df["name"].map(split_of)
+        assert (df.groupby(df["name"].str.lower())["split"].nunique() == 1).all()
+        shares = df.groupby("split")["name"].nunique() / df["name"].nunique()
+        print(f"{label}: distinct names per split {shares.round(3).to_dict()}")
 
     first.to_csv(PROCESSED / "first_names.csv", index=False)
     surnames.to_csv(PROCESSED / "surnames.csv", index=False)

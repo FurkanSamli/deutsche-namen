@@ -20,12 +20,11 @@ Decisions (based on the counts in data/raw/geonames/DE.txt):
 
 Output: data/processed/villages.csv with columns name, state, split
 """
-import zlib
 from pathlib import Path
 
 import pandas as pd
 
-from name_rules import is_valid_name, normalize
+from name_rules import is_valid_name, normalize, split_of
 
 IN_PATH = Path("data/raw/geonames/DE.txt")
 OUT_PATH = Path("data/processed/villages.csv")
@@ -61,11 +60,6 @@ DROP_CODES = {"PPLH", "PPLQ", "PPLW", "PPLCH"}
 DROP_FIRST_WORDS = {"Am", "An", "Auf", "Im", "In", "Siedlung", "Kolonie", "Bahnhof", "Ausbau", "Hof"}
 
 
-def split_of(name):
-    """Deterministic 80/10/10 split from a hash of the name (same name -> same split)."""
-    bucket = zlib.crc32(name.encode("utf-8")) % 10
-    return "train" if bucket < 8 else ("val" if bucket == 8 else "test")
-
 
 def main():
     # quoting=3 (QUOTE_NONE): the file is tab-separated and quotes are part of some names.
@@ -90,8 +84,8 @@ def main():
     villages.to_csv(OUT_PATH, index=False)
     print(f"{len(villages)} unique (name, state) pairs, {villages['name'].nunique()} distinct names")
     print(villages["split"].value_counts(normalize=True).round(3).to_dict())
-    # Sanity check: no name may appear in more than one split.
-    assert (villages.groupby("name")["split"].nunique() == 1).all()
+    # Sanity check: no name (ignoring case) may appear in more than one split.
+    assert (villages.groupby(villages["name"].str.lower())["split"].nunique() == 1).all()
 
 
 if __name__ == "__main__":
