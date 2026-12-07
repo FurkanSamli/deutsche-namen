@@ -1,9 +1,56 @@
-"""Character vocabulary and encoding, as in makemore.
+"""Load a task and encode names as characters, as in makemore.
 
-Names are lowercased before they get here. Index 0 is the special token "."
-that marks both the start and the end of a name, so a model can learn which
-characters names start and end with.
+Names are lowercased. Index 0 is the special token "." that marks both the
+start and the end of a name, so a model can learn which characters names
+start and end with.
 """
+from pathlib import Path
+
+import pandas as pd
+
+PROCESSED = Path(__file__).resolve().parent.parent / "data" / "processed"
+
+# Condition columns and the column used as training weight, per task
+# (see scripts/build_datasets.py and scripts/clean_geonames.py).
+TASKS = {
+    "first_names": {"conditions": ["gender", "period", "state"], "weight": "weight"},
+    "surnames": {"conditions": ["state"], "weight": "count"},
+    "villages": {"conditions": ["state"], "weight": None},  # every (name, state) counts once
+}
+
+
+def to_lower(name):
+    """Lowercase; Turkish 'İ' becomes 'i' (plain .lower() would give 'i' + a combining dot)."""
+    return name.replace("İ", "i").lower()
+
+
+def load_task(task):
+    """Load one task and turn conditions into integer indices.
+
+    Returns
+      data        DataFrame with columns name, <condition columns as integers>, weight, split
+      stoi, itos  character vocabulary, built from the names of all splits
+                  (only the set of characters is shared, not the names)
+      cond_vocab  {condition column: {value: index}}, e.g. {"gender": {"f": 0, "m": 1}}
+    """
+    spec = TASKS[task]
+    conds = spec["conditions"]
+    # keep_default_na=False: otherwise pandas would read a name like "None" as a missing value.
+    df = pd.read_csv(PROCESSED / f"{task}.csv", dtype=str, keep_default_na=False)
+    df["name"] = df["name"].map(to_lower)
+    df["weight"] = df[spec["weight"]].astype(float) if spec["weight"] else 1.0
+
+    # Merge rows with the same (name, conditions); first names have one row per year and source.
+    data = df.groupby(["name", *conds, "split"], as_index=False)["weight"].sum()
+    # The split is a hash of the lowercased name, so a name can never be in two splits.
+    assert (data.groupby("name")["split"].nunique() == 1).all()
+
+    cond_vocab = {c: {value: i for i, value in enumerate(sorted(data[c].unique()))} for c in conds}
+    for c in conds:
+        data[c] = data[c].map(cond_vocab[c])
+
+    stoi, itos = build_vocab(data["name"].unique())
+    return data, stoi, itos, cond_vocab
 
 
 def build_vocab(names):
