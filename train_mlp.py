@@ -36,7 +36,7 @@ TRAIN_EVAL_SIZE = 60_000 # fixed train subset (about the size of val) for the tr
 DEFAULT_REG = (256, 0.01)  # (n_hidden, weight_decay); 0.01 is the AdamW default
 # First names overfit (unweighted NLL train 1.66 vs val 2.29; surnames and villages ~0.08 gap),
 # so only they get a small regularization grid at the chosen block_size.
-REG_GRID = {"first_names": [(256, 0.01), (256, 0.1), (128, 0.01), (128, 0.1)]}
+REG_GRID = {"first_names": [(256, 0.01), (256, 0.1), (256, 0.3), (128, 0.01), (128, 0.1)]}
 SPLITS = ("train", "val", "test")
 RESULTS, CHECKPOINTS = Path("results"), Path("checkpoints")
 
@@ -52,7 +52,7 @@ def train(datasets, vocab_size, cond_sizes, block_size, n_hidden=256, weight_dec
     model = ConditionalMLP(vocab_size, cond_sizes, block_size, n_hidden=n_hidden)
     # AdamW weight decay shrinks every weight by lr * weight_decay per step (decoupled from Adam).
     optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=weight_decay)
-    # With a constant lr the val NLL jumps by +-0.04 between evaluations (KARARLAR 2.14);
+    # With a constant lr the val NLL jumped by +-0.04 between evaluations (measured);
     # lowering it at a plateau makes the weights settle. patience=4: lower on the 5th bad evaluation.
     # threshold=1e-4 (the default, written out): the scheduler counts only improvements of more
     # than 0.01% as better, while best_val below takes any improvement. So the best weights can
@@ -66,8 +66,9 @@ def train(datasets, vocab_size, cond_sizes, block_size, n_hidden=256, weight_dec
     best_val, best_step, best_state, drop_step, curve = float("inf"), 0, None, None, []
     for step in range(MAX_STEPS):
         if step % CHUNK_STEPS == 0:
-            # Batches are drawn with probability proportional to the weights (KARARLAR 2.9),
-            # so the loss below needs no weights. One multinomial call per 1000 steps (2.13).
+            # Batches are drawn with probability proportional to the weights, so the loss below
+            # needs no weights (same expected gradient as a weighted loss, much lower variance).
+            # One multinomial call per 1000 steps: a call per step would cost 0.55 ms each.
             batches = torch.multinomial(W, CHUNK_STEPS * BATCH_SIZE, replacement=True).view(CHUNK_STEPS, BATCH_SIZE)
         ix = batches[step % CHUNK_STEPS]
         loss = F.cross_entropy(model(X[ix], C[ix]), Y[ix])
