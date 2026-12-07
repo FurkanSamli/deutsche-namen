@@ -19,6 +19,7 @@ Bundesland and period of a name with Bayes' rule.
 | [Standesamt Stadt Köln](https://ckan.open.nrw.de/dataset/vornamen-2019-2022-k) (via open.nrw) | First names of newborns in Köln, 2010–2023, with counts | [dl-de/zero-2-0](https://www.govdata.de/dl-de/zero-2-0) |
 | [Bundesstadt Bonn](https://opendata.bonn.de) (via open.nrw) | First names of newborns in Bonn, 2021–2025, with counts | CC0 |
 | [GeoNames](https://www.geonames.org) | Populated places in Germany with their Bundesland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Statistisches Bundesamt (Destatis)](https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/02-bundeslaender.html) | Population of the 16 Bundesländer on 31.12.2024 (based on Zensus 2022), the prior of the reverse inference ([`data/population.csv`](data/population.csv)) | Reproduction permitted with source attribution: © Statistisches Bundesamt (Destatis), 2025 |
 
 ### Notes and limitations
 
