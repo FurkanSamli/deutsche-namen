@@ -47,6 +47,14 @@ Bundesland and period of a name with Bayes' rule.
   there, often with short, repeated names like "Ried", "Moos" or "Au". Repeated names are counted once
   per state, but this still raises Bayern's share, including its prior in the reverse inference.
 
+## Results (work in progress)
+
+**Human evaluation of new village names.** 50 random generated village names that occur nowhere in the
+data (temperature 1) were rated as plausible or not by a single rater (the author), with 5 hidden real
+village names as controls. 36 of the 50 generated names (72%, standard error 6 points) and 4 of the 5 real
+names were rated plausible. At temperature 1, 10.5% of the generated village names are real names from the
+data, so about 75% of all generated village names are plausible (0.105 + 0.895 × 0.72).
+
 ## Reproduce
 
 ```bash
@@ -54,6 +62,7 @@ pip install -r requirements.txt
 python scripts/fetch_wikidata.py && python scripts/fetch_cities.py && python scripts/fetch_geonames.py
 python scripts/clean_cities.py && python scripts/clean_geonames.py && python scripts/clean_wikidata.py
 python scripts/build_datasets.py && python scripts/stats.py
+python train_bigram.py && python train_mlp.py && python eval_samples.py
 ```
 
 [`notebooks/explore.ipynb`](notebooks/explore.ipynb) walks through the processed data step by step.

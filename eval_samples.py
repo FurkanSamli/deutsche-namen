@@ -14,7 +14,9 @@ Writes
                                   share of samples that occur only in the city data (2010-2025)
   results/novel_examples.csv      40 samples per task that occur nowhere in the data (T = 1)
   results/human_eval.csv          50 other such samples per task with an empty "plausible" column,
-                                  rated by hand (1 = plausible name, 0 = not); never overwritten
+                                  rated by hand (1 = plausible name, 0 = not); never overwritten.
+                                  Only the villages were rated (the other rows were removed); the 5 real
+                                  names mixed in as controls are in results/human_eval_controls.csv
 
 Run from the project root: python eval_samples.py
 """
