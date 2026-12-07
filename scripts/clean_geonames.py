@@ -10,14 +10,22 @@ Decisions (based on the counts in data/raw/geonames/DE.txt):
 - Drop two-word names that describe a location rather than name a village
   ("Am Berg", "Siedlung Nord", "Bahnhof ...").
 - Drop names with digits, brackets, dots, commas or slashes.
+- Merge the city states into the surrounding state (Berlin -> Brandenburg,
+  Bremen -> Niedersachsen, Hamburg -> Schleswig-Holstein): their "villages"
+  are city districts, and there are only ~100-250 per city state.
+  (Person names keep the city states as separate states.)
 - Deduplicate (name, state): many states have several places called "Neudorf".
-  Keeping duplicates would put the same name into train and test.
+- Split train/val/test by *name*, not by row: a name that occurs in several
+  states always lands in the same split, so no test name is seen in training.
 
-Output: data/processed/villages.csv with columns name, state
+Output: data/processed/villages.csv with columns name, state, split
 """
+import zlib
 from pathlib import Path
 
 import pandas as pd
+
+from name_rules import is_valid_name, normalize
 
 IN_PATH = Path("data/raw/geonames/DE.txt")
 OUT_PATH = Path("data/processed/villages.csv")
@@ -47,13 +55,16 @@ COLUMNS = ["geonameid", "name", "asciiname", "alternatenames", "latitude", "long
            "feature_class", "feature_code", "country_code", "cc2", "admin1", "admin2",
            "admin3", "admin4", "population", "elevation", "dem", "timezone", "modified"]
 
+VILLAGE_MERGE = {"Berlin": "Brandenburg", "Bremen": "Niedersachsen", "Hamburg": "Schleswig-Holstein"}
+
 DROP_CODES = {"PPLH", "PPLQ", "PPLW", "PPLCH"}
 DROP_FIRST_WORDS = {"Am", "An", "Auf", "Im", "In", "Siedlung", "Kolonie", "Bahnhof", "Ausbau", "Hof"}
 
-# Same letters as for person names (see clean_cities.py), plus at most one space.
-LETTER = "A-Za-zÀ-ÖØ-öø-ÿĀ-ž"
-WORD = rf"[{LETTER}]+(?:-[{LETTER}]+)*"
-VALID_VILLAGE = rf"{WORD}(?: {WORD})?"
+
+def split_of(name):
+    """Deterministic 80/10/10 split from a hash of the name (same name -> same split)."""
+    bucket = zlib.crc32(name.encode("utf-8")) % 10
+    return "train" if bucket < 8 else ("val" if bucket == 8 else "test")
 
 
 def main():
@@ -63,19 +74,24 @@ def main():
     df = df[df["admin1"].isin(STATES)]  # one row has no admin1 code
     print(f"populated places: {len(df)}")
 
-    names = df["name"].str.strip()
-    valid = names.str.fullmatch(VALID_VILLAGE)
+    names = df["name"].map(normalize)
+    valid = names.map(is_valid_name) & (names.str.count(" ") <= 1)
     descriptive = names.str.split().str[0].isin(DROP_FIRST_WORDS) & names.str.contains(" ")
     keep = valid & ~descriptive
     print(f"dropped {(~valid).sum()} invalid (3+ words, digits, brackets, ...), "
           f"{(valid & descriptive).sum()} descriptive two-word names")
 
     villages = pd.DataFrame({"name": names[keep], "state": df.loc[keep, "admin1"].map(STATES)})
+    villages["state"] = villages["state"].replace(VILLAGE_MERGE)
     villages = villages.drop_duplicates().sort_values(["state", "name"])
+    villages["split"] = villages["name"].map(split_of)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     villages.to_csv(OUT_PATH, index=False)
     print(f"{len(villages)} unique (name, state) pairs, {villages['name'].nunique()} distinct names")
+    print(villages["split"].value_counts(normalize=True).round(3).to_dict())
+    # Sanity check: no name may appear in more than one split.
+    assert (villages.groupby("name")["split"].nunique() == 1).all()
 
 
 if __name__ == "__main__":
