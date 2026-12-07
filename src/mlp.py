@@ -93,6 +93,22 @@ def sample(model, itos, cond, n, temperature=1.0, generator=None, max_len=50):
     return ["".join(itos[ix] for ix in row).split(".")[0] for row in out.tolist()]
 
 
+def load_checkpoint(path):
+    """A model saved by train_mlp.py -> (model, itos, checkpoint dict with settings and vocabularies)."""
+    ckpt = torch.load(path)
+    model = ConditionalMLP(len(ckpt["stoi"]), ckpt["cond_sizes"], ckpt["block_size"], n_hidden=ckpt["n_hidden"])
+    model.load_state_dict(ckpt["state_dict"])
+    itos = {i: ch for ch, i in ckpt["stoi"].items()}
+    return model, itos, ckpt
+
+
+@torch.no_grad()
+def char_nll(model, X, C, Y, chunk=50_000):
+    """Negative log-likelihood of every example (one value per predicted character)."""
+    return torch.cat([F.cross_entropy(model(X[i:i + chunk], C[i:i + chunk]), Y[i:i + chunk], reduction="none")
+                      for i in range(0, len(Y), chunk)])
+
+
 @torch.no_grad()
 def evaluate(model, X, C, Y, W, weighted=True, chunk=50_000):
     """Average negative log-likelihood per predicted character, like nll() in src/bigram.py.

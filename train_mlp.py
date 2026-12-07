@@ -9,6 +9,7 @@ Writes
   results/mlp_curves.csv   train and val NLL every EVAL_EVERY steps, for the notebook
   results/mlp_regularization.csv  train and val NLL of every REG_GRID setting (no test)
   checkpoints/<task>.pt    the chosen conditional model (checkpoints/ is not committed)
+  checkpoints/<task>_unconditional.pt  the ablation model without conditions
 The website model is trained later on all splits with the chosen settings (see the export step).
 
 Run from the project root: python train_mlp.py
@@ -156,6 +157,9 @@ def main():
         rows.append(results_row(task, "MLP conditional", settings, steps, model, datasets))
         torch.save({"state_dict": model.state_dict(), **settings, "cond_sizes": cond_sizes,
                     "stoi": stoi, "cond_vocab": cond_vocab, **steps}, CHECKPOINTS / f"{task}.pt")
+        # the ablation model too, for the NLL breakdown per condition in eval_detail.py
+        torch.save({"state_dict": plain.state_dict(), **settings, "cond_sizes": [],
+                    "stoi": stoi, "cond_vocab": cond_vocab, **plain_steps}, CHECKPOINTS / f"{task}_unconditional.pt")
         print(f"  chosen block_size {block_size} ({time.time() - t0:.0f} s)")
 
     table = pd.DataFrame(rows)

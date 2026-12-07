@@ -60,6 +60,35 @@ def bigram_probs(N, k):
     return P
 
 
+def interpolate(N, U, k, k_uncond, lam):
+    """lam * P_cell + (1 - lam) * P_unconditional: the interpolated bigram of train_bigram.py.
+
+    N: per-cell counts, U: unconditional (V, V) counts; each part has its own add-k.
+    """
+    return lam * bigram_probs(N, k) + (1 - lam) * bigram_probs(U, k_uncond).expand_as(N)
+
+
+@torch.no_grad()
+def sample(P, itos, n, generator=None, max_len=50):
+    """Generate n names from one cell's (V, V) table, as in makemore part 1 (batched).
+
+    Start with "." (index 0), draw the next character from the row of the current one,
+    stop at ".". Returns a list of n strings without the end "."; a name of length
+    max_len was cut off.
+    """
+    ix = torch.zeros(n, dtype=torch.long)
+    out = torch.zeros(n, max_len, dtype=torch.long)
+    done = torch.zeros(n, dtype=torch.bool)
+    for t in range(max_len):
+        ix = torch.multinomial(P[ix], num_samples=1, generator=generator).squeeze(1)
+        ix[done] = 0
+        out[:, t] = ix
+        done |= ix == 0
+        if done.all():
+            break
+    return ["".join(itos[i] for i in row).split(".")[0] for row in out.tolist()]
+
+
 def nll(P, pairs, weighted=True):
     """Average negative log-likelihood per predicted character (the end "." included).
 

@@ -26,7 +26,7 @@ import pandas as pd
 import torch
 
 from src.dataset import PROCESSED, TASKS, load_task, to_lower
-from src.mlp import ConditionalMLP, sample
+from src.mlp import load_checkpoint, sample
 
 TEMPERATURES = [0.5, 1.0, 1.2]
 SAMPLES_PER_CELL = {"first_names": 20, "surnames": 440, "villages": 540}
@@ -46,10 +46,7 @@ GROUPS = ["in train", "only in val/test", "nowhere"]
 
 def load_model(task):
     """The conditional MLP saved by train_mlp.py, with its character and condition vocabularies."""
-    ckpt = torch.load(CHECKPOINTS / f"{task}.pt")
-    model = ConditionalMLP(len(ckpt["stoi"]), ckpt["cond_sizes"], ckpt["block_size"], n_hidden=ckpt["n_hidden"])
-    model.load_state_dict(ckpt["state_dict"])
-    itos = {i: ch for ch, i in ckpt["stoi"].items()}
+    model, itos, ckpt = load_checkpoint(CHECKPOINTS / f"{task}.pt")
     return model, itos, ckpt["cond_vocab"]
 
 

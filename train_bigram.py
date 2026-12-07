@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.bigram import bigram_probs, count_bigrams, nll, pairs_of
+from src.bigram import bigram_probs, count_bigrams, interpolate, nll, pairs_of
 from src.dataset import TASKS, load_task
 
 K_GRID = [0.001, 0.01, 0.1, 0.5, 1, 2]
@@ -50,7 +50,7 @@ def run(task):
 
     # 3. Interpolation of the two; the unconditional part keeps its best k.
     def P_mix(k, lam):
-        return lam * P_cell(k) + (1 - lam) * P_unconditional(k_u)
+        return interpolate(N, U, k, k_u, lam)
 
     settings = [(k, lam) for k in K_GRID for lam in LAMBDA_GRID]
     val_mix = {s: nll(P_mix(*s), pairs["val"]) for s in settings}
