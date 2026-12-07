@@ -1,0 +1,13 @@
+task,subset,T,samples,in train,only in val/test,nowhere
+first_names,all cells,0.5000,7060,0.9016,0.0187,0.0797
+first_names,1900er-1990er,0.5000,5940,0.8963,0.0194,0.0843
+first_names,all cells,1.0000,7060,0.4768,0.0188,0.5044
+first_names,1900er-1990er,1.0000,5940,0.4717,0.0194,0.5089
+first_names,all cells,1.2000,7060,0.3115,0.0143,0.6742
+first_names,1900er-1990er,1.2000,5940,0.3062,0.0138,0.6800
+surnames,all cells,0.5000,7040,0.8232,0.0338,0.1430
+surnames,all cells,1.0000,7040,0.3530,0.0430,0.6040
+surnames,all cells,1.2000,7040,0.2256,0.0303,0.7442
+villages,all cells,0.5000,7020,0.3189,0.0585,0.6225
+villages,all cells,1.0000,7020,0.0889,0.0158,0.8953
+villages,all cells,1.2000,7020,0.0430,0.0097,0.9473
