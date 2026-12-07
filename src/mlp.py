@@ -65,6 +65,35 @@ def build_dataset(data, stoi, cond_vocab, split, block_size):
 
 
 @torch.no_grad()
+def sample(model, itos, cond, n, temperature=1.0, generator=None, max_len=50):
+    """Generate n names for one condition, character by character (the makemore sampling loop).
+
+    cond: condition indices, e.g. [gender, period, state]; [] for the unconditional model.
+    temperature: the logits are divided by it before the softmax. 1 = the model's own
+      distribution; < 1 sharper (common names more often); > 1 flatter (more unusual names).
+    max_len: safety limit (longest training name: 41 characters). A returned name of
+      length max_len never sampled "." and was cut off; the caller counts these.
+    Returns a list of n strings without the end ".".
+    """
+    C = torch.tensor([cond] * n, dtype=torch.long).view(n, len(cond))  # the same condition for every row
+    context = torch.zeros(n, model.block_size, dtype=torch.long)       # start: "...", all "."
+    out = torch.zeros(n, max_len, dtype=torch.long)
+    done = torch.zeros(n, dtype=torch.bool)
+    for t in range(max_len):
+        logits = model(context, C)
+        probs = F.softmax(logits / temperature, dim=1)
+        ix = torch.multinomial(probs, num_samples=1, generator=generator).squeeze(1)
+        ix[done] = 0                     # finished names only get more "." (ignored below)
+        out[:, t] = ix
+        done |= ix == 0                  # "." (index 0) ends a name
+        if done.all():
+            break
+        context = torch.cat([context[:, 1:], ix[:, None]], dim=1)  # crop and append
+    # decode and cut at the first "." (names contain no other dots)
+    return ["".join(itos[ix] for ix in row).split(".")[0] for row in out.tolist()]
+
+
+@torch.no_grad()
 def evaluate(model, X, C, Y, W, weighted=True, chunk=50_000):
     """Average negative log-likelihood per predicted character, like nll() in src/bigram.py.
 
