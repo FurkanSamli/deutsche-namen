@@ -1,0 +1,46 @@
+# Deutsche Namen – conditional character-level name generators
+
+Character-level generative models (in the style of *makemore*) that generate realistic but fictional
+first names, surnames and village names seen in Germany, conditioned on gender, birth decade and
+Bundesland. The same models are used in reverse ("Where is this name from?") to estimate the
+Bundesland and period of a name with Bayes' rule.
+
+> The models reflect the distribution of names in the data below; they say nothing about who is
+> German or where a name originally comes from.
+
+*Work in progress: method, results and the live demo will be added here.*
+
+## Data
+
+| Source | Content | License |
+|---|---|---|
+| [Wikidata](https://www.wikidata.org) (queried via the [QLever](https://qlever.dev) SPARQL endpoint) | People born in Germany: given name, family name, birth year, gender, Bundesland of the birthplace | CC0 |
+| [Statistisches Amt München](https://opendata.muenchen.de/dataset/vornamen-von-neugeborenen) | First names of newborns in München, 2013–2025, with counts | [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0) |
+| [Standesamt Stadt Köln](https://ckan.open.nrw.de/dataset/vornamen-2019-2022-k) (via open.nrw) | First names of newborns in Köln, 2010–2023, with counts | [dl-de/zero-2-0](https://www.govdata.de/dl-de/zero-2-0) |
+| [Bundesstadt Bonn](https://opendata.bonn.de) (via open.nrw) | First names of newborns in Bonn, 2021–2025, with counts | CC0 |
+| [GeoNames](https://www.geonames.org) | Populated places in Germany with their Bundesland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+### Notes and limitations
+
+- **Wikidata notability bias:** Wikidata contains people notable enough to have an entry, so the data
+  is skewed towards men and older birth years.
+- **Recent years only cover Bayern and NRW:** the newborn statistics come from München, Köln and Bonn.
+- **Name positions differ between sources:** Köln (2019 onwards) and Bonn count first given names only;
+  Köln 2010–2018 and München count all given names of a child (first, second, third, ...).
+- **Small counts in München:** for privacy, München publishes "4 oder weniger" (2025: "5 oder weniger")
+  instead of small counts. These names are kept with a count of 2.
+- **Cleaning:** only broken records are removed (placeholders, broken encodings); names are not filtered
+  by origin. Names whose total count over all sources and years is below a frequency threshold are
+  dropped to remove typos and one-off spellings. Leading nobility particles (von, zu, van, de, ...) are
+  removed from surnames.
+- **Villages:** the city states are merged into the surrounding state for the village model
+  (Berlin → Brandenburg, Bremen → Niedersachsen, Hamburg → Schleswig-Holstein).
+
+## Reproduce
+
+```bash
+pip install -r requirements.txt
+python scripts/fetch_wikidata.py && python scripts/fetch_cities.py && python scripts/fetch_geonames.py
+python scripts/clean_cities.py && python scripts/clean_geonames.py && python scripts/clean_wikidata.py
+python scripts/build_datasets.py && python scripts/stats.py
+```
