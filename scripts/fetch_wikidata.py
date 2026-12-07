@@ -1,14 +1,20 @@
 """Download people born in Germany from Wikidata (CC0).
 
 For every person we get: given name(s), family name, birth date, gender and the
-Bundesland of the birthplace. We query the public SPARQL endpoint once per
-Bundesland, because a single query for all of Germany hits the 60 s timeout.
-The queries only return Wikidata IDs (QIDs) for names; the actual spellings
-(labels) are fetched afterwards in batches, which keeps the big queries light.
+Bundesland of the birthplace. We send one query per Bundesland to keep each
+query small. The queries only return Wikidata IDs (QIDs) for names; the actual
+spellings (labels) are fetched afterwards in batches, which keeps the big
+queries light.
+
+Endpoint: QLever (University of Freiburg), a fast SPARQL engine over the
+Wikidata data. The official endpoint (query.wikidata.org) gives the same result
+but allows only ~60 s of query time per minute, so one state can take minutes
+there instead of seconds. The queries declare their prefixes, so they run on
+both endpoints: just change ENDPOINT.
 
 Outputs (raw, cleaned later by scripts/clean_wikidata.py):
-  data/raw/wikidata/persons_<state>.csv   one row per (person, given name, family name, ...) combination
-  data/raw/wikidata/name_labels.csv       QID -> spelling of every given/family name
+  data/raw/wikidata/persons_<state>.csv  one row per (person, birthplace, given name, family name, ...) combination
+  data/raw/wikidata/name_labels.csv      QID -> spelling of every given/family name
 """
 import time
 from io import StringIO
@@ -17,7 +23,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-ENDPOINT = "https://query.wikidata.org/sparql"
+ENDPOINT = "https://qlever.dev/api/wikidata"  # alternative: "https://query.wikidata.org/sparql"
 HEADERS = {"User-Agent": "deutsche-namen-data-fetch/0.1 (student ML project)", "Accept": "text/csv"}
 OUT_DIR = Path("data/raw/wikidata")
 ENTITY_PREFIX = "http://www.wikidata.org/entity/"
@@ -42,9 +48,18 @@ STATES = {
     "Thüringen": "Q1205",
 }
 
+PREFIXES = """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+"""
+
 # {state} and {year_filter} are filled in with str.format, so literal braces are doubled.
-PERSON_QUERY = """
-SELECT ?person ?birth ?gender ?given ?ord ?family WHERE {{
+PERSON_QUERY = PREFIXES + """
+SELECT ?person ?place ?birth ?gender ?given ?ord ?family WHERE {{
   ?place wdt:P131* wd:{state} .      # birthplace lies (transitively) inside the state
   ?person wdt:P19 ?place ;           # place of birth
           wdt:P31 wd:Q5 ;            # instance of: human
@@ -65,7 +80,8 @@ YEAR_SPLITS = [
     "FILTER(YEAR(?birth) >= 1950)",
 ]
 
-LABEL_QUERY = """
+# {items} is a list like "wd:Q1 wd:Q2 ...".
+LABEL_QUERY = PREFIXES + """
 SELECT ?item ?lang ?label WHERE {{
   VALUES ?item {{ {items} }}
   ?item rdfs:label ?label .
@@ -96,10 +112,13 @@ def run_query(query, retries=3):
             time.sleep(wait)
             continue
 
+        # SPARQL CSV results are always UTF-8, but the server sends no charset,
+        # and then requests would guess ISO-8859-1 ("Rösch" -> "RÃ¶sch"). Decode explicitly.
+        text = r.content.decode("utf-8")
         # On a timeout the server may stream a Java stack trace into the CSV,
         # so a 200 status alone does not guarantee a complete result.
-        if r.status_code == 200 and "java." not in r.text[-3000:]:
-            df = pd.read_csv(StringIO(r.text), dtype=str)
+        if r.status_code == 200 and "java." not in text[-3000:]:
+            df = pd.read_csv(StringIO(text), dtype=str)
             # Turn "http://www.wikidata.org/entity/Q123" into "Q123".
             return df.apply(lambda col: col.str.replace(ENTITY_PREFIX, "", regex=False))
 
@@ -121,13 +140,13 @@ def fetch_state(qid):
 
 def fetch_labels(qids, batch_size=2000):
     """Spellings of name items, preferring the language-neutral 'mul' label, then German, then English."""
-    qids = sorted(qids)
+    # "Unknown value" statements come back as blank nodes instead of QIDs; skip them.
+    qids = sorted(q for q in qids if q.startswith("Q"))
     rows = []
     for i in range(0, len(qids), batch_size):
-        batch = qids[i : i + batch_size]
-        items = " ".join("wd:" + q for q in batch)
+        items = " ".join("wd:" + q for q in qids[i : i + batch_size])
         rows.append(run_query(LABEL_QUERY.format(items=items)))
-        print(f"  labels {i + len(batch)}/{len(qids)}")
+        print(f"  labels {min(i + batch_size, len(qids))}/{len(qids)}")
         time.sleep(1)
     labels = pd.concat(rows, ignore_index=True)
     # Sort by language preference and keep the best label per item.
@@ -150,6 +169,7 @@ def main():
         print(f"{name}: {len(df)} rows, {df['person'].nunique()} persons ({time.time() - start:.0f} s)")
         time.sleep(2)  # be polite to the public endpoint
 
+    # "mul" is the language-neutral label that Wikidata uses for names since 2024.
     label_path = OUT_DIR / "name_labels.csv"
     if not label_path.exists():
         persons = pd.concat(pd.read_csv(p, dtype=str) for p in OUT_DIR.glob("persons_*.csv"))
