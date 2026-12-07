@@ -42,6 +42,9 @@ def load_task(task):
 
     # Merge rows with the same (name, conditions); first names have one row per year and source.
     data = df.groupby(["name", *conds, "split"], as_index=False)["weight"].sum()
+    if spec["weight"] is None:
+        # Villages: each (name, state) counts once, also when "Sinning" and "sinning" were merged.
+        data["weight"] = 1.0
     # The split is a hash of the lowercased name, so a name can never be in two splits.
     assert (data.groupby("name")["split"].nunique() == 1).all()
 
