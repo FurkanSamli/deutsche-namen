@@ -19,21 +19,37 @@ SHAPE = re.compile(r"[^\W\d_]+(?:[-' ][^\W\d_]+)*")
 ESCAPED = re.compile(r"<U\+([0-9A-Fa-f]{4,6})>")
 
 
+def to_byte(ch):
+    """The byte that ch stands for in a UTF-8 text that was read as Windows-1252."""
+    try:
+        return ch.encode("cp1252")
+    except UnicodeEncodeError:
+        # Windows-1252 leaves 5 bytes undefined (0x81, 0x8D, 0x8F, 0x90, 0x9D). Such files
+        # show them as the control characters U+0081, ...; latin-1 maps these back to the byte.
+        return ch.encode("latin-1")
+
+
 def fix_mojibake(name):
     """'AyÅŸegül' -> 'Ayşegül': repair UTF-8 characters that were once read as Windows-1252.
 
-    Found in the Köln 2010-2018 file. A two-byte UTF-8 character read as
-    Windows-1252 becomes two characters, the first one between "Â" and "ß".
-    Each such pair is repaired on its own, because some names are only partly
-    broken (the "ü" above is correct). For a correct pair like "é" + "n" the
-    round trip fails (the bytes are not valid UTF-8), so it stays unchanged.
+    Found in the Köln 2010-2018 file. A UTF-8 character read as Windows-1252
+    becomes two characters (first one between "Â" and "ß") or three characters
+    (first one between "à" and "ï", e.g. Vietnamese "ệ" -> "á»‡"). Each group is
+    repaired on its own, because some names are only partly broken (the "ü"
+    above is correct). For a correct pair like "é" + "n" the round trip fails
+    (the bytes are not valid UTF-8), so it stays unchanged.
     """
+    # The same file also writes the first byte "Ã" (0xC3) as "í": "Leí³n" = "León".
+    # "í" followed by one of the symbols U+0080-U+00BF never occurs in a real name.
+    name = re.sub(r"í(?=[\u0080-¿])", "Ã", name)
+
     def repair(match):
         try:
-            return match.group().encode("cp1252").decode("utf-8")
+            return b"".join(to_byte(c) for c in match.group()).decode("utf-8")
         except (UnicodeEncodeError, UnicodeDecodeError):
             return match.group()
-    return re.sub(r"[Â-ß].", repair, name)
+    name = re.sub(r"[à-ï]..", repair, name)  # three-byte characters
+    return re.sub(r"[Â-ß].", repair, name)   # two-byte characters
 
 
 def normalize(name):
@@ -49,8 +65,11 @@ def normalize(name):
 def is_valid_name(name):
     if not isinstance(name, str) or not SHAPE.fullmatch(name):
         return False
-    # Every letter must be a Latin letter: "ß", "ğ", "ș", "ạ" pass; Cyrillic or Greek letters do not.
-    return all(unicodedata.name(c, "").startswith("LATIN") for c in name if c.isalpha())
+    # Every character except the separators must be a Latin letter: "ß", "ğ", "ș", "ạ" pass;
+    # Cyrillic or Greek letters do not, and neither does "²" (SHAPE accepts it: it counts as
+    # alphanumeric, but it is not a letter).
+    return all(c.isalpha() and unicodedata.name(c, "").startswith("LATIN")
+               for c in name if c not in "-' ")
 
 
 def split_of(name):
@@ -60,5 +79,7 @@ def split_of(name):
     states or with different capitalization ("Sinning" / "sinning"), so no test
     name is ever seen in training.
     """
-    bucket = zlib.crc32(name.lower().encode("utf-8")) % 10
+    # Same lowercasing as src/dataset.py (to_lower): Turkish "İ" -> "i", because
+    # plain .lower() turns "İ" into "i" + a combining dot.
+    bucket = zlib.crc32(name.replace("İ", "i").lower().encode("utf-8")) % 10
     return "train" if bucket < 8 else ("val" if bucket == 8 else "test")
