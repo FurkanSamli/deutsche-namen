@@ -25,3 +25,50 @@ def count_bigrams(data, stoi, cond_vocab):
         for ch1, ch2 in zip(chs, chs[1:]):
             N[cell + (stoi[ch1], stoi[ch2])] += row.weight  # makemore: += 1
     return N
+
+
+def pairs_of(data, stoi, cond_vocab, split):
+    """All character pairs of one split as tensors, so that the NLL is one tensor operation.
+
+    Returns (cells, ix1, ix2, w) with one entry per pair j: character ix2[j] follows
+    ix1[j] in a name with conditions cells[0][j], cells[1][j], ...; w[j] is the
+    weight of that name's row. Same pairs as in count_bigrams, but not summed.
+    """
+    conds = list(cond_vocab)
+    cells = {c: [] for c in conds}
+    ix1, ix2, w = [], [], []
+    for row in data[data["split"] == split].itertuples(index=False):
+        chs = ["."] + list(row.name) + ["."]
+        for ch1, ch2 in zip(chs, chs[1:]):
+            for c in conds:
+                cells[c].append(getattr(row, c))
+            ix1.append(stoi[ch1])
+            ix2.append(stoi[ch2])
+            w.append(row.weight)
+    cells = tuple(torch.tensor(cells[c]) for c in conds)
+    return cells, torch.tensor(ix1), torch.tensor(ix2), torch.tensor(w, dtype=torch.float64)
+
+
+def bigram_probs(N, k):
+    """Add-k smoothing: P[..., ix1, :] = (N[..., ix1, :] + k) / row sum. makemore uses k = 1.
+
+    Works for the per-cell counts and for the unconditional (V, V) counts alike,
+    because each row (the last axis) is normalized on its own.
+    """
+    P = (N + k) / (N + k).sum(-1, keepdim=True)
+    assert torch.allclose(P.sum(-1), torch.ones(1, dtype=P.dtype)), "every row must sum to 1"
+    return P
+
+
+def nll(P, pairs, weighted=True):
+    """Average negative log-likelihood per predicted character (the end "." included).
+
+    P must have the full cell shape (use P.expand for the unconditional table).
+    weighted=True: each pair counts with its row's weight (the training objective);
+    weighted=False: every (name, conditions) row counts once.
+    """
+    cells, ix1, ix2, w = pairs
+    if not weighted:
+        w = torch.ones_like(w)
+    logp = torch.log(P[cells + (ix1, ix2)])  # probability of each actual next character
+    return (-(w * logp).sum() / w.sum()).item()

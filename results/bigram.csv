@@ -1,0 +1,10 @@
+task,model,k,lambda,train_w,val_w,test_w,train_unw,val_unw,test_unw
+first_names,unconditional,1.0000,,2.2728,2.4947,2.3402,2.5807,2.6661,2.6398
+first_names,per cell,0.1000,,1.9777,2.5816,2.4116,2.4034,2.6697,2.6332
+first_names,interpolated,0.0100,0.5000,2.0450,2.4178,2.2800,2.3750,2.5397,2.5069
+surnames,unconditional,0.1000,,2.3778,2.4004,2.3416,2.4831,2.4950,2.4881
+surnames,per cell,0.1000,,2.3573,2.3933,2.3385,2.4736,2.4963,2.4897
+surnames,interpolated,0.0100,0.7000,2.3578,2.3899,2.3341,2.4698,2.4899,2.4830
+villages,unconditional,0.1000,,2.4273,2.4293,2.4376,2.4273,2.4293,2.4376
+villages,per cell,0.1000,,2.3459,2.3628,2.3704,2.3459,2.3628,2.3704
+villages,interpolated,0.1000,0.9000,2.3474,2.3617,2.3692,2.3474,2.3617,2.3692
