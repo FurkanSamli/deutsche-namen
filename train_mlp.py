@@ -1,11 +1,13 @@
 """Train the conditional MLP for the three tasks.
 
 For each task: train with every block_size in BLOCK_SIZES and keep the one with the
-best weighted val NLL; then train the same model without condition embeddings
+best weighted val NLL; for first names, also try the settings in REG_GRID (chosen on the
+unweighted val NLL); then train the same model without condition embeddings
 (ablation), to separate the effect of the longer context from that of the conditions.
 Writes
   results/mlp.csv          final models with train/val/test NLL (same columns as bigram.csv)
   results/mlp_curves.csv   train and val NLL every EVAL_EVERY steps, for the notebook
+  results/mlp_regularization.csv  train and val NLL of every REG_GRID setting (no test)
   checkpoints/<task>.pt    the chosen conditional model (checkpoints/ is not committed)
 The website model is trained later on all splits with the chosen settings (see the export step).
 
@@ -31,11 +33,15 @@ EVAL_EVERY = 1_000
 PATIENCE = 5             # evaluations without a better val NLL before the lr is lowered
 CHUNK_STEPS = 1_000      # batch indices are sampled for this many steps at once
 TRAIN_EVAL_SIZE = 60_000 # fixed train subset (about the size of val) for the train curve
+DEFAULT_REG = (256, 0.01)  # (n_hidden, weight_decay); 0.01 is the AdamW default
+# First names overfit (unweighted NLL train 1.66 vs val 2.29; surnames and villages ~0.08 gap),
+# so only they get a small regularization grid at the chosen block_size.
+REG_GRID = {"first_names": [(256, 0.01), (256, 0.1), (128, 0.01), (128, 0.1)]}
 SPLITS = ("train", "val", "test")
 RESULTS, CHECKPOINTS = Path("results"), Path("checkpoints")
 
 
-def train(datasets, vocab_size, cond_sizes, block_size):
+def train(datasets, vocab_size, cond_sizes, block_size, n_hidden=256, weight_decay=0.01):
     """Train one model with weighted batch sampling; lr x0.1 at a val plateau, stop at the second.
 
     datasets: {split: (X, C, Y, W)} built with this block_size.
@@ -43,11 +49,16 @@ def train(datasets, vocab_size, cond_sizes, block_size):
     of the lr drop and of the best val NLL (needed to retrain on all splits later).
     """
     torch.manual_seed(SEED)
-    model = ConditionalMLP(vocab_size, cond_sizes, block_size)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
+    model = ConditionalMLP(vocab_size, cond_sizes, block_size, n_hidden=n_hidden)
+    # AdamW weight decay shrinks every weight by lr * weight_decay per step (decoupled from Adam).
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=weight_decay)
     # With a constant lr the val NLL jumps by +-0.04 between evaluations (KARARLAR 2.14);
     # lowering it at a plateau makes the weights settle. patience=4: lower on the 5th bad evaluation.
-    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, factor=0.1, patience=PATIENCE - 1)
+    # threshold=1e-4 (the default, written out): the scheduler counts only improvements of more
+    # than 0.01% as better, while best_val below takes any improvement. So the best weights can
+    # come from the very step where training stops (villages, block 3: 1.7383 vs 1.7384).
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, factor=0.1, patience=PATIENCE - 1,
+                                                           threshold=1e-4)
     X, C, Y, W = datasets["train"]
     sub = torch.randperm(len(Y))[:TRAIN_EVAL_SIZE]
     train_sub = (X[sub], C[sub], Y[sub], W[sub])
@@ -76,14 +87,14 @@ def train(datasets, vocab_size, cond_sizes, block_size):
                     break  # second plateau: early stopping
                 drop_step = step + 1
     model.load_state_dict(best_state)  # back to the best val weights
-    print(f"  block {block_size}, {len(cond_sizes)} conditions: best val {best_val:.4f} "
+    print(f"  block {block_size}, {len(cond_sizes)} conditions, hidden {n_hidden}, wd {weight_decay}: best val {best_val:.4f} "
           f"(unweighted {evaluate(model, *datasets['val'], weighted=False):.4f}) at step {best_step}, "
           f"lr drop at {drop_step}, stopped at {curve[-1]['step']}")
     return model, curve, {"best_step": best_step, "drop_step": drop_step}
 
 
-def results_row(task, name, block_size, steps, model, datasets):
-    row = {"task": task, "model": name, "block_size": block_size, **steps}
+def results_row(task, name, settings, steps, model, datasets):
+    row = {"task": task, "model": name, **settings, **steps}
     for split in SPLITS:
         row[f"{split}_w"] = evaluate(model, *datasets[split])
     for split in SPLITS:
@@ -94,7 +105,7 @@ def results_row(task, name, block_size, steps, model, datasets):
 def main():
     RESULTS.mkdir(exist_ok=True)
     CHECKPOINTS.mkdir(exist_ok=True)
-    rows, curves = [], []
+    rows, curves, reg_rows = [], [], []
     for task in TASKS:
         t0 = time.time()
         data, stoi, itos, cond_vocab = load_task(task)
@@ -106,25 +117,50 @@ def main():
         for block_size in BLOCK_SIZES:
             datasets = {split: build_dataset(data, stoi, cond_vocab, split, block_size) for split in SPLITS}
             model, curve, steps = train(datasets, len(stoi), cond_sizes, block_size)
-            curves += [{"task": task, "model": "conditional", "block_size": block_size, **c} for c in curve]
+            curves += [{"task": task, "model": "conditional", "block_size": block_size,
+                        "n_hidden": DEFAULT_REG[0], "weight_decay": DEFAULT_REG[1], **c} for c in curve]
             val_nll = evaluate(model, *datasets["val"])
             if best is None or val_nll < best[0]:
                 best = (val_nll, block_size, model, steps, datasets)
         _, block_size, model, steps, datasets = best
+        n_hidden, weight_decay = DEFAULT_REG
 
-        # 2. ablation: the same model without condition embeddings
-        plain, curve, plain_steps = train(datasets, len(stoi), [], block_size)
-        curves += [{"task": task, "model": "unconditional", "block_size": block_size, **c} for c in curve]
+        # 2. first names only: regularization grid, chosen on the UNWEIGHTED val NLL (main metric).
+        # Test is not looked at; results/mlp_regularization.csv has train and val only.
+        if task in REG_GRID:
+            candidates = {}
+            for setting in REG_GRID[task]:
+                if setting == DEFAULT_REG:
+                    m, s = model, steps  # already trained in step 1
+                else:
+                    m, curve, s = train(datasets, len(stoi), cond_sizes, block_size, *setting)
+                    curves += [{"task": task, "model": "conditional", "block_size": block_size,
+                                "n_hidden": setting[0], "weight_decay": setting[1], **c} for c in curve]
+                val_unw = evaluate(m, *datasets["val"], weighted=False)
+                candidates[setting] = (val_unw, m, s)
+                reg_rows.append({"task": task, "block_size": block_size, "n_hidden": setting[0],
+                                 "weight_decay": setting[1], **s,
+                                 "train_unw": evaluate(m, *datasets["train"], weighted=False),
+                                 "val_unw": val_unw, "val_w": evaluate(m, *datasets["val"])})
+            n_hidden, weight_decay = min(candidates, key=lambda setting: candidates[setting][0])
+            _, model, steps = candidates[(n_hidden, weight_decay)]
+            print(f"  chosen n_hidden {n_hidden}, weight_decay {weight_decay}")
+        settings = {"block_size": block_size, "n_hidden": n_hidden, "weight_decay": weight_decay}
 
-        rows.append(results_row(task, "MLP unconditional", block_size, plain_steps, plain, datasets))
-        rows.append(results_row(task, "MLP conditional", block_size, steps, model, datasets))
-        torch.save({"state_dict": model.state_dict(), "block_size": block_size, "cond_sizes": cond_sizes,
+        # 3. ablation: the same model and settings without condition embeddings
+        plain, curve, plain_steps = train(datasets, len(stoi), [], block_size, n_hidden, weight_decay)
+        curves += [{"task": task, "model": "unconditional", **settings, **c} for c in curve]
+
+        rows.append(results_row(task, "MLP unconditional", settings, plain_steps, plain, datasets))
+        rows.append(results_row(task, "MLP conditional", settings, steps, model, datasets))
+        torch.save({"state_dict": model.state_dict(), **settings, "cond_sizes": cond_sizes,
                     "stoi": stoi, "cond_vocab": cond_vocab, **steps}, CHECKPOINTS / f"{task}.pt")
         print(f"  chosen block_size {block_size} ({time.time() - t0:.0f} s)")
 
     table = pd.DataFrame(rows)
     table.to_csv(RESULTS / "mlp.csv", index=False, float_format="%.4f")
     pd.DataFrame(curves).to_csv(RESULTS / "mlp_curves.csv", index=False, float_format="%.4f")
+    pd.DataFrame(reg_rows).to_csv(RESULTS / "mlp_regularization.csv", index=False, float_format="%.4f")
 
     # comparison with the bigram baselines (test NLL is only reported, never used for choices)
     bigram = pd.read_csv(RESULTS / "bigram.csv")
