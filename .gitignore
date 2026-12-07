@@ -1,0 +1,13 @@
+# Raw downloads are large and can be re-created with the scripts in scripts/
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Trained checkpoints (the exported JSON weights in web/ are committed instead)
+checkpoints/
+
+# macOS
+.DS_Store
