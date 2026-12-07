@@ -55,3 +55,5 @@ python scripts/fetch_wikidata.py && python scripts/fetch_cities.py && python scr
 python scripts/clean_cities.py && python scripts/clean_geonames.py && python scripts/clean_wikidata.py
 python scripts/build_datasets.py && python scripts/stats.py
 ```
+
+[`notebooks/explore.ipynb`](notebooks/explore.ipynb) walks through the processed data step by step.
