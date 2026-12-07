@@ -7,7 +7,8 @@ Bayes' rule with the trained conditional MLPs (src/reverse.py), on names of a he
   Unweighted (every row once, main metric) and weighted by the number of people.
 - first names: P(period | name), uniform prior over the 14 periods; gender (0.5 / 0.5) and state (population
   share among the states with data for that gender and period) are summed out. Unit: a (name, period) row.
-  Main metric: balanced accuracy (mean recall over the periods).
+  Main metric: balanced accuracy (mean recall over the periods). Also with 2010er and 2020er merged, as on
+  the website (the model cannot separate them).
 Every metric is reported as majority baseline <-> model <-> oracle. The baseline always predicts the most
 frequent class(es) of the training data; the oracle predicts each name's most frequent class in the split
 itself, the best any method that only sees the name can do (one name, one prediction).
@@ -207,35 +208,27 @@ def eval_surnames(split, rng):
     return metrics, calib, conf
 
 
-def eval_first_names(split, rng):
-    data, stoi, cond_vocab, model, rows, names, index = setup("first_names", split)
-    labels = sorted(cond_vocab["period"], key=cond_vocab["period"].get)
-    order = np.array([PERIOD_ORDER.index(p) for p in labels])  # chronological position of each period index
-    G, P, S = (len(cond_vocab[c]) for c in ("gender", "period", "state"))
-    n = len(names)
-    loglik = log_likelihood(model, stoi, names, cond_grid(cond_vocab)).view(n, G, P, S)
-    weights = period_weights(cond_vocab, allowed_cells("first_names", cond_vocab))
-    probs = posterior(period_loglik(loglik, weights), torch.full((P,), 1 / P, dtype=torch.float64).log()).numpy()
+def period_metrics(probs, owner, period, people, base_scores, labels, M):
+    """Accuracy metrics of the period inference on (name, period) rows, each row once.
 
-    # one row per (name, period); its weight = people (Wikidata) and newborns (city data, scaled)
-    pairs = rows.groupby(["name", "period"], as_index=False)["weight"].sum()
-    owner, period, people = pairs["name"].map(index).to_numpy(), pairs["period"].to_numpy(), pairs["weight"].to_numpy()
+    probs: (n_names, P) posteriors; owner, period, people: name index, period index and weight of each row;
+    base_scores: training frequency of each period (the majority baseline); labels: period labels by index.
+    Returns the metric rows and whether the model's top-1 is right for each row.
+    """
+    n, P = probs.shape
+    order = np.array([PERIOD_ORDER.index(p.split("–")[0]) for p in labels])  # chronological position
     truth = onehot(period, P)
     oracle_scores = np.zeros((n, P))
-    np.add.at(oracle_scores, (owner, period), people)
-    train_pairs = data[data["split"] == "train"].groupby(["name", "period"], as_index=False).size()
-    base_scores = train_ranking(train_pairs["period"].to_numpy(), P)
-    M = bootstrap_counts(n, rng)
-
-    pred = {"model": probs.argmax(axis=1)[owner], "baseline": np.full(len(pairs), base_scores.argmax()),
+    np.add.at(oracle_scores, (owner, period), people)  # the name's weight per period in this split
+    pred = {"model": probs.argmax(axis=1)[owner], "baseline": np.full(len(period), base_scores.argmax()),
             "oracle": oracle_scores.argmax(axis=1)[owner]}
     within1 = {who: np.abs(order[p] - order[period]) <= 1 for who, p in pred.items()}
-    base = np.tile(base_scores, (len(pairs), 1))
+    base = np.tile(base_scores, (len(period), 1))
     results = {"top1": (hits(probs[owner], truth, 1), hits(base, truth, 1), hits(oracle_scores[owner], truth, 1)),
                "top3": (hits(probs[owner], truth, 3), hits(base, truth, 3), hits(oracle_scores[owner], truth, 3)),
                "within 1 period": (within1["model"], within1["baseline"], within1["oracle"])}
-    ones = np.ones(len(pairs))
-    metrics = [{"subset": "all", "weighting": "rows", "n_names": n, **r} for r in accuracy_rows(owner, ones, results, M)]
+    metrics = [{"subset": "all", "weighting": "rows", "n_names": n, **r}
+               for r in accuracy_rows(owner, np.ones(len(period)), results, M)]
 
     # balanced accuracy = mean recall over the periods; recall per period
     correct = {who: pred[who] == period for who in pred}
@@ -252,16 +245,49 @@ def eval_first_names(split, rng):
     for p in np.argsort(order):
         metrics.append({"subset": labels[p], "weighting": "rows", "n_names": int(T[:, p].sum()), "metric": "recall",
                         "baseline": recall["baseline"][p], "model": recall["model"][p], "oracle": recall["oracle"][p]})
+    return metrics, correct["model"]
+
+
+def eval_first_names(split, rng):
+    data, stoi, cond_vocab, model, rows, names, index = setup("first_names", split)
+    labels = sorted(cond_vocab["period"], key=cond_vocab["period"].get)
+    G, P, S = (len(cond_vocab[c]) for c in ("gender", "period", "state"))
+    n = len(names)
+    loglik = log_likelihood(model, stoi, names, cond_grid(cond_vocab)).view(n, G, P, S)
+    weights = period_weights(cond_vocab, allowed_cells("first_names", cond_vocab))
+    probs = posterior(period_loglik(loglik, weights), torch.full((P,), 1 / P, dtype=torch.float64).log()).numpy()
+
+    # one row per (name, period); its weight = people (Wikidata) and newborns (city data, scaled)
+    pairs = rows.groupby(["name", "period"], as_index=False)["weight"].sum()
+    owner, period, people = pairs["name"].map(index).to_numpy(), pairs["period"].to_numpy(), pairs["weight"].to_numpy()
+    train_pairs = data[data["split"] == "train"].groupby(["name", "period"], as_index=False).size()
+    base_scores = train_ranking(train_pairs["period"].to_numpy(), P)
+    M = bootstrap_counts(n, rng)
+    metrics, correct = period_metrics(probs, owner, period, people, base_scores, labels, M)
+    for m in metrics:
+        m["classes"] = "14 periods"
+
+    # The same with 2010er and 2020er as one period, as on the website: the model cannot separate them
+    # (both come from the same city registers). Rows of a name in both periods become one row.
+    merged_labels = ["2010er–2020er" if p == "2010er" else p for p in labels if p != "2020er"]
+    to_merged = np.array([merged_labels.index("2010er–2020er" if p in ("2010er", "2020er") else p) for p in labels])
+    merged = pd.DataFrame({"owner": owner, "period": to_merged[period], "people": people})
+    merged = merged.groupby(["owner", "period"], as_index=False)["people"].sum()
+    merge = onehot(to_merged, len(merged_labels)).astype(float)  # (14, 13): period -> merged period
+    merged_metrics, _ = period_metrics(probs @ merge, merged["owner"].to_numpy(), merged["period"].to_numpy(),
+                                       merged["people"].to_numpy(), base_scores @ merge, merged_labels, M)
+    metrics += [{**m, "classes": "13 periods (2010er–2020er merged)"} for m in merged_metrics]
+    ones = np.ones(len(pairs))
 
     # calibration: every period the same total weight, as under the uniform prior; by people within a period
     balanced = people / np.bincount(period, weights=people, minlength=P)[period]
     calib = []
     for weighting, w in (("periods balanced", balanced), ("rows", ones)):
-        ece, table = calibration(owner, w, probs[owner].max(axis=1), correct["model"], M)
-        metrics.append({"subset": "all", "weighting": weighting, "n_names": n, **ece})
+        ece, table = calibration(owner, w, probs[owner].max(axis=1), correct, M)
+        metrics.append({"subset": "all", "weighting": weighting, "n_names": n, "classes": "14 periods", **ece})
         calib += [{"weighting": weighting, **row} for row in table]
-    chrono = [labels[p] for p in np.argsort(order)]
-    conf = confusion(period, pred["model"], ones, labels)
+    chrono = [p for p in PERIOD_ORDER if p in labels]
+    conf = confusion(period, probs.argmax(axis=1)[owner], ones, labels)
     conf["true"] = pd.Categorical(conf["true"], chrono)
     conf["pred"] = pd.Categorical(conf["pred"], chrono)
     return metrics, calib, conf.sort_values(["true", "pred"])
@@ -284,7 +310,7 @@ def main():
 
     table = pd.DataFrame(out["reverse"])
     table = table[table["metric"] != "recall"]
-    cols = ["split", "task", "subset", "weighting", "prior", "metric", "n_names", "baseline", "model", "model_low",
+    cols = ["split", "task", "classes", "subset", "weighting", "prior", "metric", "n_names", "baseline", "model", "model_low",
             "model_high", "diff_low", "diff_high", "oracle"]
     print(table[cols].to_string(index=False, float_format=lambda x: f"{x:.3f}"))
 
