@@ -2,10 +2,11 @@
 
 These files contain real counts (how many babies got each name in a year),
 so they complement Wikidata for recent decades. All of them come from
-Bayern (München) or NRW (Köln, Bonn, Münster), which is a known limitation.
+Bayern (München) or NRW (Köln, Bonn), which is a known limitation.
 
-Licenses: München and Münster dl-by-de/2.0, Köln dl-zero-de/2.0, Bonn CC0.
+Licenses: München dl-by-de/2.0, Köln dl-zero-de/2.0, Bonn CC0.
 Bonn 2010-2020 is published under a closed license, so only 2021+ is used.
+Münster is not used: it only publishes the top 30 names per year.
 
 Output: data/raw/cities/<city>/<original file name>.csv
 """
@@ -26,7 +27,6 @@ DATASETS = [
     ("muenchen", MUENCHEN, ["vornamen-von-neugeborenen"]),
     ("koeln", OPEN_NRW, ["vornamen-2010-2018-k", "vornamen-2019-2022-k", "vornamen-2023-k"]),
     ("bonn", OPEN_NRW, [f"vornamen-von-neugeborenen-im-jahr-{y}-bn" for y in range(2021, 2026)]),
-    ("muenster", OPEN_NRW, ["vornamenstatistik-fur-neugeborene-nach-geburtsjahr-in-munster-ms"]),
 ]
 
 
