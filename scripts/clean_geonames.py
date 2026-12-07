@@ -77,7 +77,11 @@ def main():
 
     villages = pd.DataFrame({"name": names[keep], "state": df.loc[keep, "admin1"].map(STATES)})
     villages["state"] = villages["state"].replace(VILLAGE_MERGE)
+    n_places = len(villages)
+    # Each (name, state) counts once: the model learns naming patterns, not how often
+    # a hamlet name like "Ried" repeats (see README).
     villages = villages.drop_duplicates().sort_values(["state", "name"])
+    print(f"dropped {n_places - len(villages)} repeated (name, state) pairs of {n_places} places")
     villages["split"] = villages["name"].map(split_of)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
