@@ -24,11 +24,18 @@ Conditions (bins), chosen from the counts printed by stats.py:
 - Surnames: state only (surnames change little over time).
 - Villages: 13 states (see clean_geonames.py), not handled here.
 
+Training weight of first names: the city data is 83% of all Bayern examples,
+so the shared Bayern embedding would mostly learn 2010-2025 München names,
+and modern names could leak into e.g. "Bayern x 1950er". Therefore each city
+period is scaled so that it weighs as much as an average Wikidata decade
+(1900er-1990er). All rows of a period get the same factor, so the name
+distribution within a period does not change. The real counts stay in "count".
+
 Train/val/test split by name (hash of the lowercased name, see name_rules.py):
 a name is in exactly one split, so test names are never seen in training.
 
 Outputs:
-  data/processed/first_names.csv  name, gender, period, state, year, source, count, split
+  data/processed/first_names.csv  name, gender, period, state, year, source, count, weight, split
   data/processed/surnames.csv     name, state, count, split
 """
 from pathlib import Path
@@ -50,6 +57,18 @@ def period_of(year):
     pandas would read some labels back as numbers and others as text.
     """
     return "vor 1900" if year < 1900 else f"{year // 10 * 10}er"
+
+
+def add_weights(first):
+    """weight = count for Wikidata; for city rows count x (mean Wikidata decade / city total of the period)."""
+    wikidata = first["source"] == "wikidata"
+    decades = first["period"].str.fullmatch(r"19\d0er")  # 1900er ... 1990er
+    target = first[wikidata & decades].groupby("period")["count"].sum().mean()
+    factor = target / first[~wikidata].groupby("period")["count"].sum()
+    print(f"city weight factors per period: {factor.round(3).to_dict()} (target {target:.0f} per period)")
+    first["weight"] = first["count"].astype(float)
+    first.loc[~wikidata, "weight"] = first.loc[~wikidata, "count"] * first.loc[~wikidata, "period"].map(factor)
+    return first
 
 
 def show_distribution(df, label):
@@ -95,6 +114,12 @@ def main():
     print()
     first = apply_threshold(first, first_totals, MIN_FIRST_NAME_COUNT, "first names")
     surnames = apply_threshold(surnames, surname_totals, MIN_SURNAME_COUNT, "surnames")
+
+    first = add_weights(first)
+    by = first[first["state"] == "Bayern"]
+    city_share = by.loc[by["source"] != "wikidata", "weight"].sum() / by["weight"].sum()
+    print(f"Bayern: city share of the training weight {city_share:.1%} (of the real counts: "
+          f"{by.loc[by['source'] != 'wikidata', 'count'].sum() / by['count'].sum():.1%})")
 
     for df, label in ((first, "first names"), (surnames, "surnames")):
         df["split"] = df["name"].map(split_of)
