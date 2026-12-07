@@ -1,8 +1,9 @@
 """Download first-name statistics of newborns from city open-data portals.
 
 These files contain real counts (how many babies got each name in a year),
-so they complement Wikidata for recent decades. All of them come from
-Bayern (München) or NRW (Köln, Bonn), which is a known limitation.
+so they complement Wikidata for recent decades. All of them come from three
+large cities (München, Köln, Bonn), which do not represent their Bundesland
+as a whole: a known limitation.
 
 Licenses: München dl-by-de/2.0, Köln dl-zero-de/2.0, Bonn CC0.
 Bonn 2010-2020 is published under a closed license, so only 2021+ is used.

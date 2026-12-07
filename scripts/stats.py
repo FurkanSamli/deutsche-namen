@@ -4,7 +4,7 @@ Run after build_datasets.py. One example = one Wikidata person or one baby in
 the city statistics. Prints:
 1. first-name examples per decade and gender (time coverage, gender skew)
 2. Wikidata persons per gender x decade x state (city data shown separately:
-   it only covers Bayern and NRW from 2010)
+   it only covers München, Köln and Bonn from 2010)
 3. how full the gender x period x place cells are for different binnings
 4. surnames and villages per state
 """
