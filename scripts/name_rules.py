@@ -18,8 +18,26 @@ SHAPE = re.compile(r"[^\W\d_]+(?:[-' ][^\W\d_]+)*")
 ESCAPED = re.compile(r"<U\+([0-9A-Fa-f]{4,6})>")
 
 
+def fix_mojibake(name):
+    """'AyÅŸegül' -> 'Ayşegül': repair UTF-8 characters that were once read as Windows-1252.
+
+    Found in the Köln 2010-2018 file. A two-byte UTF-8 character read as
+    Windows-1252 becomes two characters, the first one between "Â" and "ß".
+    Each such pair is repaired on its own, because some names are only partly
+    broken (the "ü" above is correct). For a correct pair like "é" + "n" the
+    round trip fails (the bytes are not valid UTF-8), so it stays unchanged.
+    """
+    def repair(match):
+        try:
+            return match.group().encode("cp1252").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return match.group()
+    return re.sub(r"[Â-ß].", repair, name)
+
+
 def normalize(name):
     """Repair and unify spellings before validation."""
+    name = fix_mojibake(name)
     name = ESCAPED.sub(lambda m: chr(int(m.group(1), 16)), name)
     # NFC turns a letter + combining accent into one character ("c" + "̧" -> "ç"),
     # so the same name is always the same sequence of characters for the model.

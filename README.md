@@ -34,7 +34,8 @@ Bundesland and period of a name with Bayes' rule.
   Köln 2010–2018 and München count all given names of a child (first, second, third, ...).
 - **Small counts in München:** for privacy, München publishes "4 oder weniger" (2025: "5 oder weniger")
   instead of small counts. These names are kept with a count of 2.
-- **Cleaning:** only broken records are removed (placeholders, broken encodings); names are not filtered
+- **Cleaning:** broken encodings are repaired where possible (e.g. "AyÅŸe" → "Ayşe" in the Köln files);
+  only records that cannot be repaired are removed (placeholders, lost characters). Names are not filtered
   by origin. Names whose total count over all sources and years is below a frequency threshold are
   dropped to remove typos and one-off spellings. Leading nobility particles (von, zu, van, de, ...) are
   removed from surnames.
