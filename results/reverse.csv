@@ -1,0 +1,79 @@
+split,task,prior,subset,weighting,n_names,metric,baseline,model,oracle,model_low,model_high,diff_low,diff_high
+val,villages,training share,all,names,6103,top1,0.2751,0.4245,1.0000,0.4119,0.4367,0.1367,0.1617
+val,villages,training share,all,names,6103,top3,0.5324,0.7065,1.0000,0.6947,0.7180,0.1602,0.1884
+val,villages,training share,single-state names,names,5670,top1,0.2649,0.4136,1.0000,0.3997,0.4258,0.1348,0.1612
+val,villages,training share,single-state names,names,5670,top3,0.5205,0.6961,1.0000,0.6839,0.7080,0.1617,0.1900
+val,villages,training share,multi-state names,names,433,top1,0.4088,0.5681,1.0000,0.5214,0.6135,0.1124,0.2063
+val,villages,training share,multi-state names,names,433,top3,0.6882,0.8430,1.0000,0.8072,0.8785,0.1108,0.1986
+val,villages,training share,single-state names,names,5670,ece,,0.0110,,0.0089,0.0244,,
+val,surnames,population,all,rows,6313,top1,0.1510,0.1617,0.4676,0.1562,0.1677,0.0064,0.0150
+val,surnames,population,all,rows,6313,top3,0.3680,0.3769,0.7644,0.3698,0.3848,0.0045,0.0131
+val,surnames,population,single-state names,rows,3711,top1,0.2083,0.2366,1.0000,0.2227,0.2510,0.0168,0.0405
+val,surnames,population,single-state names,rows,3711,top3,0.4958,0.4996,1.0000,0.4835,0.5155,-0.0055,0.0149
+val,surnames,population,all,rows,6313,ece,,0.0903,,0.0844,0.0958,,
+val,surnames,population,all,people,6313,top1,0.1547,0.1817,0.4583,0.1711,0.1941,0.0169,0.0390
+val,surnames,population,all,people,6313,top3,0.4259,0.4397,0.7379,0.4225,0.4589,0.0065,0.0216
+val,surnames,population,single-state names,people,3711,top1,0.2264,0.2623,1.0000,0.2419,0.2819,0.0195,0.0521
+val,surnames,population,single-state names,people,3711,top3,0.5323,0.5352,1.0000,0.5169,0.5536,-0.0095,0.0163
+val,surnames,population,all,people,6313,ece,,0.0669,,0.0548,0.0786,,
+val,surnames,training share (check),all,people,6313,top1,0.1547,0.1875,0.4583,0.1763,0.1990,0.0218,0.0446
+val,surnames,training share (check),all,people,6313,ece,,0.0111,,0.0038,0.0233,,
+val,first_names,uniform,all,rows,1378,top1,0.3064,0.1825,0.3408,0.1732,0.1925,-0.1371,-0.1120
+val,first_names,uniform,all,rows,1378,top3,0.6091,0.4500,0.7253,0.4332,0.4700,-0.1777,-0.1397
+val,first_names,uniform,all,rows,1378,within 1 period,0.5922,0.4189,0.6009,0.4020,0.4390,-0.1934,-0.1534
+val,first_names,uniform,all,rows,1378,balanced accuracy,0.0714,0.1103,0.2374,0.1023,0.1180,0.0309,0.0465
+val,first_names,uniform,vor 1900,rows,188,recall,0.0000,0.1436,0.4468,,,,
+val,first_names,uniform,1900er,rows,102,recall,0.0000,0.0490,0.1863,,,,
+val,first_names,uniform,1910er,rows,106,recall,0.0000,0.0566,0.1321,,,,
+val,first_names,uniform,1920er,rows,118,recall,0.0000,0.0932,0.1780,,,,
+val,first_names,uniform,1930er,rows,108,recall,0.0000,0.0926,0.1759,,,,
+val,first_names,uniform,1940er,rows,122,recall,0.0000,0.0738,0.1803,,,,
+val,first_names,uniform,1950er,rows,146,recall,0.0000,0.0479,0.1301,,,,
+val,first_names,uniform,1960er,rows,153,recall,0.0000,0.0915,0.1699,,,,
+val,first_names,uniform,1970er,rows,199,recall,0.0000,0.0804,0.2864,,,,
+val,first_names,uniform,1980er,rows,218,recall,0.0000,0.1055,0.3119,,,,
+val,first_names,uniform,1990er,rows,189,recall,0.0000,0.1111,0.1640,,,,
+val,first_names,uniform,2000er,rows,120,recall,0.0000,0.0417,0.0750,,,,
+val,first_names,uniform,2010er,rows,1239,recall,1.0000,0.0315,0.3479,,,,
+val,first_names,uniform,2020er,rows,1036,recall,0.0000,0.5261,0.5386,,,,
+val,first_names,uniform,all,periods balanced,1378,ece,,0.0527,,0.0339,0.0707,,
+val,first_names,uniform,all,rows,1378,ece,,0.0314,,0.0231,0.0409,,
+test,villages,training share,all,names,6113,top1,0.2599,0.4150,1.0000,0.4027,0.4276,0.1436,0.1664
+test,villages,training share,all,names,6113,top3,0.5174,0.7082,1.0000,0.6965,0.7204,0.1778,0.2051
+test,villages,training share,single-state names,names,5668,top1,0.2502,0.4037,1.0000,0.3907,0.4160,0.1416,0.1653
+test,villages,training share,single-state names,names,5668,top3,0.5026,0.6976,1.0000,0.6858,0.7103,0.1818,0.2097
+test,villages,training share,multi-state names,names,445,top1,0.3843,0.5596,1.0000,0.5148,0.6074,0.1324,0.2233
+test,villages,training share,multi-state names,names,445,top3,0.7056,0.8427,1.0000,0.8097,0.8753,0.0953,0.1804
+test,villages,training share,single-state names,names,5668,ece,,0.0105,,0.0091,0.0243,,
+test,surnames,population,all,rows,6299,top1,0.1534,0.1643,0.4718,0.1584,0.1699,0.0066,0.0151
+test,surnames,population,all,rows,6299,top3,0.3696,0.3791,0.7694,0.3706,0.3884,0.0046,0.0139
+test,surnames,population,single-state names,rows,3712,top1,0.2158,0.2384,1.0000,0.2248,0.2521,0.0111,0.0339
+test,surnames,population,single-state names,rows,3712,top3,0.4989,0.5048,1.0000,0.4889,0.5198,-0.0046,0.0160
+test,surnames,population,all,rows,6299,ece,,0.0860,,0.0804,0.0919,,
+test,surnames,population,all,people,6299,top1,0.1638,0.1781,0.4326,0.1643,0.1913,0.0069,0.0222
+test,surnames,population,all,people,6299,top3,0.4121,0.4228,0.7065,0.4051,0.4411,0.0028,0.0198
+test,surnames,population,single-state names,people,3712,top1,0.2279,0.2662,1.0000,0.2492,0.2845,0.0229,0.0524
+test,surnames,population,single-state names,people,3712,top3,0.5401,0.5429,1.0000,0.5259,0.5611,-0.0090,0.0155
+test,surnames,population,all,people,6299,ece,,0.0684,,0.0529,0.0848,,
+test,surnames,training share (check),all,people,6299,top1,0.1638,0.1768,0.4326,0.1635,0.1902,0.0054,0.0219
+test,surnames,training share (check),all,people,6299,ece,,0.0191,,0.0073,0.0338,,
+test,first_names,uniform,all,rows,1417,top1,0.3151,0.1892,0.3584,0.1784,0.2007,-0.1393,-0.1131
+test,first_names,uniform,all,rows,1417,top3,0.6345,0.4578,0.7489,0.4395,0.4784,-0.1972,-0.1565
+test,first_names,uniform,all,rows,1417,within 1 period,0.6080,0.4244,0.6229,0.4051,0.4454,-0.2041,-0.1609
+test,first_names,uniform,all,rows,1417,balanced accuracy,0.0714,0.1147,0.2466,0.1058,0.1248,0.0344,0.0534
+test,first_names,uniform,vor 1900,rows,181,recall,0.0000,0.2320,0.5691,,,,
+test,first_names,uniform,1900er,rows,95,recall,0.0000,0.0632,0.1158,,,,
+test,first_names,uniform,1910er,rows,95,recall,0.0000,0.0526,0.1263,,,,
+test,first_names,uniform,1920er,rows,131,recall,0.0000,0.0611,0.1069,,,,
+test,first_names,uniform,1930er,rows,126,recall,0.0000,0.1270,0.1905,,,,
+test,first_names,uniform,1940er,rows,129,recall,0.0000,0.0465,0.1783,,,,
+test,first_names,uniform,1950er,rows,140,recall,0.0000,0.0500,0.1786,,,,
+test,first_names,uniform,1960er,rows,141,recall,0.0000,0.0638,0.2411,,,,
+test,first_names,uniform,1970er,rows,178,recall,0.0000,0.0843,0.2978,,,,
+test,first_names,uniform,1980er,rows,201,recall,0.0000,0.1244,0.3184,,,,
+test,first_names,uniform,1990er,rows,133,recall,0.0000,0.1203,0.1579,,,,
+test,first_names,uniform,2000er,rows,76,recall,0.0000,0.0395,0.0789,,,,
+test,first_names,uniform,2010er,rows,1246,recall,1.0000,0.0281,0.3668,,,,
+test,first_names,uniform,2020er,rows,1082,recall,0.0000,0.5129,0.5268,,,,
+test,first_names,uniform,all,periods balanced,1417,ece,,0.0350,,0.0220,0.0699,,
+test,first_names,uniform,all,rows,1417,ece,,0.0222,,0.0178,0.0346,,

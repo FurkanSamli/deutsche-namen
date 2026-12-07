@@ -55,8 +55,35 @@ Bundesland and period of a name with Bayes' rule.
   most village names (24%): besides its size, this is partly because GeoNames lists many small hamlets
   there, often with short, repeated names like "Ried", "Moos" or "Au". Repeated names are counted once
   per state, but this still raises Bayern's share, including its prior in the reverse inference.
+- **Prior of the reverse inference:** the surname prior is today's population of the Bundesländer
+  (Destatis, 2024). Most people in the Wikidata data were born in 1900–1989 (61%; 35% before 1900), when the
+  population shares of the states were different, and Wikidata's state distribution differs from the
+  population as well (e.g. Sachsen has 8.9% of the people in the data but 4.8% of today's population). On the
+  held-out people, the probabilities are therefore less well calibrated with the population prior than with
+  the state shares of the training data (expected calibration error 0.068 vs 0.019).
 
 ## Results (work in progress)
+
+**Reverse inference** (test split: names never seen in training; 95% bootstrap intervals over names). The
+baseline always predicts the most frequent class of the training data; the oracle predicts each name's most
+frequent class in the test split itself, the best possible from the name alone.
+
+| Question | Metric | Baseline | Model | Oracle |
+|---|---|---|---|---|
+| Village → Bundesland | top-1 | 26.0% (Bayern) | **41.5%** (40.3–42.8) | 100% |
+| Village → Bundesland | top-3 | 51.7% | **70.8%** (69.7–72.0) | 100% |
+| Surname → Bundesland | top-1 | 15.3% (Nordrhein-Westfalen) | 16.4% (15.8–17.0) | 47.2% |
+| First name → period | balanced accuracy | 7.1% | **11.5%** (10.6–12.5) | 24.7% |
+
+- **Villages:** a prediction counts as correct if a place with that name exists in the predicted state (the
+  oracle is 100% by this definition). The probabilities are well calibrated (expected calibration error
+  0.011). Large states dominate the top prediction: Bayern is predicted for 41% of the names, while small
+  states such as Saarland are almost never the top answer.
+- **Surnames:** one unit is a (name, state) row. The model is only 1 point above the baseline and closes 3%
+  of the gap to the oracle, so the surname model carries almost no regional signal. The website does not show
+  a surname → Bundesland estimate.
+- **First names → period:** balanced accuracy is the mean recall over the 14 periods (a constant guess gets
+  1/14). The model cannot tell the 2010s from the 2020s, which both come from the same city registers.
 
 **Human evaluation of new village names.** 50 random generated village names that occur nowhere in the
 data (temperature 1) were rated as plausible or not by a single rater (the author), with 5 hidden real
@@ -71,7 +98,8 @@ pip install -r requirements.txt
 python scripts/fetch_wikidata.py && python scripts/fetch_cities.py && python scripts/fetch_geonames.py
 python scripts/clean_cities.py && python scripts/clean_geonames.py && python scripts/clean_wikidata.py
 python scripts/build_datasets.py && python scripts/stats.py
-python train_bigram.py && python train_mlp.py && python eval_samples.py
+python train_bigram.py && python train_mlp.py
+python eval_samples.py && python eval_detail.py && python eval_reverse.py
 ```
 
 [`notebooks/explore.ipynb`](notebooks/explore.ipynb) walks through the processed data step by step.
