@@ -1,0 +1,170 @@
+split,rule,parameter,state,recall
+val,A: prior weight,alpha=0,Baden-Württemberg,0.3741
+val,A: prior weight,alpha=0,Bayern,0.4221
+val,A: prior weight,alpha=0,Brandenburg,0.1581
+val,A: prior weight,alpha=0,Hessen,0.1622
+val,A: prior weight,alpha=0,Mecklenburg-Vorpommern,0.4862
+val,A: prior weight,alpha=0,Niedersachsen,0.3154
+val,A: prior weight,alpha=0,Nordrhein-Westfalen,0.3027
+val,A: prior weight,alpha=0,Rheinland-Pfalz,0.2924
+val,A: prior weight,alpha=0,Saarland,0.0976
+val,A: prior weight,alpha=0,Sachsen,0.4014
+val,A: prior weight,alpha=0,Sachsen-Anhalt,0.1527
+val,A: prior weight,alpha=0,Schleswig-Holstein,0.4322
+val,A: prior weight,alpha=0,Thüringen,0.1847
+val,A: prior weight,alpha=0.25,Baden-Württemberg,0.3885
+val,A: prior weight,alpha=0.25,Bayern,0.5320
+val,A: prior weight,alpha=0.25,Brandenburg,0.1544
+val,A: prior weight,alpha=0.25,Hessen,0.1306
+val,A: prior weight,alpha=0.25,Mecklenburg-Vorpommern,0.4862
+val,A: prior weight,alpha=0.25,Niedersachsen,0.3558
+val,A: prior weight,alpha=0.25,Nordrhein-Westfalen,0.3564
+val,A: prior weight,alpha=0.25,Rheinland-Pfalz,0.3321
+val,A: prior weight,alpha=0.25,Saarland,0.0000
+val,A: prior weight,alpha=0.25,Sachsen,0.3979
+val,A: prior weight,alpha=0.25,Sachsen-Anhalt,0.1182
+val,A: prior weight,alpha=0.25,Schleswig-Holstein,0.3722
+val,A: prior weight,alpha=0.25,Thüringen,0.1441
+val,A: prior weight,alpha=0.5,Baden-Württemberg,0.3813
+val,A: prior weight,alpha=0.5,Bayern,0.6325
+val,A: prior weight,alpha=0.5,Brandenburg,0.1434
+val,A: prior weight,alpha=0.5,Hessen,0.0721
+val,A: prior weight,alpha=0.5,Mecklenburg-Vorpommern,0.4800
+val,A: prior weight,alpha=0.5,Niedersachsen,0.4057
+val,A: prior weight,alpha=0.5,Nordrhein-Westfalen,0.3748
+val,A: prior weight,alpha=0.5,Rheinland-Pfalz,0.2888
+val,A: prior weight,alpha=0.5,Saarland,0.0000
+val,A: prior weight,alpha=0.5,Sachsen,0.3908
+val,A: prior weight,alpha=0.5,Sachsen-Anhalt,0.0887
+val,A: prior weight,alpha=0.5,Schleswig-Holstein,0.3249
+val,A: prior weight,alpha=0.5,Thüringen,0.1081
+val,A: prior weight,alpha=0.75,Baden-Württemberg,0.3417
+val,A: prior weight,alpha=0.75,Bayern,0.7177
+val,A: prior weight,alpha=0.75,Brandenburg,0.1287
+val,A: prior weight,alpha=0.75,Hessen,0.0315
+val,A: prior weight,alpha=0.75,Mecklenburg-Vorpommern,0.4738
+val,A: prior weight,alpha=0.75,Niedersachsen,0.4218
+val,A: prior weight,alpha=0.75,Nordrhein-Westfalen,0.3890
+val,A: prior weight,alpha=0.75,Rheinland-Pfalz,0.2130
+val,A: prior weight,alpha=0.75,Saarland,0.0000
+val,A: prior weight,alpha=0.75,Sachsen,0.3768
+val,A: prior weight,alpha=0.75,Sachsen-Anhalt,0.0640
+val,A: prior weight,alpha=0.75,Schleswig-Holstein,0.2902
+val,A: prior weight,alpha=0.75,Thüringen,0.0811
+val,A: prior weight,alpha=1,Baden-Württemberg,0.2734
+val,A: prior weight,alpha=1,Bayern,0.7756
+val,A: prior weight,alpha=1,Brandenburg,0.1066
+val,A: prior weight,alpha=1,Hessen,0.0180
+val,A: prior weight,alpha=1,Mecklenburg-Vorpommern,0.4523
+val,A: prior weight,alpha=1,Niedersachsen,0.4515
+val,A: prior weight,alpha=1,Nordrhein-Westfalen,0.3748
+val,A: prior weight,alpha=1,Rheinland-Pfalz,0.1444
+val,A: prior weight,alpha=1,Saarland,0.0000
+val,A: prior weight,alpha=1,Sachsen,0.3662
+val,A: prior weight,alpha=1,Sachsen-Anhalt,0.0493
+val,A: prior weight,alpha=1,Schleswig-Holstein,0.2524
+val,A: prior weight,alpha=1,Thüringen,0.0631
+val,B: threshold,k=5,Baden-Württemberg,0.2626
+val,B: threshold,k=5,Bayern,0.7723
+val,B: threshold,k=5,Brandenburg,0.1213
+val,B: threshold,k=5,Hessen,0.0225
+val,B: threshold,k=5,Mecklenburg-Vorpommern,0.4492
+val,B: threshold,k=5,Niedersachsen,0.4286
+val,B: threshold,k=5,Nordrhein-Westfalen,0.3720
+val,B: threshold,k=5,Rheinland-Pfalz,0.1408
+val,B: threshold,k=5,Saarland,0.0488
+val,B: threshold,k=5,Sachsen,0.3486
+val,B: threshold,k=5,Sachsen-Anhalt,0.0690
+val,B: threshold,k=5,Schleswig-Holstein,0.2871
+val,B: threshold,k=5,Thüringen,0.0856
+val,C: boost,"k=5, beta=2",Baden-Württemberg,0.2680
+val,C: boost,"k=5, beta=2",Bayern,0.7723
+val,C: boost,"k=5, beta=2",Brandenburg,0.1103
+val,C: boost,"k=5, beta=2",Hessen,0.0225
+val,C: boost,"k=5, beta=2",Mecklenburg-Vorpommern,0.4523
+val,C: boost,"k=5, beta=2",Niedersachsen,0.4286
+val,C: boost,"k=5, beta=2",Nordrhein-Westfalen,0.3720
+val,C: boost,"k=5, beta=2",Rheinland-Pfalz,0.1697
+val,C: boost,"k=5, beta=2",Saarland,0.0000
+val,C: boost,"k=5, beta=2",Sachsen,0.3592
+val,C: boost,"k=5, beta=2",Sachsen-Anhalt,0.0591
+val,C: boost,"k=5, beta=2",Schleswig-Holstein,0.2808
+val,C: boost,"k=5, beta=2",Thüringen,0.0766
+val,C: boost,"k=5, beta=3",Baden-Württemberg,0.2680
+val,C: boost,"k=5, beta=3",Bayern,0.7723
+val,C: boost,"k=5, beta=3",Brandenburg,0.1103
+val,C: boost,"k=5, beta=3",Hessen,0.0225
+val,C: boost,"k=5, beta=3",Mecklenburg-Vorpommern,0.4523
+val,C: boost,"k=5, beta=3",Niedersachsen,0.4286
+val,C: boost,"k=5, beta=3",Nordrhein-Westfalen,0.3720
+val,C: boost,"k=5, beta=3",Rheinland-Pfalz,0.1697
+val,C: boost,"k=5, beta=3",Saarland,0.0000
+val,C: boost,"k=5, beta=3",Sachsen,0.3592
+val,C: boost,"k=5, beta=3",Sachsen-Anhalt,0.0591
+val,C: boost,"k=5, beta=3",Schleswig-Holstein,0.2808
+val,C: boost,"k=5, beta=3",Thüringen,0.0766
+val,C: boost,"k=5, beta=5",Baden-Württemberg,0.2680
+val,C: boost,"k=5, beta=5",Bayern,0.7723
+val,C: boost,"k=5, beta=5",Brandenburg,0.1103
+val,C: boost,"k=5, beta=5",Hessen,0.0225
+val,C: boost,"k=5, beta=5",Mecklenburg-Vorpommern,0.4523
+val,C: boost,"k=5, beta=5",Niedersachsen,0.4286
+val,C: boost,"k=5, beta=5",Nordrhein-Westfalen,0.3720
+val,C: boost,"k=5, beta=5",Rheinland-Pfalz,0.1697
+val,C: boost,"k=5, beta=5",Saarland,0.0000
+val,C: boost,"k=5, beta=5",Sachsen,0.3592
+val,C: boost,"k=5, beta=5",Sachsen-Anhalt,0.0591
+val,C: boost,"k=5, beta=5",Schleswig-Holstein,0.2808
+val,C: boost,"k=5, beta=5",Thüringen,0.0766
+val,B: threshold,k=10,Baden-Württemberg,0.2734
+val,B: threshold,k=10,Bayern,0.7756
+val,B: threshold,k=10,Brandenburg,0.1066
+val,B: threshold,k=10,Hessen,0.0180
+val,B: threshold,k=10,Mecklenburg-Vorpommern,0.4523
+val,B: threshold,k=10,Niedersachsen,0.4515
+val,B: threshold,k=10,Nordrhein-Westfalen,0.3748
+val,B: threshold,k=10,Rheinland-Pfalz,0.1444
+val,B: threshold,k=10,Saarland,0.0000
+val,B: threshold,k=10,Sachsen,0.3662
+val,B: threshold,k=10,Sachsen-Anhalt,0.0493
+val,B: threshold,k=10,Schleswig-Holstein,0.2524
+val,B: threshold,k=10,Thüringen,0.0631
+val,C: boost,"k=10, beta=2",Baden-Württemberg,0.2734
+val,C: boost,"k=10, beta=2",Bayern,0.7756
+val,C: boost,"k=10, beta=2",Brandenburg,0.1066
+val,C: boost,"k=10, beta=2",Hessen,0.0180
+val,C: boost,"k=10, beta=2",Mecklenburg-Vorpommern,0.4523
+val,C: boost,"k=10, beta=2",Niedersachsen,0.4515
+val,C: boost,"k=10, beta=2",Nordrhein-Westfalen,0.3748
+val,C: boost,"k=10, beta=2",Rheinland-Pfalz,0.1444
+val,C: boost,"k=10, beta=2",Saarland,0.0000
+val,C: boost,"k=10, beta=2",Sachsen,0.3662
+val,C: boost,"k=10, beta=2",Sachsen-Anhalt,0.0493
+val,C: boost,"k=10, beta=2",Schleswig-Holstein,0.2524
+val,C: boost,"k=10, beta=2",Thüringen,0.0631
+val,C: boost,"k=10, beta=3",Baden-Württemberg,0.2734
+val,C: boost,"k=10, beta=3",Bayern,0.7756
+val,C: boost,"k=10, beta=3",Brandenburg,0.1066
+val,C: boost,"k=10, beta=3",Hessen,0.0180
+val,C: boost,"k=10, beta=3",Mecklenburg-Vorpommern,0.4523
+val,C: boost,"k=10, beta=3",Niedersachsen,0.4515
+val,C: boost,"k=10, beta=3",Nordrhein-Westfalen,0.3748
+val,C: boost,"k=10, beta=3",Rheinland-Pfalz,0.1444
+val,C: boost,"k=10, beta=3",Saarland,0.0000
+val,C: boost,"k=10, beta=3",Sachsen,0.3662
+val,C: boost,"k=10, beta=3",Sachsen-Anhalt,0.0493
+val,C: boost,"k=10, beta=3",Schleswig-Holstein,0.2524
+val,C: boost,"k=10, beta=3",Thüringen,0.0631
+val,C: boost,"k=10, beta=5",Baden-Württemberg,0.2734
+val,C: boost,"k=10, beta=5",Bayern,0.7756
+val,C: boost,"k=10, beta=5",Brandenburg,0.1066
+val,C: boost,"k=10, beta=5",Hessen,0.0180
+val,C: boost,"k=10, beta=5",Mecklenburg-Vorpommern,0.4523
+val,C: boost,"k=10, beta=5",Niedersachsen,0.4515
+val,C: boost,"k=10, beta=5",Nordrhein-Westfalen,0.3748
+val,C: boost,"k=10, beta=5",Rheinland-Pfalz,0.1444
+val,C: boost,"k=10, beta=5",Saarland,0.0000
+val,C: boost,"k=10, beta=5",Sachsen,0.3662
+val,C: boost,"k=10, beta=5",Sachsen-Anhalt,0.0493
+val,C: boost,"k=10, beta=5",Schleswig-Holstein,0.2524
+val,C: boost,"k=10, beta=5",Thüringen,0.0631

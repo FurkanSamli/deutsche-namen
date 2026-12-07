@@ -100,6 +100,7 @@ python scripts/clean_cities.py && python scripts/clean_geonames.py && python scr
 python scripts/build_datasets.py && python scripts/stats.py
 python train_bigram.py && python train_mlp.py
 python eval_samples.py && python eval_detail.py && python eval_reverse.py
+python eval_states.py val && python learning_curve.py
 ```
 
 [`notebooks/explore.ipynb`](notebooks/explore.ipynb) walks through the processed data step by step.
