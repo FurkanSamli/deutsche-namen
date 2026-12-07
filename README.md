@@ -42,7 +42,10 @@ Bundesland and period of a name with Bayes' rule.
   dropped to remove typos and one-off spellings. Leading nobility particles (von, zu, van, de, ...) are
   removed from surnames.
 - **Villages:** the city states are merged into the surrounding state for the village model
-  (Berlin → Brandenburg, Bremen → Niedersachsen, Hamburg → Schleswig-Holstein).
+  (Berlin → Brandenburg, Bremen → Niedersachsen, Hamburg → Schleswig-Holstein). Bayern has by far the
+  most village names (24%): besides its size, this is partly because GeoNames lists many small hamlets
+  there, often with short, repeated names like "Ried", "Moos" or "Au". Repeated names are counted once
+  per state, but this still raises Bayern's share, including its prior in the reverse inference.
 
 ## Reproduce
 
