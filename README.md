@@ -32,6 +32,14 @@ Bundesland and period of a name with Bayes' rule.
   place. For these combinations the model combines what it learned about the Bundesland (from earlier
   decades) with what it learned about the decade (from the three cities), so these names are an
   extrapolation, not observed data.
+- **Weighting of the city data:** the city statistics count every newborn, while Wikidata has a few
+  thousand people per decade, so without weights München, Köln and Bonn would dominate the training data.
+  Each city period is scaled down to the size of an average Wikidata decade of the 1900s–1990s (2010s ×
+  0.069, 2020s × 0.117). The 2010s and 2020s are the weakest periods of the first-name model (test NLL
+  2.54 and 2.48 nats per character vs 1.90–2.03 for all other periods). This is partly the deliberate cost
+  of the weighting (the model sees these periods less often) and partly because the city registers list
+  many rare names. In return, modern names do not leak into earlier decades: samples for Bayern × 1950s
+  contain no more city-only names than samples for Hessen × 1950s.
 - **Name positions differ between sources:** Köln (2019 onwards) and Bonn count first given names only;
   Köln 2010–2018 and München count all given names of a child (first, second, third, ...).
 - **Small counts in München:** for privacy, München publishes "4 oder weniger" (2025: "5 oder weniger")

@@ -96,7 +96,8 @@ def sample(model, itos, cond, n, temperature=1.0, generator=None, max_len=50):
 def load_checkpoint(path):
     """A model saved by train_mlp.py -> (model, itos, checkpoint dict with settings and vocabularies)."""
     ckpt = torch.load(path)
-    model = ConditionalMLP(len(ckpt["stoi"]), ckpt["cond_sizes"], ckpt["block_size"], n_hidden=ckpt["n_hidden"])
+    model = ConditionalMLP(len(ckpt["stoi"]), ckpt["cond_sizes"], ckpt["block_size"],
+                           n_cond_embd=ckpt["n_cond_embd"], n_hidden=ckpt["n_hidden"])
     model.load_state_dict(ckpt["state_dict"])
     itos = {i: ch for ch, i in ckpt["stoi"].items()}
     return model, itos, ckpt
