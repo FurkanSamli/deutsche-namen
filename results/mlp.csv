@@ -1,0 +1,7 @@
+task,model,block_size,best_step,drop_step,train_w,val_w,test_w,train_unw,val_unw,test_unw
+first_names,MLP unconditional,5,49000,9000,1.0205,1.9928,1.8128,1.8177,2.4001,2.3526
+first_names,MLP conditional,5,32000,19000,0.8458,1.9009,1.7915,1.6601,2.2893,2.2903
+surnames,MLP unconditional,5,38000,26000,1.6435,1.8473,1.8228,1.9228,2.0156,2.0313
+surnames,MLP conditional,5,38000,24000,1.6409,1.8440,1.8208,1.9242,2.0159,2.0262
+villages,MLP unconditional,8,66000,36000,1.6332,1.6981,1.6976,1.6332,1.6981,1.6976
+villages,MLP conditional,8,91000,47000,1.5727,1.6513,1.6488,1.5727,1.6513,1.6488
