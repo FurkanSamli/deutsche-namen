@@ -1,5 +1,40 @@
 """Conditional character-level MLP (Bengio et al. 2003), as in makemore part 2."""
 import torch
+import torch.nn as nn
+
+
+class ConditionalMLP(nn.Module):
+    """Context characters + condition embeddings -> hidden tanh layer -> next-character logits.
+
+    Like the MLP in makemore, plus one embedding table per condition. No BatchNorm,
+    so that the forward pass on the website stays two matrix multiplications.
+    """
+
+    def __init__(self, vocab_size, cond_sizes, block_size, n_embd=16, n_cond_embd=8, n_hidden=256):
+        super().__init__()
+        self.block_size = block_size
+        self.wte = nn.Embedding(vocab_size, n_embd)  # one vector per character (C in makemore part 2)
+        # one table per condition, e.g. sizes [2, 14, 16] for (gender, period, state)
+        self.cond_emb = nn.ModuleList(nn.Embedding(size, n_cond_embd) for size in cond_sizes)
+        n_in = block_size * n_embd + len(cond_sizes) * n_cond_embd
+        self.lin1 = nn.Linear(n_in, n_hidden)
+        self.lin2 = nn.Linear(n_hidden, vocab_size)
+        with torch.no_grad():
+            # makemore part 3: a small last layer makes the first predictions almost
+            # uniform, so training starts at a loss of about ln(vocab_size).
+            self.lin2.weight *= 0.1
+            self.lin2.bias.zero_()
+
+    def hidden(self, X, C):
+        """Hidden-layer activations (B, n_hidden); also used for the tanh histogram."""
+        emb = self.wte(X).view(X.shape[0], -1)                             # (B, block_size * n_embd)
+        conds = [table(C[:, j]) for j, table in enumerate(self.cond_emb)]  # each (B, n_cond_embd)
+        x = torch.cat([emb, *conds], dim=1)                                # (B, n_in)
+        return torch.tanh(self.lin1(x))
+
+    def forward(self, X, C):
+        """X (B, block_size) character indices, C (B, n_conds) condition indices -> logits (B, V)."""
+        return self.lin2(self.hidden(X, C))
 
 
 def build_dataset(data, stoi, cond_vocab, split, block_size):
