@@ -43,8 +43,8 @@ def cell_summary(df, period_col, place_col):
     # reindex so that empty cells show up as 0 instead of being missing
     full = pd.MultiIndex.from_product([df["gender"].unique(), df[period_col].unique(), df[place_col].unique()])
     counts = counts.reindex(full, fill_value=0)
-    return (f"{len(counts):4d} cells | min {counts.min():6d} | median {int(counts.median()):6d} | "
-            f"< 50: {(counts < 50).mean():5.1%} | < 10: {(counts < 10).mean():5.1%}")
+    return (f"{len(counts):4d} cells | empty {(counts == 0).sum():3d} | min {counts.min():6d} | "
+            f"median {int(counts.median()):6d} | < 50: {(counts < 50).mean():5.1%} | < 10: {(counts < 10).mean():5.1%}")
 
 
 def main():
@@ -88,9 +88,15 @@ def main():
         print("    decade x 5 regions :", cell_summary(sub, "decade", "region"))
         print("    era    x 5 regions :", cell_summary(sub, "era", "region"))
 
+    print("  CHOSEN BINS, all years: gender x period ('vor 1900' + decades) x 16 states:")
+    print("    ", cell_summary(first, "period", "state"))
+    empty = first.groupby(["period", "state"])["count"].sum().unstack(fill_value=0)
+    print("    examples per period x state in the last three periods:")
+    print(empty.loc[["2000er", "2010er", "2020er"]].rename(columns=ABBR).to_string())
+
     print("=" * 100)
     print("4. SURNAMES AND VILLAGES PER STATE")
-    surnames = pd.read_csv(PROCESSED / "surnames.csv")
+    surnames = pd.read_csv(PROCESSED / "surnames.csv")  # name, state, count
     villages = pd.read_csv(PROCESSED / "villages.csv")
     per_state = pd.DataFrame({
         "surname persons": surnames.groupby("state")["count"].sum(),

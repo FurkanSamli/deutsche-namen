@@ -14,13 +14,19 @@ The thresholds below were chosen from the distribution this script prints:
   than once: e.g. in two München years, or in München and in another source.
   Names seen only once are a mix of rare names and typos ("Celiè", patronymics
   like "Sergeyova").
-- Surnames >= 1 (no threshold): single surnames on Wikidata look like real
-  surnames ("Hedtmann", "Dovenmühle"), since every spelling is a shared name
-  item; a threshold of 2 would drop half of all surnames.
+- Surnames >= 1 (no threshold): every Wikidata person counts once, and single
+  surnames look like real surnames ("Hedtmann", "Dovenmühle"), since every
+  spelling is a shared name item; a threshold of 2 would drop half of all surnames.
+
+Conditions (bins), chosen from the counts printed by stats.py:
+- First names: gender x period x 16 states. Period = "vor 1900" (one bin, few
+  persons per state and decade before 1900) or the decade from "1900er" to "2020er".
+- Surnames: state only (surnames change little over time).
+- Villages: 13 states (see clean_geonames.py), not handled here.
 
 Outputs:
-  data/processed/first_names.csv  name, gender, year, state, source, count
-  data/processed/surnames.csv     name, gender, year, state, count
+  data/processed/first_names.csv  name, gender, period, state, year, source, count
+  data/processed/surnames.csv     name, state, count
 """
 from pathlib import Path
 
@@ -30,6 +36,15 @@ PROCESSED = Path("data/processed")
 
 MIN_FIRST_NAME_COUNT = 3
 MIN_SURNAME_COUNT = 1
+
+
+def period_of(year):
+    """Birth year -> period bin: 1957 -> "1950er", 1873 -> "vor 1900".
+
+    The German "1950er" (= 1950s) keeps every label a string; with plain "1950"
+    pandas would read some labels back as numbers and others as text.
+    """
+    return "vor 1900" if year < 1900 else f"{year // 10 * 10}er"
 
 
 def show_distribution(df, label):
@@ -64,8 +79,11 @@ def main():
     city_first = city.rename(columns={"city": "source"})[["name", "gender", "year", "state", "source", "count"]]
     first = pd.concat([wd_first, city_first], ignore_index=True)
 
-    surnames = (wd.rename(columns={"surname": "name", "birth_year": "year"})
-                  .groupby(["name", "gender", "year", "state"]).size().reset_index(name="count"))
+    first["period"] = first["year"].map(period_of)
+    first = first[["name", "gender", "period", "state", "year", "source", "count"]]
+
+    # Surnames are conditioned on the state only: count persons per (surname, state).
+    surnames = wd.rename(columns={"surname": "name"}).groupby(["name", "state"]).size().reset_index(name="count")
 
     first_totals = show_distribution(first, "FIRST NAMES (Wikidata + cities)")
     surname_totals = show_distribution(surnames, "SURNAMES (Wikidata)")
