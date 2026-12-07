@@ -1,6 +1,7 @@
 """Conditional character-level MLP (Bengio et al. 2003), as in makemore part 2."""
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 
 class ConditionalMLP(nn.Module):
@@ -61,3 +62,20 @@ def build_dataset(data, stoi, cond_vocab, split, block_size):
             W.append(row.weight)
             context = context[1:] + [ix]  # crop and append
     return torch.tensor(X), torch.tensor(C), torch.tensor(Y), torch.tensor(W, dtype=torch.float64)
+
+
+@torch.no_grad()
+def evaluate(model, X, C, Y, W, weighted=True, chunk=50_000):
+    """Average negative log-likelihood per predicted character, like nll() in src/bigram.py.
+
+    weighted=True: sum(w * nll) / sum(w) with the row weights (the training objective);
+    weighted=False: every (name, conditions) row counts once (w = 1).
+    Runs in chunks, so that large splits do not need one huge logits tensor.
+    """
+    w = W if weighted else torch.ones_like(W)
+    total = 0.0
+    for i in range(0, len(Y), chunk):
+        logits = model(X[i:i + chunk], C[i:i + chunk])
+        nll = F.cross_entropy(logits, Y[i:i + chunk], reduction="none")  # one value per example
+        total += (w[i:i + chunk] * nll.double()).sum().item()
+    return total / w.sum().item()
