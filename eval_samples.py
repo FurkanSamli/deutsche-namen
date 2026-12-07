@@ -13,6 +13,8 @@ Writes
   results/leakage.csv             first names in Bayern x 1950er vs Hessen x 1950er (and Bayern x 2020er):
                                   share of samples that occur only in the city data (2010-2025)
   results/novel_examples.csv      40 samples per task that occur nowhere in the data (T = 1)
+  results/human_eval.csv          50 other such samples per task with an empty "plausible" column,
+                                  rated by hand (1 = plausible name, 0 = not); never overwritten
 
 Run from the project root: python eval_samples.py
 """
@@ -33,6 +35,8 @@ LEAKAGE_CELLS = [("1950er", "Bayern"), ("1950er", "Hessen"), ("2020er", "Bayern"
 # the Bayern-Hessen difference; 2,500 brings it to ~0.25 points.
 LEAKAGE_SAMPLES = 2_500
 N_EXAMPLES = 40
+N_HUMAN = 50
+HUMAN_EVAL = Path("results/human_eval.csv")
 SEED = 0
 RESULTS, CHECKPOINTS = Path("results"), Path("checkpoints")
 GROUPS = ["in train", "only in val/test", "nowhere"]
@@ -106,7 +110,7 @@ def source_group(names, raw):
 
 
 def main():
-    novelty, gender_rows, leakage, examples = [], [], [], []
+    novelty, gender_rows, leakage, examples, human = [], [], [], [], []
     for task in TASKS:
         data, _, _, _ = load_task(task)
         model, itos, cond_vocab = load_model(task)
@@ -124,7 +128,11 @@ def main():
                 gender_rows += [{"T": T, **row} for row in gender_consistency(samples, data, cond_vocab)]
             if T == 1.0:
                 nowhere = samples[samples["group"] == "nowhere"]
-                examples.append(nowhere.sample(N_EXAMPLES, random_state=SEED).assign(task=task))
+                shown = nowhere.sample(N_EXAMPLES, random_state=SEED)
+                examples.append(shown.assign(task=task))
+                # For the human rating: other names than the 40 shown in the notebook, each name once.
+                rest = nowhere[~nowhere["name"].isin(shown["name"])].drop_duplicates("name")
+                human.append(rest.sample(N_HUMAN, random_state=SEED).assign(task=task))
 
     # Leakage: do modern names from the city data (only Bayern and NRW, 2010-2025) leak into old periods
     # through the shared Bayern state embedding? Hessen has no city data and serves as the baseline.
@@ -150,6 +158,12 @@ def main():
         print(f"\n{name}\n" + table.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
     cols = ["task", "name", "gender", "period", "state"]
     pd.concat(examples)[cols].to_csv(RESULTS / "novel_examples.csv", index=False)
+    # The human evaluation file is filled in by hand, so a rerun must never overwrite it.
+    if HUMAN_EVAL.exists():
+        print(f"\n{HUMAN_EVAL} exists (it may already be rated): not overwritten")
+    else:
+        pd.concat(human)[cols].assign(plausible="").to_csv(HUMAN_EVAL, index=False)
+        print(f"\nwrote {HUMAN_EVAL}: fill in the plausible column with 1 or 0")
 
 
 if __name__ == "__main__":
