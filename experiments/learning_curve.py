@@ -6,7 +6,7 @@ not the rows, because the split is by name; the subsets are nested (the 25% name
 The 100% point is the model of train_mlp.py itself (results/mlp.csv). If the validation NLL still falls
 clearly from 75% to 100%, more data of the same kind would probably help.
 
-Writes results/learning_curve.csv. Run from the project root after train_mlp.py: python learning_curve.py
+Writes results/learning_curve.csv. Run from the project root after train_mlp: python -m experiments.learning_curve
 """
 from pathlib import Path
 
@@ -16,7 +16,7 @@ import torch
 
 from src.dataset import TASKS, load_task
 from src.mlp import build_dataset, evaluate
-from train_mlp import train, train_args
+from experiments.train_mlp import train, train_args
 
 SEED = 42
 FRACTIONS = [0.25, 0.5, 0.75]

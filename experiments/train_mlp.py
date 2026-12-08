@@ -15,7 +15,7 @@ Writes
   checkpoints/tuning/<task>_<run>.pt   the model of every GRIDS setting, for eval_detail.py
 The website model is trained later on all splits with the chosen settings (see the export step).
 
-Run from the project root: python train_mlp.py
+Run from the project root: python -m experiments.train_mlp
 """
 import copy
 import time

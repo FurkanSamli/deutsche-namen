@@ -108,9 +108,9 @@ pip install -r requirements.txt
 python scripts/fetch_wikidata.py && python scripts/fetch_cities.py && python scripts/fetch_geonames.py
 python scripts/clean_cities.py && python scripts/clean_geonames.py && python scripts/clean_wikidata.py
 python scripts/build_datasets.py && python scripts/stats.py
-python train_bigram.py && python train_mlp.py
-python eval_samples.py && python eval_detail.py && python eval_reverse.py
-python eval_states.py val && python learning_curve.py
+python -m experiments.train_bigram && python -m experiments.train_mlp
+python -m experiments.eval_samples && python -m experiments.eval_detail && python -m experiments.eval_reverse
+python -m experiments.eval_states && python -m experiments.learning_curve
 ```
 
 [`notebooks/explore.ipynb`](notebooks/explore.ipynb) walks through the processed data step by step.

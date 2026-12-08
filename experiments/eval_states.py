@@ -15,7 +15,7 @@
    training names. Plus the most distinctive suffixes per state and their shares in the neighbor states.
 
 Writes results/decision_rules.csv, state_recall.csv, state_difficulty.csv, state_suffixes.csv
-(each with a split column). Run from the project root: python eval_states.py [val] [test]   (default: both)
+(each with a split column). Run from the project root: python -m experiments.eval_states [val] [test]   (default: both)
 The rules were compared on val; test was evaluated once, for the chosen rule only (TEST_RULES).
 """
 import sys
@@ -27,7 +27,7 @@ import torch
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import LogisticRegression
 
-from eval_reverse import cond_grid, setup
+from experiments.eval_reverse import cond_grid, setup
 from src.reverse import log_likelihood
 
 ALPHAS = [0.0, 0.25, 0.5, 0.75, 1.0]

@@ -5,7 +5,7 @@ validation NLL. Prints a results table per task and writes
   results/bigram.csv       final models with train/val/test NLL
   results/bigram_grid.csv  val NLL of every (k, lambda) of the interpolation, for the notebook
 
-Run from the project root: python train_bigram.py
+Run from the project root: python -m experiments.train_bigram
 """
 import math
 from pathlib import Path

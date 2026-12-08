@@ -18,7 +18,7 @@
 Writes results/nll_breakdown.csv, c2st.csv, c2st_features.csv, lengths.csv, suffixes.csv, jsd.csv,
        suffix_strength.csv
 
-Run from the project root after train_bigram.py and train_mlp.py: python eval_detail.py
+Run from the project root after train_bigram and train_mlp: python -m experiments.eval_detail
 """
 from pathlib import Path
 

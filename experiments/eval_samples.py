@@ -18,7 +18,7 @@ Writes
                                   Only the villages were rated (the other rows were removed); the 5 real
                                   names mixed in as controls are in results/human_eval_controls.csv
 
-Run from the project root: python eval_samples.py
+Run from the project root: python -m experiments.eval_samples
 """
 from pathlib import Path
 

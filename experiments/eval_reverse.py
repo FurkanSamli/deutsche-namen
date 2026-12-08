@@ -18,7 +18,7 @@ period has the same total weight (the prior is uniform), within a period by peop
 Confidence intervals: 95% bootstrap over names (rows of the same name are resampled together).
 
 Writes results/reverse.csv, reverse_calibration.csv, reverse_confusion.csv.
-Run from the project root: python eval_reverse.py [val] [test]   (default: both)
+Run from the project root: python -m experiments.eval_reverse [val] [test]   (default: both)
 The code was developed on val; test was evaluated once at the end.
 """
 import sys
@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from eval_samples import allowed_cells
+from experiments.eval_samples import allowed_cells
 from src.dataset import load_task
 from src.mlp import load_checkpoint
 from src.reverse import log_likelihood, period_loglik, period_weights, population_prior, posterior, topk_correct
