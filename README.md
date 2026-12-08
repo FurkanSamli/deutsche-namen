@@ -84,6 +84,16 @@ frequent class in the test split itself, the best possible from the name alone.
   a surname → Bundesland estimate.
 - **First names → period:** balanced accuracy is the mean recall over the 14 periods (a constant guess gets
   1/14). The model cannot tell the 2010s from the 2020s, which both come from the same city registers.
+- **Why some states are hard:** recall per state follows the number of village names (Spearman 0.90 over the
+  13 states), and 58% of the errors go to a neighboring state (35% expected by chance), because naming regions
+  cross state borders (e.g. names ending in -eiler: 14.2% of the names in Saarland, 4.7% in Baden-Württemberg,
+  4.4% in Rheinland-Pfalz). On the website the bars show the posterior; the single answer ("Am typischsten für")
+  is the state with the highest ratio P(name | state) / P(name), which finds small states more often (balanced
+  accuracy 28.7% vs 24.8%) at the cost of top-1 (34.9% vs 41.5%).
+- **A classifier is better at this:** a logistic regression on character 1–4-grams, trained only to tell the
+  states apart, reaches 51.4% top-1 on the same test names but finds the same states hard (Spearman 0.97 between
+  the per-state recalls). The generative model spends most of its capacity on the names themselves; its
+  purpose here is generating names, and the reverse direction is a by-product.
 
 **Human evaluation of new village names.** 50 random generated village names that occur nowhere in the
 data (temperature 1) were rated as plausible or not by a single rater (the author), with 5 hidden real

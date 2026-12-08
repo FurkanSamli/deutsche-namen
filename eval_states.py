@@ -15,7 +15,8 @@
    training names. Plus the most distinctive suffixes per state and their shares in the neighbor states.
 
 Writes results/decision_rules.csv, state_recall.csv, state_difficulty.csv, state_suffixes.csv
-(each with a split column). Run from the project root: python eval_states.py val   (test: once at the end)
+(each with a split column). Run from the project root: python eval_states.py [val] [test]   (default: both)
+The rules were compared on val; test was evaluated once, for the chosen rule only (TEST_RULES).
 """
 import sys
 from pathlib import Path
@@ -32,6 +33,9 @@ from src.reverse import log_likelihood
 ALPHAS = [0.0, 0.25, 0.5, 0.75, 1.0]
 THRESHOLDS = [5, 10]
 BOOSTS = [2, 3, 5]
+# Chosen on val: alpha = 0 for the single answer ("Am typischsten für"); alpha = 1 is the posterior of the
+# probability bars. Only these two are evaluated on test.
+TEST_RULES = {"alpha=0", "alpha=1"}
 SUFFIX_LENGTHS = range(2, 6)
 MIN_SHARE = 0.01   # a typical suffix ends at least 1% of the state's training names ...
 MIN_LIFT = 3       # ... and is at least 3 times as common there as in the rest of Germany
@@ -147,7 +151,7 @@ def errors_to_neighbors(true_state, pred, labels):
 
 
 def main():
-    splits = sys.argv[1:] or ["val"]
+    splits = sys.argv[1:] or ["val", "test"]
     out = {"decision_rules": [], "state_recall": [], "state_difficulty": [], "state_suffixes": []}
     for split in splits:
         data, stoi, cond_vocab, model, rows, names, index = setup("villages", split)
@@ -164,7 +168,10 @@ def main():
 
         # 1. decision rules
         recalls = {}
-        for rule, param, pred in decision_rules(loglik, log_prior):
+        rules = decision_rules(loglik, log_prior)
+        if split == "test":
+            rules = [r for r in rules if r[1] in TEST_RULES]
+        for rule, param, pred in rules:
             scores, recall = evaluate_rule(pred, truth, single)
             out["decision_rules"].append({"split": split, "rule": rule, "parameter": param, **scores,
                                           "predicted_states": len(np.unique(pred))})

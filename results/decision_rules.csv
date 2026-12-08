@@ -13,3 +13,6 @@ val,C: boost,"k=10, beta=2",0.4245,0.4136,0.2560,12
 val,C: boost,"k=10, beta=3",0.4245,0.4136,0.2560,12
 val,C: boost,"k=10, beta=5",0.4245,0.4136,0.2560,12
 val,logistic regression (check),,0.5337,0.5259,0.4144,13
+test,A: prior weight,alpha=0,0.3486,0.3410,0.2869,13
+test,A: prior weight,alpha=1,0.4150,0.4037,0.2477,12
+test,logistic regression (check),,0.5138,0.5046,0.3906,13
