@@ -10,10 +10,11 @@ Decisions (based on the counts in data/raw/geonames/DE.txt):
 - Drop two-word names that describe a location rather than name a village
   ("Am Berg", "Siedlung Nord", "Bahnhof ...").
 - Drop names with digits, brackets, dots, commas or slashes.
-- Merge the city states into the surrounding state (Berlin -> Brandenburg,
-  Bremen -> Niedersachsen, Hamburg -> Schleswig-Holstein): their "villages"
-  are city districts, and there are only ~100-250 per city state.
-  (Person names keep the city states as separate states.)
+- Drop the places in the city states Berlin, Hamburg and Bremen: they are city
+  districts (e.g. "Siemensstadt"), not villages. Earlier they were merged into the
+  surrounding state, which taught the model Berlin district names as Brandenburg
+  villages. Sections of other cities (feature code PPLX) are kept for now; filtering
+  them is future work (see README). (Person names keep the city states.)
 - Deduplicate (name, state): many states have several places called "Neudorf".
 - Split train/val/test by *name*, not by row: a name that occurs in several
   states always lands in the same split, so no test name is seen in training.
@@ -54,7 +55,7 @@ COLUMNS = ["geonameid", "name", "asciiname", "alternatenames", "latitude", "long
            "feature_class", "feature_code", "country_code", "cc2", "admin1", "admin2",
            "admin3", "admin4", "population", "elevation", "dem", "timezone", "modified"]
 
-VILLAGE_MERGE = {"Berlin": "Brandenburg", "Bremen": "Niedersachsen", "Hamburg": "Schleswig-Holstein"}
+CITY_STATES = {"Berlin", "Hamburg", "Bremen"}
 
 DROP_CODES = {"PPLH", "PPLQ", "PPLW", "PPLCH"}
 DROP_FIRST_WORDS = {"Am", "An", "Auf", "Im", "In", "Siedlung", "Kolonie", "Bahnhof", "Ausbau", "Hof"}
@@ -76,7 +77,11 @@ def main():
           f"{(valid & descriptive).sum()} descriptive two-word names")
 
     villages = pd.DataFrame({"name": names[keep], "state": df.loc[keep, "admin1"].map(STATES)})
-    villages["state"] = villages["state"].replace(VILLAGE_MERGE)
+    city = villages["state"].isin(CITY_STATES)
+    print(f"dropped {city.sum()} places in the city states {sorted(CITY_STATES)} "
+          f"({villages.loc[city, 'name'].nunique()} distinct names), e.g. "
+          f"{villages.loc[city, 'name'].sample(5, random_state=0).tolist()}")
+    villages = villages[~city]
     n_places = len(villages)
     # Each (name, state) counts once: the model learns naming patterns, not how often
     # a hamlet name like "Ried" repeats (see README).
