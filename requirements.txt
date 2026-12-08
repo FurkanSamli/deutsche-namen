@@ -8,3 +8,5 @@ scikit-learn==1.9.1
 # for notebooks/explore.ipynb
 ipykernel==7.4.0
 nbconvert==7.17.2
+# tests (python -m pytest)
+pytest==9.2.0

@@ -116,4 +116,6 @@ python -m experiments.eval_samples && python -m experiments.eval_detail && pytho
 python -m experiments.eval_states && python -m experiments.learning_curve
 ```
 
+Tests (split by name, encoding, likelihood used for reverse inference): `python -m pytest`.
+
 [`notebooks/explore.ipynb`](notebooks/explore.ipynb) walks through the processed data step by step.
