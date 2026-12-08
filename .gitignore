@@ -11,3 +11,6 @@ checkpoints/
 
 # macOS
 .DS_Store
+
+# Backup of the checkpoints before the cleanup (local only)
+checkpoints_v0.1/
