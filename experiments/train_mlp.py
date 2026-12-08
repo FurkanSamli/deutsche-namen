@@ -28,6 +28,10 @@ import torch.nn.functional as F
 from src.dataset import TASKS, load_task
 from src.mlp import ConditionalMLP, build_dataset, char_nll, evaluate
 
+# Reproducible training: PyTorch raises an error instead of silently using an operation whose result
+# can change between runs (matters on GPUs; on the CPU the ops used here are deterministic anyway).
+torch.use_deterministic_algorithms(True)
+
 SEED = 42
 BLOCK_SIZES = [3, 5, 8]
 BATCH_SIZE = 64

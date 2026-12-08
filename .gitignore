@@ -14,3 +14,7 @@ checkpoints/
 
 # Backup of the checkpoints before the cleanup (local only)
 checkpoints_v0.1/
+
+# Intermediate files, re-created from data/raw/ by the data scripts (not part of the snapshot)
+data/processed/wikidata_persons.csv
+data/processed/city_first_names.csv
