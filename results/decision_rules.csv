@@ -1,18 +1,18 @@
 split,rule,parameter,top1,top1_single,balanced_accuracy,predicted_states
-val,A: prior weight,alpha=0,0.3490,0.3413,0.2909,13
-val,A: prior weight,alpha=0.25,0.3857,0.3772,0.2899,12
-val,A: prior weight,alpha=0.5,0.4123,0.4012,0.2839,12
-val,A: prior weight,alpha=0.75,0.4234,0.4129,0.2715,12
-val,A: prior weight,alpha=1,0.4245,0.4136,0.2560,12
-val,B: threshold,k=5,0.4229,0.4118,0.2622,13
-val,C: boost,"k=5, beta=2",0.4234,0.4125,0.2593,12
-val,C: boost,"k=5, beta=3",0.4234,0.4125,0.2593,12
-val,C: boost,"k=5, beta=5",0.4234,0.4125,0.2593,12
-val,B: threshold,k=10,0.4245,0.4136,0.2560,12
-val,C: boost,"k=10, beta=2",0.4245,0.4136,0.2560,12
-val,C: boost,"k=10, beta=3",0.4245,0.4136,0.2560,12
-val,C: boost,"k=10, beta=5",0.4245,0.4136,0.2560,12
-val,logistic regression (check),,0.5337,0.5259,0.4144,13
-test,A: prior weight,alpha=0,0.3486,0.3410,0.2869,13
-test,A: prior weight,alpha=1,0.4150,0.4037,0.2477,12
-test,logistic regression (check),,0.5138,0.5046,0.3906,13
+val,A: prior weight,alpha=0,0.3666,0.3556,0.3158,13
+val,A: prior weight,alpha=0.25,0.4135,0.4012,0.3124,13
+val,A: prior weight,alpha=0.5,0.4421,0.4303,0.3055,13
+val,A: prior weight,alpha=0.75,0.4505,0.4409,0.2920,12
+val,A: prior weight,alpha=1,0.4555,0.4462,0.2795,12
+val,B: threshold,k=5,0.4481,0.4384,0.2880,13
+val,C: boost,"k=5, beta=2",0.4548,0.4448,0.2863,12
+val,C: boost,"k=5, beta=3",0.4547,0.4446,0.2862,13
+val,C: boost,"k=5, beta=5",0.4542,0.4441,0.2857,13
+val,B: threshold,k=10,0.4553,0.4461,0.2792,13
+val,C: boost,"k=10, beta=2",0.4555,0.4462,0.2795,12
+val,C: boost,"k=10, beta=3",0.4553,0.4461,0.2792,13
+val,C: boost,"k=10, beta=5",0.4553,0.4461,0.2792,13
+val,logistic regression (check),,0.5321,0.5243,0.4117,13
+test,A: prior weight,alpha=0,0.3695,0.3625,0.3098,13
+test,A: prior weight,alpha=1,0.4459,0.4354,0.2752,12
+test,logistic regression (check),,0.5153,0.5074,0.3923,13

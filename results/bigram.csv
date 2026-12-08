@@ -1,10 +1,10 @@
-task,model,k,lambda,train_w,val_w,train_unw,val_unw
-first_names,unconditional,2.0000,,2.2738,2.4949,2.5812,2.6648
-first_names,per cell,0.1000,,1.9777,2.5816,2.4034,2.6697
-first_names,interpolated,0.0100,0.6000,2.0180,2.4225,2.3585,2.5389
-surnames,unconditional,0.5000,,2.3783,2.4005,2.4838,2.4949
-surnames,per cell,0.1000,,2.3573,2.3933,2.4736,2.4963
-surnames,interpolated,0.0100,0.5000,2.3616,2.3906,2.4715,2.4886
-villages,unconditional,0.1000,,2.4265,2.4279,2.4265,2.4279
-villages,per cell,0.1000,,2.3448,2.3616,2.3448,2.3616
-villages,interpolated,0.1000,0.9000,2.3463,2.3604,2.3463,2.3604
+task,model,k,lambda,train_w,val_w,test_w,train_unw,val_unw,test_unw
+first_names,unconditional,2.0000,,2.2738,2.4949,2.3408,2.5812,2.6648,2.6389
+first_names,per cell,0.1000,,1.9777,2.5816,2.4116,2.4034,2.6697,2.6332
+first_names,interpolated,0.0100,0.6000,2.0180,2.4225,2.2848,2.3585,2.5389,2.5051
+surnames,unconditional,0.5000,,2.3783,2.4005,2.3419,2.4838,2.4949,2.4881
+surnames,per cell,0.1000,,2.3573,2.3933,2.3385,2.4736,2.4963,2.4897
+surnames,interpolated,0.0100,0.5000,2.3616,2.3906,2.3342,2.4715,2.4886,2.4818
+villages,unconditional,0.1000,,2.4265,2.4279,2.4367,2.4265,2.4279,2.4367
+villages,per cell,0.1000,,2.3448,2.3616,2.3694,2.3448,2.3616,2.3694
+villages,interpolated,0.1000,0.9000,2.3463,2.3604,2.3682,2.3463,2.3604,2.3682

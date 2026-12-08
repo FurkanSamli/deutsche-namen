@@ -1,7 +1,7 @@
 T,gender,known_samples,only_other_gender,most_frequent
-0.5000,f,2788,0.0075,"heinrich (3), richard (2), leone (2), josef (2), helmut (1)"
-0.5000,m,3709,0.0008,"silke (1), fiona (1), dalin (1)"
-1.0000,f,1186,0.0354,"pete (4), josa (2), josif (2), jose (2), henri (2)"
-1.0000,m,2313,0.0061,"rose (1), gerta (1), adila (1), rachel (1), caro (1)"
-1.2000,f,719,0.0459,"josef (4), pete (3), fran (2), josa (1), helmut (1)"
-1.2000,m,1581,0.0114,"christin (3), annik (2), christiane (1), rommy (1), sona (1)"
+0.5000,f,2989,0.0047,"josef (4), gerd (2), alim (1), gerhard (1), berke (1)"
+0.5000,m,3743,0.0000,
+1.0000,f,1486,0.0363,"johannes (4), gerd (3), jose (2), josef (2), henri (2)"
+1.0000,m,2617,0.0034,"helke (1), henny (1), alke (1), jara (1), rose (1)"
+1.2000,f,923,0.0618,"karsten (3), josa (2), bert (2), pete (2), imar (2)"
+1.2000,m,1821,0.0077,"janan (1), elim (1), gerdi (1), margo (1), almut (1)"

@@ -1,7 +1,7 @@
-task,model,block_size,n_hidden,weight_decay,n_cond_embd,balance_states,best_step,drop_step,train_w,train_unw,val_w,val_unw,val_unw_seed_mean,val_unw_seed_std
-first_names,MLP unconditional,5,512,0.1000,8,False,39000,24000,1.0564,1.8044,1.8608,2.2488,2.2587,0.0147
-first_names,MLP conditional,5,512,0.1000,8,False,39000,27000,0.8975,1.6589,1.7487,2.1309,2.1414,0.0135
-surnames,MLP unconditional,5,512,0.0100,8,False,44000,21000,1.6104,1.8897,1.8306,1.9985,2.0007,0.0022
-surnames,MLP conditional,5,512,0.0100,8,False,42000,32000,1.5789,1.8667,1.8339,1.9964,1.9935,0.0025
-villages,MLP unconditional,5,512,0.0100,8,False,67000,40000,1.6107,1.6107,1.6762,1.6762,1.6721,0.0037
-villages,MLP conditional,5,512,0.0100,8,False,51000,38000,1.5542,1.5542,1.6268,1.6268,1.6247,0.0027
+task,model,block_size,n_hidden,weight_decay,n_cond_embd,balance_states,best_step,drop_step,train_w,train_unw,val_w,val_unw,val_unw_seed_mean,val_unw_seed_std,test_w,test_unw
+first_names,MLP unconditional,5,512,0.1000,8,False,39000,24000,1.0564,1.8044,1.8608,2.2488,2.2587,0.0147,1.7554,2.2468
+first_names,MLP conditional,5,512,0.1000,8,False,39000,27000,0.8975,1.6589,1.7487,2.1309,2.1414,0.0135,1.7524,2.1571
+surnames,MLP unconditional,5,512,0.0100,8,False,44000,21000,1.6104,1.8897,1.8306,1.9985,2.0007,0.0022,1.7907,2.0104
+surnames,MLP conditional,5,512,0.0100,8,False,42000,32000,1.5789,1.8667,1.8339,1.9964,1.9935,0.0025,1.7943,2.0080
+villages,MLP unconditional,5,512,0.0100,8,False,67000,40000,1.6107,1.6107,1.6762,1.6762,1.6721,0.0037,1.6780,1.6780
+villages,MLP conditional,5,512,0.0100,8,False,51000,38000,1.5542,1.5542,1.6268,1.6268,1.6247,0.0027,1.6299,1.6299
