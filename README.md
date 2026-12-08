@@ -119,3 +119,8 @@ python -m experiments.eval_states && python -m experiments.learning_curve
 Tests (split by name, encoding, likelihood used for reverse inference): `python -m pytest`.
 
 [`notebooks/explore.ipynb`](notebooks/explore.ipynb) walks through the processed data step by step.
+
+## License
+
+Source-available under [PolyForm Noncommercial 1.0.0](LICENSE). Free for personal, educational and research use;
+commercial use requires permission. Data: see [data/DATA.md](data/DATA.md).
