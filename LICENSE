@@ -1,0 +1,30 @@
+Copyright (c) 2026 Furkan Fatih Samli. All rights reserved.
+
+Permitted without asking:
+- Viewing the source code in this repository.
+- Running the code locally to reproduce the results, for personal or educational purposes.
+
+Not permitted without prior written permission from the copyright holder:
+- Modifying the code and publishing or distributing it, modified or unmodified.
+- Using the code, or parts of it, in other projects.
+- Any commercial use of the code, the results or the trained models.
+- Using, copying or distributing the trained model weights, including the weights exported for the website.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL
+THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE
+SOFTWARE.
+
+
+DATA
+
+The data used by this project are not covered by the license above. They remain under their original
+licenses:
+- Wikidata: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- GeoNames: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Statistisches Amt München, first names of newborns: Datenlizenz Deutschland – Namensnennung – Version 2.0
+  (dl-de/by-2-0, https://www.govdata.de/dl-de/by-2-0)
+- Standesamt Stadt Köln, first names of newborns (via open.nrw): Datenlizenz Deutschland – Zero – Version 2.0
+  (dl-de/zero-2-0, https://www.govdata.de/dl-de/zero-2-0)
+- Bundesstadt Bonn, first names of newborns (via open.nrw): CC0 1.0
+- Statistisches Bundesamt (Destatis), population of the Bundesländer (data/population.csv):
+  © Statistisches Bundesamt (Destatis), 2025; reproduction and distribution permitted with source attribution.
