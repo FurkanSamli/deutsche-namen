@@ -1,13 +1,16 @@
 """Bigram baselines for the three tasks: unconditional, per cell, and interpolated.
 
-k (add-k smoothing) and lambda (interpolation weight) are chosen on the weighted
-validation NLL. Prints a results table per task and writes
-  results/bigram.csv       final models with train/val/test NLL
+k (add-k smoothing) and lambda (interpolation weight) are chosen on the unweighted
+validation NLL (every (name, conditions) row once), the main metric, as for the MLP.
+Prints a results table per task and writes
+  results/bigram.csv       final models with train/val NLL (+ test NLL with --test)
   results/bigram_grid.csv  val NLL of every (k, lambda) of the interpolation, for the notebook
 
 Run from the project root: python -m experiments.train_bigram
+The test split is used only with --test, once at the very end; nothing is chosen with it.
 """
 import math
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -17,7 +20,6 @@ from src.dataset import TASKS, load_task
 
 K_GRID = [0.001, 0.01, 0.1, 0.5, 1, 2]
 LAMBDA_GRID = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99, 1]
-SPLITS = ("train", "val", "test")
 RESULTS = Path("results")
 
 
@@ -29,11 +31,11 @@ def show_heaviest_test_names(data, n=10):
           + ", ".join(f"{name} {s:.1%}" for name, s in share.items()))
 
 
-def run(task):
+def run(task, splits):
     data, stoi, itos, cond_vocab = load_task(task)
     N = count_bigrams(data, stoi, cond_vocab)     # one count table per cell
     U = N.sum(dim=tuple(range(len(cond_vocab))))  # unconditional counts: summed over all cells
-    pairs = {split: pairs_of(data, stoi, cond_vocab, split) for split in SPLITS}
+    pairs = {split: pairs_of(data, stoi, cond_vocab, split) for split in splits}
 
     # 1. Unconditional: the same (V, V) table for every cell (expand is a view, no copy).
     def P_unconditional(k):
@@ -43,8 +45,8 @@ def run(task):
     def P_cell(k):
         return bigram_probs(N, k)
 
-    val_u = {k: nll(P_unconditional(k), pairs["val"]) for k in K_GRID}
-    val_c = {k: nll(P_cell(k), pairs["val"]) for k in K_GRID}
+    val_u = {k: nll(P_unconditional(k), pairs["val"], weighted=False) for k in K_GRID}
+    val_c = {k: nll(P_cell(k), pairs["val"], weighted=False) for k in K_GRID}
     k_u = min(val_u, key=val_u.get)
     k_c = min(val_c, key=val_c.get)
 
@@ -53,8 +55,8 @@ def run(task):
         return interpolate(N, U, k, k_u, lam)
 
     settings = [(k, lam) for k in K_GRID for lam in LAMBDA_GRID]
-    val_mix = {s: nll(P_mix(*s), pairs["val"]) for s in settings}
-    val_mix_unw = {s: nll(P_mix(*s), pairs["val"], weighted=False) for s in settings}
+    val_mix = {s: nll(P_mix(*s), pairs["val"], weighted=False) for s in settings}
+    val_mix_w = {s: nll(P_mix(*s), pairs["val"]) for s in settings}
     k_i, lam = min(val_mix, key=val_mix.get)
 
     # The interpolation must contain both models as its end points.
@@ -69,9 +71,9 @@ def run(task):
     rows = []
     for model, (k, lam_, P) in models.items():
         row = {"task": task, "model": model, "k": k, "lambda": lam_}
-        for split in SPLITS:
+        for split in splits:
             row[f"{split}_w"] = nll(P, pairs[split])
-        for split in SPLITS:
+        for split in splits:
             row[f"{split}_unw"] = nll(P, pairs[split], weighted=False)
         rows.append(row)
     table = pd.DataFrame(rows)
@@ -79,19 +81,20 @@ def run(task):
     print(f"\n=== {task}: {len(stoi)} characters | reference: uniform NLL = ln {len(stoi)} = {math.log(len(stoi)):.4f}")
     print("NLL per character in nats; _w = weighted (training objective), _unw = every (name, conditions) row once")
     print(table.drop(columns="task").to_string(index=False, float_format=lambda x: f"{x:.4f}"))
-    k_unw, lam_unw = min(val_mix_unw, key=val_mix_unw.get)
-    print(f"(choosing on the unweighted val NLL would give k={k_unw}, lambda={lam_unw})")
-    if TASKS[task]["weight"]:  # villages: every row has weight 1
+    k_w, lam_w = min(val_mix_w, key=val_mix_w.get)
+    print(f"(choosing on the weighted val NLL would give k={k_w}, lambda={lam_w})")
+    if "test" in splits and TASKS[task]["weight"]:  # villages: every row has weight 1
         show_heaviest_test_names(data)
 
-    grid = pd.DataFrame([{"task": task, "k": k, "lambda": l, "val_w": val_mix[(k, l)], "val_unw": val_mix_unw[(k, l)]}
+    grid = pd.DataFrame([{"task": task, "k": k, "lambda": l, "val_w": val_mix_w[(k, l)], "val_unw": val_mix[(k, l)]}
                          for k, l in settings])
     return table, grid
 
 
 def main():
     RESULTS.mkdir(exist_ok=True)
-    tables, grids = zip(*(run(task) for task in TASKS))
+    splits = ("train", "val", "test") if "--test" in sys.argv else ("train", "val")
+    tables, grids = zip(*(run(task, splits) for task in TASKS))
     pd.concat(tables).to_csv(RESULTS / "bigram.csv", index=False, float_format="%.4f")
     pd.concat(grids).to_csv(RESULTS / "bigram_grid.csv", index=False, float_format="%.4f")
 

@@ -1,14 +1,22 @@
 """Train the conditional MLP for the three tasks.
 
-For each task: train with every block_size in BLOCK_SIZES and keep the one with the best weighted
-val NLL; then try the task's settings in GRIDS at that block_size (first names: regularization,
-chosen on the unweighted val NLL; villages: state-balanced batches and a larger condition embedding,
-chosen on the val NLL averaged over states); then train the same model without condition embeddings
-(ablation), to separate the effect of the longer context from that of the conditions.
+Every choice uses the unweighted val NLL (every (name, conditions) row counts once), the main metric;
+the test split is not used here. For each task:
+1. block_size: train with every block_size in BLOCK_SIZES (default settings); keep the smallest one
+   within MIN_GAIN of the best (a longer context must beat the seed noise);
+2. the task's extra settings in GRIDS at that block_size (first names: weight decay; villages:
+   state-balanced batches and a larger condition embedding, chosen on the val NLL averaged over states);
+   the first setting of the list (the default comes first) within MIN_GAIN of the best;
+3. model size: every n_hidden in SIZES, each trained with every seed in SEEDS; the smallest size whose
+   mean val NLL is within one seed standard deviation of the best size (1-SE rule);
+4. ablation: the chosen model without condition embeddings, also with every seed, to separate the effect
+   of the longer context from that of the conditions and to compare the difference with the seed noise.
+The reported model of each kind is the one trained with seed 42.
 Writes
-  results/mlp.csv                 final models with train/val/test NLL (same columns as bigram.csv)
+  results/mlp.csv                 the chosen models with train/val NLL and the mean/std over the seeds
+  results/mlp_seeds.csv           train/val NLL of every size and seed, and of every ablation seed
   results/mlp_curves.csv          train and val NLL every EVAL_EVERY steps, for the notebook
-  results/mlp_tuning.csv          train and val NLL of every GRIDS setting (no test)
+  results/mlp_tuning.csv          train and val NLL of every GRIDS setting
   results/mlp_tuning_states.csv   the same per state (unweighted)
   checkpoints/<task>.pt           the chosen conditional model (checkpoints/ is not committed)
   checkpoints/<task>_unconditional.pt  the ablation model without conditions
@@ -16,8 +24,11 @@ Writes
 The website model is trained later on all splits with the chosen settings (see the export step).
 
 Run from the project root: python -m experiments.train_mlp
+At the very end, once: python -m experiments.train_mlp --test adds the test NLL of the saved models
+to results/mlp.csv (run experiments.train_bigram --test first, for the comparison table).
 """
 import copy
+import sys
 import time
 from pathlib import Path
 
@@ -26,13 +37,18 @@ import torch
 import torch.nn.functional as F
 
 from src.dataset import TASKS, load_task
-from src.mlp import ConditionalMLP, build_dataset, char_nll, evaluate
+from src.mlp import ConditionalMLP, build_dataset, char_nll, evaluate, load_checkpoint
 
 # Reproducible training: PyTorch raises an error instead of silently using an operation whose result
 # can change between runs (matters on GPUs; on the CPU the ops used here are deterministic anyway).
 torch.use_deterministic_algorithms(True)
 
-SEED = 42
+SEED = 42                  # the seed of every reported model
+SEEDS = [42, 43, 44]       # the model size and the ablation are trained with each, to measure the seed noise
+SIZES = [64, 128, 256, 512]  # n_hidden candidates of step 3
+# Steps 1 and 2 train one seed per setting. Differences below the seed noise are not counted: about
+# 0.005 nats, the median standard deviation over 3 seeds in the model-size runs (0.0045).
+MIN_GAIN = 0.005
 BLOCK_SIZES = [3, 5, 8]
 BATCH_SIZE = 64
 LEARNING_RATE = 1e-3
@@ -46,9 +62,9 @@ DEFAULTS = {"n_hidden": 256, "weight_decay": 0.01, "n_cond_embd": 8, "balance_st
 # The empty change {} is the default model of the block_size search.
 GRIDS = {
     # First names overfit (unweighted NLL train 1.66 vs val 2.29; the other tasks have a gap of ~0.08):
-    # stronger weight decay or a smaller hidden layer, chosen on the unweighted val NLL.
-    "first_names": ("val_unw", [{}, {"weight_decay": 0.1}, {"weight_decay": 0.3},
-                                {"n_hidden": 128}, {"n_hidden": 128, "weight_decay": 0.1}]),
+    # stronger weight decay, chosen on the unweighted val NLL. (Smaller hidden layers are compared
+    # for every task in step 3.)
+    "first_names": ("val_unw", [{}, {"weight_decay": 0.1}, {"weight_decay": 0.3}]),
     # The village model reproduces regional suffixes only partly, least in small states (-weiler:
     # 14.2% of the Saarland names, 2.0% of the samples): batches with every state equally often
     # and/or a larger state embedding. Chosen on the val NLL averaged over states (each state counts
@@ -56,20 +72,20 @@ GRIDS = {
     "villages": ("val_state_mean", [{}, {"balance_states": True}, {"n_cond_embd": 32},
                                     {"balance_states": True, "n_cond_embd": 32}]),
 }
-SPLITS = ("train", "val", "test")
+SPLITS = ("train", "val")  # the test split is only built with --test
 RESULTS, CHECKPOINTS = Path("results"), Path("checkpoints")
 
 
 def train(datasets, vocab_size, cond_sizes, block_size, n_hidden=256, weight_decay=0.01, n_cond_embd=8,
-          sample_weights=None):
+          sample_weights=None, seed=SEED):
     """Train one model with weighted batch sampling; lr x0.1 at a val plateau, stop at the second.
 
     datasets: {split: (X, C, Y, W)} built with this block_size.
     sample_weights: weights for drawing the batches; default: the row weights W of the train split.
-    Returns the model with the weights of its best val NLL, the loss curve, and the steps
+    Returns the model with the weights of its best unweighted val NLL, the loss curve, and the steps
     of the lr drop and of the best val NLL (needed to retrain on all splits later).
     """
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)  # initial weights, train subset and batches
     model = ConditionalMLP(vocab_size, cond_sizes, block_size, n_cond_embd=n_cond_embd, n_hidden=n_hidden)
     # AdamW weight decay shrinks every weight by lr * weight_decay per step (decoupled from Adam).
     optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=weight_decay)
@@ -99,9 +115,13 @@ def train(datasets, vocab_size, cond_sizes, block_size, n_hidden=256, weight_dec
         optimizer.step()
 
         if (step + 1) % EVAL_EVERY == 0:
-            val_nll = evaluate(model, *datasets["val"])
+            # Early stopping, lr drops and the best weights use the unweighted val NLL, the main metric.
+            # The weighted one depends on a few frequent names (first-name val: werner, fritz,
+            # christoph, alfred = 33% of the weight) and is reported only.
+            val_nll = evaluate(model, *datasets["val"], weighted=False)
             lr = optimizer.param_groups[0]["lr"]
-            curve.append({"step": step + 1, "lr": lr, "train": evaluate(model, *train_sub), "val": val_nll})
+            curve.append({"step": step + 1, "lr": lr, "train": evaluate(model, *train_sub, weighted=False),
+                          "val": val_nll})
             if val_nll < best_val:
                 best_val, best_step, best_state = val_nll, step + 1, copy.deepcopy(model.state_dict())
             scheduler.step(val_nll)
@@ -112,8 +132,8 @@ def train(datasets, vocab_size, cond_sizes, block_size, n_hidden=256, weight_dec
     model.load_state_dict(best_state)  # back to the best val weights
     batches_note = ", custom batch weights" if sample_weights is not None else ""
     print(f"  block {block_size}, {len(cond_sizes)} conditions, hidden {n_hidden}, wd {weight_decay}, "
-          f"cond emb {n_cond_embd}{batches_note}: best val {best_val:.4f} "
-          f"(unweighted {evaluate(model, *datasets['val'], weighted=False):.4f}) at step {best_step}, "
+          f"cond emb {n_cond_embd}{batches_note}, seed {seed}: best val {best_val:.4f} "
+          f"(weighted {evaluate(model, *datasets['val']):.4f}) at step {best_step}, "
           f"lr drop at {drop_step}, stopped at {curve[-1]['step']}")
     return model, curve, {"best_step": best_step, "drop_step": drop_step}
 
@@ -158,19 +178,52 @@ def save(path, model, settings, cond_sizes, stoi, cond_vocab, steps):
                 "stoi": stoi, "cond_vocab": cond_vocab, **steps}, path)
 
 
-def results_row(task, name, settings, steps, model, datasets):
+def seed_row(task, kind, settings, seed, steps, model, datasets):
+    """One line of results/mlp_seeds.csv."""
+    return {"task": task, "model": kind, "n_hidden": settings["n_hidden"], "seed": seed, **steps,
+            "train_unw": evaluate(model, *datasets["train"], weighted=False),
+            "val_unw": evaluate(model, *datasets["val"], weighted=False),
+            "val_w": evaluate(model, *datasets["val"])}
+
+
+def smallest_good_size(runs):
+    """1-SE rule with the seed noise: the smallest n_hidden whose mean val NLL is at most the best mean
+    plus the standard deviation over the seeds of the best size. A larger model is only chosen if it is
+    better by more than the seed noise. runs: DataFrame with columns n_hidden, val_unw (one row per seed).
+    """
+    stats = runs.groupby("n_hidden")["val_unw"].agg(["mean", "std"])  # std over the seeds (ddof=1)
+    best = stats["mean"].idxmin()
+    limit = stats.loc[best, "mean"] + stats.loc[best, "std"]
+    print(stats.assign(within=stats["mean"] <= limit).to_string(float_format=lambda x: f"{x:.4f}"))
+    return int(stats.index[stats["mean"] <= limit].min())
+
+
+def results_row(task, name, settings, steps, model, datasets, seed_runs):
+    """One line of results/mlp.csv: the seed-42 model and the mean/std of its settings over the seeds."""
     row = {"task": task, "model": name, **settings, **steps}
     for split in SPLITS:
         row[f"{split}_w"] = evaluate(model, *datasets[split])
-    for split in SPLITS:
         row[f"{split}_unw"] = evaluate(model, *datasets[split], weighted=False)
+    row["val_unw_seed_mean"] = seed_runs["val_unw"].mean()
+    row["val_unw_seed_std"] = seed_runs["val_unw"].std()
     return row
+
+
+def print_comparison(table, split):
+    """NLL of the MLPs next to the bigram baselines on one split."""
+    bigram = pd.read_csv(RESULTS / "bigram.csv")
+    bigram["model"] = "bigram " + bigram["model"]
+    cols = ["task", "model", f"{split}_unw", f"{split}_w"]
+    print(f"\n{split} NLL per character (nats). Main metric: _unw = every (name, conditions) row once; "
+          "_w = weighted (training objective)")
+    print(pd.concat([bigram[cols], table[cols]]).sort_values("task", kind="stable")
+          .to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
 
 def main():
     RESULTS.mkdir(exist_ok=True)
     (CHECKPOINTS / "tuning").mkdir(parents=True, exist_ok=True)
-    rows, curves, tuning, tuning_states = [], [], [], []
+    rows, curves, tuning, tuning_states, seed_runs = [], [], [], [], []
     for task in TASKS:
         t0 = time.time()
         data, stoi, itos, cond_vocab = load_task(task)
@@ -178,20 +231,20 @@ def main():
         cond_sizes = [len(cond_vocab[c]) for c in conds]
         print(f"=== {task}")
 
-        # 1. choose block_size with the default settings on the weighted val NLL (test is not looked at)
-        best = None
-        for block_size in BLOCK_SIZES:
+        # 1. choose block_size with the default settings: the smallest within MIN_GAIN of the best
+        results = []
+        for block_size in BLOCK_SIZES:  # in increasing order
             datasets = {split: build_dataset(data, stoi, cond_vocab, split, block_size) for split in SPLITS}
             model, curve, steps = train(datasets, len(stoi), cond_sizes, block_size)
-            curves += [{"task": task, "model": "conditional", "block_size": block_size, **DEFAULTS, **c}
-                       for c in curve]
-            val_nll = evaluate(model, *datasets["val"])
-            if best is None or val_nll < best[0]:
-                best = (val_nll, block_size, model, steps, datasets)
-        _, block_size, model, steps, datasets = best
+            curves += [{"task": task, "model": "conditional", "block_size": block_size, **DEFAULTS, "seed": SEED,
+                        **c} for c in curve]
+            results.append((evaluate(model, *datasets["val"], weighted=False), block_size, model, steps, datasets))
+        best_val = min(r[0] for r in results)
+        _, block_size, model, steps, datasets = next(r for r in results if r[0] <= best_val + MIN_GAIN)
         settings = {"block_size": block_size, **DEFAULTS}
+        print(f"  chosen block_size {block_size}")
 
-        # 2. the task's extra settings at this block_size, chosen on the task's metric (no test)
+        # 2. the task's extra settings at this block_size, chosen on the task's metric
         if task in GRIDS:
             metric, grid = GRIDS[task]
             col = conds.index("state")
@@ -201,7 +254,7 @@ def main():
                 s = {"block_size": block_size, **DEFAULTS, **change}
                 if change:
                     m, curve, st = train(datasets, len(stoi), cond_sizes, block_size, **train_args(s, datasets, conds))
-                    curves += [{"task": task, "model": "conditional", **s, **c} for c in curve]
+                    curves += [{"task": task, "model": "conditional", **s, "seed": SEED, **c} for c in curve]
                 else:
                     m, st = model, steps  # the default model of step 1
                 scores, train_states, val_states = tuning_scores(m, datasets, col)
@@ -210,43 +263,87 @@ def main():
                                    "train_unw": train_states[i], "val_unw": val} for i, val in val_states.items()]
                 save(CHECKPOINTS / "tuning" / f"{task}_{run}.pt", m, s, cond_sizes, stoi, cond_vocab, st)
                 candidates.append((scores[metric], run, s, m, st))
-            _, chosen_run, settings, model, steps = min(candidates, key=lambda c: c[0])
+            # the first setting of the list (the default comes first) within MIN_GAIN of the best
+            best_score = min(c[0] for c in candidates)
+            _, chosen_run, settings, model, steps = next(c for c in candidates if c[0] <= best_score + MIN_GAIN)
             for row in tuning:
                 if row["task"] == task:
                     row["chosen"] = row["run"] == chosen_run
             print(f"  chosen run {chosen_run} on {metric}: {settings}")
 
-        # 3. ablation: the same settings without condition embeddings, batches by the row weights
+        # 3. model size: every n_hidden with every seed, the other settings fixed
+        size_models = {}
+        for n_hidden in SIZES:
+            s = {**settings, "n_hidden": n_hidden}
+            for seed in SEEDS:
+                if n_hidden == settings["n_hidden"] and seed == SEED:
+                    m, st = model, steps  # already trained in step 1 or 2
+                else:
+                    m, curve, st = train(datasets, len(stoi), cond_sizes, block_size,
+                                         **train_args(s, datasets, conds), seed=seed)
+                    curves += [{"task": task, "model": "conditional", **s, "seed": seed, **c} for c in curve]
+                size_models[n_hidden, seed] = (m, st)
+                seed_runs.append(seed_row(task, "conditional", s, seed, st, m, datasets))
+        runs = pd.DataFrame(seed_runs)
+        runs = runs[runs["task"] == task]
+        settings["n_hidden"] = smallest_good_size(runs)
+        model, steps = size_models[settings["n_hidden"], SEED]
+        print(f"  chosen n_hidden {settings['n_hidden']}")
+
+        # 4. ablation: the same settings without condition embeddings, batches by the row weights
         # (without conditions, balancing the states would change the distribution the model learns)
         plain_settings = {**settings, "balance_states": False}
-        plain, curve, plain_steps = train(datasets, len(stoi), [], block_size,
-                                          **train_args(plain_settings, datasets, conds))
-        curves += [{"task": task, "model": "unconditional", **plain_settings, **c} for c in curve]
+        for seed in SEEDS:
+            m, curve, st = train(datasets, len(stoi), [], block_size,
+                                 **train_args(plain_settings, datasets, conds), seed=seed)
+            curves += [{"task": task, "model": "unconditional", **plain_settings, "seed": seed, **c} for c in curve]
+            seed_runs.append(seed_row(task, "unconditional", plain_settings, seed, st, m, datasets))
+            if seed == SEED:
+                plain, plain_steps = m, st
 
-        rows.append(results_row(task, "MLP unconditional", plain_settings, plain_steps, plain, datasets))
-        rows.append(results_row(task, "MLP conditional", settings, steps, model, datasets))
+        runs = pd.DataFrame(seed_runs)
+        runs = runs[runs["task"] == task]
+        cond_runs = runs[(runs["model"] == "conditional") & (runs["n_hidden"] == settings["n_hidden"])]
+        plain_runs = runs[runs["model"] == "unconditional"]
+        rows.append(results_row(task, "MLP unconditional", plain_settings, plain_steps, plain, datasets, plain_runs))
+        rows.append(results_row(task, "MLP conditional", settings, steps, model, datasets, cond_runs))
         save(CHECKPOINTS / f"{task}.pt", model, settings, cond_sizes, stoi, cond_vocab, steps)
         # the ablation model too, for the NLL breakdown per condition in eval_detail.py
         save(CHECKPOINTS / f"{task}_unconditional.pt", plain, plain_settings, [], stoi, cond_vocab, plain_steps)
-        print(f"  chosen block_size {block_size} ({time.time() - t0:.0f} s)")
+        gain = plain_runs["val_unw"].mean() - cond_runs["val_unw"].mean()
+        print(f"  val NLL over seeds {SEEDS}: conditional {cond_runs['val_unw'].mean():.4f} "
+              f"± {cond_runs['val_unw'].std():.4f}, unconditional {plain_runs['val_unw'].mean():.4f} "
+              f"± {plain_runs['val_unw'].std():.4f}, gain of the conditions {gain:.4f} ({time.time() - t0:.0f} s)")
 
     table = pd.DataFrame(rows)
     table.to_csv(RESULTS / "mlp.csv", index=False, float_format="%.4f")
+    pd.DataFrame(seed_runs).to_csv(RESULTS / "mlp_seeds.csv", index=False, float_format="%.4f")
     pd.DataFrame(curves).to_csv(RESULTS / "mlp_curves.csv", index=False, float_format="%.4f")
     pd.DataFrame(tuning).to_csv(RESULTS / "mlp_tuning.csv", index=False, float_format="%.4f")
     pd.DataFrame(tuning_states).to_csv(RESULTS / "mlp_tuning_states.csv", index=False, float_format="%.4f")
+    print_comparison(table, "val")
 
-    # comparison with the bigram baselines (test NLL is only reported, never used for choices)
-    bigram = pd.read_csv(RESULTS / "bigram.csv")
-    bigram["model"] = "bigram " + bigram["model"]
-    # Main metric: unweighted (every name-condition row once). The weighted val/test NLL depends
-    # on a few frequent names (first-name val: werner, fritz, christoph, alfred = 33% of the weight).
-    cols = ["task", "model", "test_unw", "val_unw", "test_w", "val_w"]
-    print("\nNLL per character (nats). Main metric: _unw = every (name, conditions) row once; "
-          "_w = weighted (training objective)")
-    print(pd.concat([bigram[cols], table[cols]]).sort_values("task", kind="stable")
-          .to_string(index=False, float_format=lambda x: f"{x:.4f}"))
+
+def add_test_columns():
+    """Test NLL of the saved final models (seed 42), added to results/mlp.csv.
+
+    Run once at the very end (python -m experiments.train_mlp --test); nothing is chosen with it.
+    Loads the checkpoints instead of training again.
+    """
+    table = pd.read_csv(RESULTS / "mlp.csv")
+    for i, row in table.iterrows():
+        suffix = "" if row["model"] == "MLP conditional" else "_unconditional"
+        model, _, ckpt = load_checkpoint(CHECKPOINTS / f"{row['task']}{suffix}.pt")
+        data, _, _, _ = load_task(row["task"])
+        test = build_dataset(data, ckpt["stoi"], ckpt["cond_vocab"], "test", ckpt["block_size"])
+        table.loc[i, "test_w"] = evaluate(model, *test)
+        table.loc[i, "test_unw"] = evaluate(model, *test, weighted=False)
+    table.to_csv(RESULTS / "mlp.csv", index=False, float_format="%.4f")
+    print_comparison(table, "test")
 
 
 if __name__ == "__main__":
-    main()
+    if "--test" in sys.argv:
+        add_test_columns()
+    else:
+        main()
