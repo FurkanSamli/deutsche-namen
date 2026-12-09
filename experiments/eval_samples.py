@@ -13,6 +13,7 @@ Writes
   results/leakage.csv             first names in Bayern x 1950er vs Hessen x 1950er (and Bayern x 2020er):
                                   share of samples that occur only in the city data (2010-2025)
   results/novel_examples.csv      40 samples per task that occur nowhere in the data (T = 1)
+  results/village_examples.csv    5 such village names per state (T = 1), for the notebook
   results/human_eval.csv          50 other such samples per task with an empty "plausible" column,
                                   rated by hand (1 = plausible name, 0 = not); never overwritten.
                                   Only the villages were rated (the other rows were removed); the 5 real
@@ -37,6 +38,7 @@ LEAKAGE_CELLS = [("1950er", "Bayern"), ("1950er", "Hessen"), ("2020er", "Bayern"
 # the Bayern-Hessen difference; 2,500 brings it to ~0.25 points.
 LEAKAGE_SAMPLES = 2_500
 N_EXAMPLES = 40
+N_PER_STATE = 5
 N_HUMAN = 50
 HUMAN_EVAL = Path("results/human_eval.csv")
 SEED = 0
@@ -109,7 +111,7 @@ def source_group(names, raw):
 
 
 def main():
-    novelty, gender_rows, leakage, examples, human = [], [], [], [], []
+    novelty, gender_rows, leakage, examples, human, per_state = [], [], [], [], [], []
     for task in TASKS:
         data, _, _, _ = load_task(task)
         model, itos, cond_vocab = load_model(task)
@@ -129,6 +131,8 @@ def main():
                 nowhere = samples[samples["group"] == "nowhere"]
                 shown = nowhere.sample(N_EXAMPLES, random_state=SEED)
                 examples.append(shown.assign(task=task))
+                if task == "villages":  # the first new names of every state (samples are in random order)
+                    per_state.append(nowhere.drop_duplicates("name").groupby("state").head(N_PER_STATE))
                 # For the human rating: other names than the 40 shown in the notebook, each name once.
                 rest = nowhere[~nowhere["name"].isin(shown["name"])].drop_duplicates("name")
                 human.append(rest.sample(N_HUMAN, random_state=SEED).assign(task=task))
@@ -157,6 +161,7 @@ def main():
         print(f"\n{name}\n" + table.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
     cols = ["task", "name", "gender", "period", "state"]
     pd.concat(examples)[cols].to_csv(RESULTS / "novel_examples.csv", index=False)
+    pd.concat(per_state)[["state", "name"]].to_csv(RESULTS / "village_examples.csv", index=False)
     # The human evaluation file is filled in by hand, so a rerun must never overwrite it.
     if HUMAN_EVAL.exists():
         print(f"\n{HUMAN_EVAL} exists (it may already be rated): not overwritten")

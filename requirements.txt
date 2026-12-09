@@ -5,7 +5,7 @@ pandas==3.1.2
 requests==2.34.2
 matplotlib==3.11.2
 scikit-learn==1.9.1
-# for notebooks/explore.ipynb
+# notebooks (run_all.py executes notebooks/0*.ipynb)
 ipykernel==7.4.0
 nbconvert==7.17.2
 # tests (python -m pytest)

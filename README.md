@@ -146,12 +146,13 @@ python -m pytest
 python -m experiments.train_bigram && python -m experiments.train_mlp
 python -m experiments.train_bigram --test && python -m experiments.train_mlp --test   # test split, once
 python -m experiments.eval_samples && python -m experiments.eval_detail && python -m experiments.eval_reverse
-python -m experiments.eval_states && python -m experiments.learning_curve
+python -m experiments.eval_states && python -m experiments.learning_curve && python -m experiments.inside
+python -m jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb   # notebooks read results/
 ```
 
 Tests (split by name, encoding, likelihood used for reverse inference): `python -m pytest`.
 
-[`notebooks/explore.ipynb`](notebooks/explore.ipynb) walks through the processed data step by step.
+Notebooks (they only read `results/`): [01 data](notebooks/01_data.ipynb), [02 models](notebooks/02_models.ipynb), [03 samples and quality](notebooks/03_samples_quality.ipynb), [04 reverse inference and inside the model](notebooks/04_reverse_and_inside.ipynb).
 
 ## License
 
