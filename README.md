@@ -1,14 +1,29 @@
 # Deutsche Namen – conditional character-level name generators
 
-Character-level generative models (in the style of *makemore*) that generate realistic but fictional
-first names, surnames and village names seen in Germany, conditioned on gender, birth decade and
-Bundesland. The same models are used in reverse ("Where is this name from?") to estimate the
-Bundesland and period of a name with Bayes' rule.
+Character-level generative models in the style of Andrej Karpathy's *makemore* that invent realistic but
+fictional first names, surnames and village names seen in Germany, conditioned on gender, birth decade and
+Bundesland. With Bayes' rule the same models also work in reverse: "Which Bundesland is this place name
+typical for?", "Which decade does this first name fit?"
 
 > The models reflect the distribution of names in the data below; they say nothing about who is
 > German or where a name originally comes from.
 
-*Work in progress: method, results and the live demo will be added here.*
+**In short** (likelihood and accuracy numbers are on held-out test names that the models never saw during
+training or model selection):
+
+- A conditional MLP with 65k–97k parameters beats the best bigram baseline by 0.35–0.74 nats per character
+  on all three tasks.
+- A classifier can hardly tell generated village names from real ones (AUC 0.56, where 0.5 means
+  indistinguishable; bigram: 0.95), and 87% of the generated village names are new.
+- The village model learns regional naming patterns (*-ing* in Bayern, *-itz* in Sachsen, *-ow* in
+  Mecklenburg-Vorpommern). In reverse, it ranks the right Bundesland first for 44.6% of unseen place names
+  (always answering Bayern gets 26.2%), with well-calibrated probabilities.
+- The model never sees a map, yet its learned state representations place bordering states closer together
+  than other pairs (permutation test, p = 0.0001).
+- Some results are negative: surnames carry almost no regional signal in this data, and the model weakens
+  the typical endings of small states such as Saarland.
+
+A browser demo (the same models in plain JavaScript) is in preparation.
 
 ## Data
 
@@ -21,88 +36,300 @@ Bundesland and period of a name with Bayes' rule.
 | [GeoNames](https://www.geonames.org) | Populated places in Germany with their Bundesland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Statistisches Bundesamt (Destatis)](https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/02-bundeslaender.html) | Population of the 16 Bundesländer on 31.12.2024 (based on Zensus 2022), the prior of the reverse inference ([`data/population.csv`](data/population.csv)) | Reproduction permitted with source attribution: © Statistisches Bundesamt (Destatis), 2025 |
 
-### Notes and limitations
+- **Size:**
+  - First names: 303,249 rows (name × gender × period × Bundesland × source) with 14,111 distinct names,
+    covering 319,575 people from Wikidata and 472,608 newborns from the city registers.
+  - Surnames: 134,984 rows with 63,083 distinct names (322,520 people, Wikidata only).
+  - Place names: 68,366 (name, Bundesland) pairs with 61,497 distinct names.
+  - The processed snapshot is in the repository; [data/DATA.md](data/DATA.md) lists download dates,
+    checksums and licenses.
+- **Conditions:**
+  - First names: gender × period × 16 Bundesländer. The periods are "vor 1900" and then the decades
+    1900er–2020er.
+  - Surnames: the 16 Bundesländer.
+  - Place names: 13 Bundesländer, without the city states (see Limitations).
+- **Split by name:** a hash of the lowercased name puts every name into train, validation or test
+  (80/10/10). A name that occurs in several states or periods is therefore in one split only, and no test
+  name is ever seen in training.
+- **Weights:** a first-name or surname row counts with its number of people. The city registers count every
+  newborn, while Wikidata has a few thousand people per decade. Without weights, München, Köln and Bonn would
+  dominate the training data, so each city period is scaled down to the size of an average Wikidata decade of
+  the 1900s–1990s (2010s × 0.069, 2020s × 0.117).
+- **Cleaning:**
+  - Broken encodings are repaired where possible (e.g. "AyÅŸe" → "Ayşe" in the Köln files). Only records
+    that cannot be repaired are removed (placeholders, lost characters).
+  - Names are not filtered by origin.
+  - First names with a total count below 3 over all sources and years are dropped (typos, one-off
+    spellings).
+  - Leading nobility particles (von, zu, van, de, ...) are removed from surnames.
+  - Place names with three or more words, digits or brackets are dropped.
 
-- **Wikidata notability bias:** Wikidata contains people notable enough to have an entry, so the data
-  is skewed towards men and older birth years.
-- **Conditions:** first names are conditioned on gender, period ("vor 1900", then decades from the 1900s
-  to the 2020s) and the 16 Bundesländer; surnames on the Bundesland only; villages on 13 Bundesländer.
-- **Recent years only come from three cities:** the newborn statistics come from München, Köln and Bonn.
-  These are large cities and do not represent Bayern or NRW as a whole, even though they are labeled
-  with their Bundesland in the data. For the 2010s and 2020s there is (almost) no data for any other
-  place. For these combinations the model combines what it learned about the Bundesland (from earlier
-  decades) with what it learned about the decade (from the three cities), so these names are an
-  extrapolation, not observed data.
-- **Weighting of the city data:** the city statistics count every newborn, while Wikidata has a few
-  thousand people per decade, so without weights München, Köln and Bonn would dominate the training data.
-  Each city period is scaled down to the size of an average Wikidata decade of the 1900s–1990s (2010s ×
-  0.069, 2020s × 0.117). The 2010s and 2020s are the weakest periods of the first-name model (test NLL
-  2.54 and 2.48 nats per character vs 1.90–2.03 for all other periods). This is partly the deliberate cost
-  of the weighting (the model sees these periods less often) and partly because the city registers list
-  many rare names. In return, modern names do not leak into earlier decades: samples for Bayern × 1950s
-  contain no more city-only names than samples for Hessen × 1950s.
-- **Name positions differ between sources:** Köln (2019 onwards) and Bonn count first given names only;
-  Köln 2010–2018 and München count all given names of a child (first, second, third, ...).
-- **Small counts in München:** for privacy, München publishes "4 oder weniger" (2025: "5 oder weniger")
-  instead of small counts. These names are kept with a count of 2.
-- **Cleaning:** broken encodings are repaired where possible (e.g. "AyÅŸe" → "Ayşe" in the Köln files);
-  only records that cannot be repaired are removed (placeholders, lost characters). Names are not filtered
-  by origin. Names whose total count over all sources and years is below a frequency threshold are
-  dropped to remove typos and one-off spellings. Leading nobility particles (von, zu, van, de, ...) are
-  removed from surnames.
-- **Village and place names:** GeoNames lists all populated places, so the "village" data are village and
-  place names: villages, hamlets, small towns and some city districts. The places in the city states Berlin,
-  Hamburg and Bremen (503 places, mostly city districts such as Charlottenburg) are removed, so the village
-  model has 13 states. Sections of cities in the other states (about 4,500 places with the GeoNames feature
-  code PPLX) are still included. Bayern has by far the most names (24%): besides its size, this is partly
-  because GeoNames lists many small hamlets there, often with short, repeated names like "Ried", "Moos" or
-  "Au". Repeated names are counted once per state, but this still raises Bayern's share, including its prior
-  in the reverse inference.
-- **Prior of the reverse inference:** the surname prior is today's population of the Bundesländer
-  (Destatis, 2024). Most people in the Wikidata data were born in 1900–1989 (61%; 35% before 1900), when the
-  population shares of the states were different, and Wikidata's state distribution differs from the
-  population as well (e.g. Sachsen has 8.9% of the people in the data but 4.8% of today's population). On the
-  held-out people, the probabilities are therefore less well calibrated with the population prior than with
-  the state shares of the training data (expected calibration error 0.068 vs 0.019).
+## Method
 
-## Results (work in progress)
+**Models** (one per task):
 
-**Reverse inference** (test split: names never seen in training; 95% bootstrap intervals over names). The
-baseline always predicts the most frequent class of the training data; the oracle predicts each name's most
-frequent class in the test split itself, the best possible from the name alone.
+- *Bigram baselines* ([`src/bigram.py`](src/bigram.py)): counts of character pairs in three variants:
+  - unconditional;
+  - per condition cell, with add-k smoothing;
+  - an interpolation λ · P_cell + (1 − λ) · P_unconditional.
+
+  k and λ are chosen on the validation split.
+- *Conditional MLP* ([`src/mlp.py`](src/mlp.py), after Bengio et al. 2003 and makemore part 2):
+  - The inputs are the previous 5 characters (a 16-dimensional embedding each) and an 8-dimensional
+    embedding per condition. They are concatenated and fed into 512 tanh units, followed by a softmax over
+    the next character.
+  - There is no BatchNorm, so the forward pass is easy to reimplement in JavaScript.
+  - The last layer is scaled by 0.1 at initialization, so the initial loss is close to ln(vocabulary size).
+
+**Training** ([`experiments/train_mlp.py`](experiments/train_mlp.py)):
+
+- AdamW, learning rate 1e-3, batch size 64. Batches are drawn in proportion to the row weights.
+- The validation NLL is checked every 1,000 steps. After 5 checks without improvement the learning rate is
+  divided by 10. Training stops at the second such plateau, and the best weights are restored.
+- Training runs on the CPU, with fixed seeds and deterministic algorithms.
+
+**Model selection** uses the validation split only. The main metric is the *unweighted* NLL per character,
+which counts every (name, conditions) row once; with weights, a handful of very common names would decide the
+result. The steps:
+
+1. Context length 3, 5 or 8 → 5.
+2. Regularization:
+   - first names: weight decay 0.01, 0.1 or 0.3 → 0.1;
+   - place names: batches with every state equally often, or larger condition embeddings → neither was
+     better.
+3. Hidden size 64, 128, 256 or 512, with 3 seeds each. The rule: take the smallest size within one seed
+   standard deviation of the best → 512 for all tasks.
+
+A more complex option is chosen only if it is better by more than 0.005 nats, about the seed noise.
+The test split was used once, at the end, for the chosen models.
+
+**Reverse inference** ([`src/reverse.py`](src/reverse.py)) uses Bayes' rule,
+P(c | name) ∝ P(name | c) · P(c). The likelihood comes from the generative model itself; there is no
+separate classifier.
+
+- **Place name → Bundesland:** the prior is each state's share of the training place names.
+- **Surname → Bundesland:** the prior is each state's share of the population (Destatis 2024).
+- **First name → period:** the prior is uniform over the 14 periods; gender (0.5/0.5) and state (population
+  share) are summed out.
+- No Bundesland is estimated from first names: it would mostly reflect where the data come from (München,
+  Köln, Bonn). Origin or nationality is never estimated.
+
+## Results
+
+### Likelihood
+
+Test split, unweighted NLL in nats per character (lower is better):
+
+| Model | First names | Surnames | Place names |
+|---|---|---|---|
+| Bigram, unconditional | 2.639 | 2.488 | 2.437 |
+| Bigram, per condition cell | 2.633 | 2.490 | 2.369 |
+| Bigram, interpolated | 2.505 | 2.482 | 2.368 |
+| MLP without conditions | 2.247 | 2.010 | 1.678 |
+| **MLP with conditions** | **2.157** | **2.008** | **1.630** |
+
+On the validation split (mean of 3 seeds), the conditions improve the MLP by:
+
+- 0.117 nats for first names;
+- 0.047 nats for place names;
+- only 0.007 nats for surnames. This is still about 3 seed standard deviations, and all 3 seeds agree.
+
+### Do the generated names look real?
+
+**Realism test:** a logistic regression on character 1–3-grams and the name length tries to tell real
+test names from generated names of the same conditions (5-fold cross-validation grouped by name; distinct
+names). An AUC of 0.5 means it cannot tell them apart.
+
+| AUC (temperature 1) | First names | Surnames | Place names |
+|---|---|---|---|
+| Bigram | 0.80 | 0.91 | 0.95 |
+| MLP | 0.68 | 0.62 | **0.56** |
+| Control: real vs real | 0.51 | 0.50 | 0.50 |
+
+**Novelty:** about 7,000 samples per task at temperature 1, equally many per condition cell:
+
+| | First names | Surnames | Place names |
+|---|---|---|---|
+| a name from the training data | 56.5% | 39.5% | 10.8% |
+| a real name that occurs only in validation or test | 1.6% | 3.0% | 1.9% |
+| new (in no split) | 41.9% | 57.5% | 87.3% |
+
+Known names come from the training split much more often than the 4:1 ratio of names in the data would
+suggest: 35:1 for first names, 13:1 for surnames, 6:1 for place names. So the first-name model partly
+reproduces names it has seen, which is expected for a vocabulary of a few thousand common names.
+
+**Examples:** new names at temperature 1, not selected by hand. The place names are the first five new names
+per state; some are clearly broken (*Walpfu-*).
+
+| Bundesland | Generated place names |
+|---|---|
+| Baden-Württemberg | Schnikbroden, Sosstettenschwärk, Kaxer, Untergen, Repperoassen |
+| Bayern | Hofreusen, Stafelsbach, Hotterschliez, Bornwald, Holzraben |
+| Brandenburg | Rübelkenheifeld, Walpfu-, Gäbret, Wiesenschendorf, Kehlenitz |
+| Hessen | Lohebach, Nalzenreichen, Moschwegstesch, Ülzheim, Waldes hüchseer-dorf |
+| Mecklenburg-Vorpommern | Kockenthin, Biell, Dättin, Penzow wilbela, Kempwigslow |
+| Niedersachsen | Wespederbysen, Puttingen, Holleneck, Südergartenschitz, Neuschau |
+| Nordrhein-Westfalen | Bredinge, Holzern, Ahnstädt, Altrem, Hülterholz |
+| Rheinland-Pfalz | Arsbroich, Gland, Amloh, Ehlborn, Nürsterberg |
+| Saarland | Glashüttersheim, Burlingen, Oberbiunshausen, Weggelrothenhof, Dackenham |
+| Sachsen | Neusnied, Beur, Kätzschau, Grotschausleba, Bennitz |
+| Sachsen-Anhalt | Giehofen, Jagen, Loba, Unterschulzensreuthen, Pesekeder |
+| Schleswig-Holstein | Rotzterstedt, Callien, Moling, Grönnen, Eklar |
+| Thüringen | Müggenstettengrund, Zrepperheide, Schalla, Schwarzerode, Kleichsthal |
+
+New first names and surnames are the first ten of a random sample:
+
+- First names: Adrikia (f, vor 1900, Sachsen), Granker (f, 1940er, Sachsen-Anhalt), Emmyi (f, 1910er,
+  Baden-Württemberg), Ingia (f, 1920er, Berlin), Sveca (f, 1980er, Nordrhein-Westfalen), Sophi (f, 1970er,
+  Brandenburg), Ullike (f, 1950er, Bremen), Metisa (f, 1990er, Nordrhein-Westfalen), Mechard (m, 1960er,
+  Sachsen), Aamalie (f, 2010er, Bayern).
+- Surnames: Löfiler (Hamburg), Kienen (Hessen), Johan (Bremen), Blohr (Saarland), Frton (Hessen), Buckroff
+  (Hamburg), Freissoler (Sachsen), Weinburg (Hamburg), Siebelehmann (Nordrhein-Westfalen), Haiser (Thüringen).
+
+### Regional endings
+
+![Share of place names with a regional ending: real names in the typical state, generated names for that state, real names in all other states](figures/regional_endings.png)
+
+Every regional ending is far more common in its own state than in the rest, both in the data and in the
+generated names. For example, *-ing* ends 9.4% of the training place names in Bayern, 0.3% elsewhere, and
+8.2% of the names generated for Bayern; *-dorf* is the control and is common everywhere.
+
+However, the model pulls the shares towards the national average, most strongly for small states:
+
+- *-weiler* ends 14.2% of the Saarland names but only 3.1% of the names generated for Saarland.
+- Saarland has 0.8% of all place names, so the one shared network gets few training updates for it.
+- Batches with every state equally often raised *-weiler* to 11.4%, but did not improve the validation
+  likelihood: Saarland's train NLL fell from 1.50 to 1.16 (memorization), and Bayern became worse. So the
+  default model stayed.
+
+### Other checks
+
+- **No leakage of modern names into old decades:** 5,000 samples per cell at temperature 1. The share of
+  names that occur only in the 2010–2025 city registers is:
+  - 1.7% for Bayern × 1950s;
+  - 1.9% for Hessen × 1950s (no city data, so this is the baseline);
+  - 8.5% for Bayern × 2020s.
+- **Gender:** among generated female first names that exist in the data, 3.6% occur there only as male names
+  (e.g. Johannes, Gerd); 0.3% go the other way.
+- **Weakest periods:** the 2010s and 2020s have a test NLL of 2.51 and 2.46, vs 1.87–2.01 for every other
+  period. This is partly the cost of down-weighting the city data, and partly because the registers list
+  many rare names; the bigram is also worst there.
+- **More data would help:** with 25%, 50%, 75% and 100% of the training names, the validation NLL of the
+  first-name model is 2.50, 2.29, 2.17 and 2.13 (surnames 2.12 → 2.00, place names 1.72 → 1.63).
+- **Human evaluation (earlier model version):**
+  - Setup: 50 random new place names at temperature 1, each rated plausible or not by a single rater (the
+    author), with 5 hidden real village names as controls.
+  - Result: 36 of the 50 generated names (72%, standard error 6 points) and 4 of the 5 real names were rated
+    plausible.
+  - This used an earlier version of the village model (before the places of Berlin, Hamburg and Bremen were
+    removed and before the final model settings) and was not repeated for the final model.
+
+### Reverse inference
+
+Test split; 95% bootstrap intervals over names. The baseline always predicts the most frequent class; the
+oracle shows the best possible accuracy from the name alone.
 
 | Question | Metric | Baseline | Model | Oracle |
 |---|---|---|---|---|
-| Village → Bundesland | top-1 | 26.0% (Bayern) | **41.5%** (40.3–42.8) | 100% |
-| Village → Bundesland | top-3 | 51.7% | **70.8%** (69.7–72.0) | 100% |
-| Surname → Bundesland | top-1 | 15.3% (Nordrhein-Westfalen) | 16.4% (15.8–17.0) | 47.2% |
-| First name → period | balanced accuracy | 7.1% | **11.5%** (10.6–12.5) | 24.7% |
+| Place name → Bundesland | top-1 | 26.2% (always Bayern) | **44.6%** (43.4–45.9) | 100% |
+| Place name → Bundesland | top-3 | 51.9% | **71.9%** (70.7–73.0) | 100% |
+| Surname → Bundesland | top-1 | 15.3% (always Nordrhein-Westfalen) | 16.4% (15.8–17.0) | 47.2% |
+| First name → period | balanced accuracy | 7.1% | **11.5%** (10.6–12.4) | 24.7% |
 
-- **Villages:** a prediction counts as correct if a place with that name exists in the predicted state (the
-  oracle is 100% by this definition). The probabilities are well calibrated (expected calibration error
-  0.011). Large states dominate the top prediction: Bayern is predicted for 41% of the names, while small
-  states such as Saarland are almost never the top answer.
-- **Surnames:** one unit is a (name, state) row. The model is only 1 point above the baseline and closes 3%
-  of the gap to the oracle, so the surname model carries almost no regional signal. The website does not show
-  a surname → Bundesland estimate.
-- **First names → period:** balanced accuracy is the mean recall over the 14 periods (a constant guess gets
-  1/14). The model cannot tell the 2010s from the 2020s, which both come from the same city registers.
-- **Why some states are hard:** recall per state follows the number of village names (Spearman 0.90 over the
-  13 states), and 58% of the errors go to a neighboring state (35% expected by chance), because naming regions
-  cross state borders (e.g. names ending in -eiler: 14.2% of the names in Saarland, 4.7% in Baden-Württemberg,
-  4.4% in Rheinland-Pfalz). On the website the bars show the posterior; the single answer ("Am typischsten für")
-  is the state with the highest ratio P(name | state) / P(name), which finds small states more often (balanced
-  accuracy 28.7% vs 24.8%) at the cost of top-1 (34.9% vs 41.5%).
-- **A classifier is better at this:** a logistic regression on character 1–4-grams, trained only to tell the
-  states apart, reaches 51.4% top-1 on the same test names but finds the same states hard (Spearman 0.97 between
-  the per-state recalls). The generative model spends most of its capacity on the names themselves; its
-  purpose here is generating names, and the reverse direction is a by-product.
+![Posterior over the Bundesländer for four validation place names; the true state is orange](figures/reverse_examples.png)
 
-**Human evaluation of new village names.** 50 random generated village names that occur nowhere in the
-data (temperature 1) were rated as plausible or not by a single rater (the author), with 5 hidden real
-village names as controls. 36 of the 50 generated names (72%, standard error 6 points) and 4 of the 5 real
-names were rated plausible. At temperature 1, 10.5% of the generated village names are real names from the
-data, so about 75% of all generated village names are plausible (0.105 + 0.895 × 0.72).
+- **Place names:**
+  - A prediction counts as correct if a place with that name exists in the predicted state; this is why the
+    oracle is 100%.
+  - The probabilities are well calibrated (expected calibration error 0.015 on names that exist in one
+    state only).
+  - The prior favors large states: Bayern is the top answer for 39% of the names, Saarland for none.
+  - For a single answer, the planned demo shows the state with the highest ratio P(state | name) / P(state),
+    i.e. the state the name is most typical for. This lowers top-1 to 37.0% but raises the balanced
+    accuracy from 27.5% to 31.0%, and Saarland's recall from 0% to 29%. The bars still show the full
+    posterior.
+  - The last example, *Kleinottweiler*, is a miss caused by the weakened *-weiler* ending (see above).
+- **Why some states are hard:**
+  - Recall per state follows the number of training names (Spearman 0.96 over the 13 states).
+  - 59% of the errors go to a neighboring state (36% expected by chance), because naming regions cross
+    state borders. For example, *-eiler* ends 14.2% of the names in Saarland, 4.7% in Baden-Württemberg and
+    4.4% in Rheinland-Pfalz.
+- **A classifier is better at this task:**
+  - A logistic regression on character 1–4-grams, trained only to tell the states apart, reaches 51.5% top-1
+    (balanced 39.2%) and is better in 12 of 13 states.
+  - It finds the same states hard: Spearman 0.98 between the per-state recalls of the two models.
+  - The generative model spends its capacity on producing names; the reverse direction is a by-product.
+- **Surnames:**
+  - The model is only 1.1 points above the baseline (interval of the difference: 0.7–1.5) and closes 3% of
+    the gap to the oracle.
+  - So the surname model carries almost no regional signal, and the demo shows no surname → Bundesland
+    estimate.
+- **First names → period:**
+  - Balanced accuracy is the mean recall over the 14 periods; a constant guess gets 1/14.
+  - Plain accuracy (19.4%) is below always answering "2010er" (31.5%): 59% of the test rows are from the
+    2010s or 2020s, but the prior is uniform by design.
+  - The 2010s and 2020s cannot be told apart (both come from the same city registers), so the demo merges
+    them.
+
+![The learned state representations, projected to two dimensions; lines connect bordering states](figures/state_map.png)
+
+**A map the model learned by itself:**
+
+- Method: for every state, take what it adds to the input of the hidden layer (the state embedding times
+  its weights), and project these vectors to two dimensions with PCA (72% of the variance).
+- Result: bordering states are closer together than other pairs (mean distance 10.5 vs 16.0 in the full
+  space). None of 10,000 random relabelings of the states put the bordering pairs as close (p = 0.0001).
+- The model saw only place names and state labels, never coordinates: neighbors share naming patterns.
+
+## Limitations
+
+- **Wikidata notability bias:** Wikidata contains people notable enough to have an entry, so the data is
+  skewed towards men (about 80%) and older birth years.
+- **Recent years come from three cities only:** the newborn statistics are from München, Köln and Bonn.
+  - These large cities do not represent Bayern or NRW as a whole, even though their names carry those
+    states' labels.
+  - For the 2010s and 2020s there is (almost) no data for any other place. For these combinations the model
+    mixes what it learned about the state (from earlier decades) with what it learned about the decade (from
+    the three cities): an extrapolation, not observed data.
+- **Name positions differ between sources:** Köln (2019 onwards) and Bonn count first given names only;
+  Köln 2010–2018 and München count all given names of a child.
+- **Small counts in München:** for privacy, München publishes "4 oder weniger" (2025: "5 oder weniger")
+  instead of small counts. These names are kept with a count of 2.
+- **Place names are not only villages:**
+  - GeoNames lists all populated places: villages, hamlets, small towns and some city districts.
+  - The places in Berlin, Hamburg and Bremen (503, mostly city districts such as Charlottenburg) are
+    removed.
+  - Sections of cities in the other states (GeoNames feature code PPLX, about 4,500 in the raw data) are
+    still included.
+  - Bayern has 24.5% of the names, partly because GeoNames lists many small hamlets there. Each name counts
+    once per state, but this still raises Bayern's share and its prior.
+- **Surname prior:** the prior is today's population, but most people in the data were born in 1900–1989
+  (61%; 35% before 1900), and Wikidata's state distribution differs from the population. For example,
+  Sachsen has 8.9% of the people in the data but 4.8% of today's population. On held-out people the
+  probabilities are therefore less well calibrated with the population prior than with the training shares
+  (expected calibration error 0.065 vs 0.020).
+- **Weighted metrics are noisy:** the ten most common first names make up 57.7% of the test weight. The
+  weighted NLL therefore depends on a few names, and all selections and headline numbers use the unweighted
+  NLL.
+- **Small states:** the regional endings of small states are weakened (see Regional endings).
+- **Human evaluation:** single rater, 50 names, earlier model version.
+- **Reproducibility:** results were reproduced byte for byte on macOS (arm64); other hardware may differ in
+  the last digits.
+
+## Future work
+
+Not tried in this project:
+
+- **Larger models:** a GRU or a small Transformer (both in Karpathy's makemore repository) instead of the
+  fixed 5-character context.
+- **A wider parameter sweep, including hidden sizes above 512:** the validation NLL was still falling at
+  512.
+- **A blind human evaluation:** several raters, generated and real names mixed, with the final models.
+- **A stronger realism test:** e.g. a neural classifier instead of n-gram features.
+- **Regional surname data:** a source with surname frequencies per region instead of Wikidata birthplaces.
+- **A discriminative model for the reverse direction:** the logistic regression check is already better
+  than the generative model.
+- **Filtering city districts (PPLX) out of the place names.**
 
 ## Quickstart / reproduce
 
@@ -118,13 +345,20 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` runs the tests, trains the bigram baselines and the MLPs (block size, settings, model size,
-3 seeds), evaluates the chosen models once on the test split, and runs the evaluation scripts. It takes
-about 40 minutes on a laptop CPU (36 min measured on an Apple M3; no GPU needed; keep the computer awake,
-e.g. `caffeinate -i python run_all.py` on macOS). Tables are written to `results/`, models to
-`checkpoints/`. The results should be identical to the numbers in this README with the package versions
-in `requirements.txt`: a fresh clone in a new Python 3.12 virtual environment (macOS, arm64) reproduced
-every file in `results/` byte for byte. Other hardware may differ in the last digits.
+`run_all.py` performs these steps in order:
+
+1. runs the tests;
+2. trains the bigram baselines and the MLPs (block size, settings, model size, 3 seeds);
+3. evaluates the chosen models once on the test split;
+4. runs the evaluation scripts;
+5. re-executes the notebooks.
+
+- **Time:** about 40 minutes on a laptop CPU (36 min measured on an Apple M3). No GPU is needed. Keep the
+  computer awake, e.g. `caffeinate -i python run_all.py` on macOS.
+- **Outputs:** tables go to `results/`, models to `checkpoints/`, README charts to `figures/`.
+- **Expected match:** with the package versions in `requirements.txt` the results should be identical to the
+  numbers in this README. A fresh clone in a new Python 3.12 virtual environment (macOS, arm64) reproduced
+  every file in `results/` byte for byte. Other hardware may differ in the last digits.
 
 **B) Start from freshly downloaded data:**
 
@@ -150,9 +384,26 @@ python -m experiments.eval_states && python -m experiments.learning_curve && pyt
 python -m jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb   # notebooks read results/
 ```
 
-Tests (split by name, encoding, likelihood used for reverse inference): `python -m pytest`.
+## Repository layout
 
-Notebooks (they only read `results/`): [01 data](notebooks/01_data.ipynb), [02 models](notebooks/02_models.ipynb), [03 samples and quality](notebooks/03_samples_quality.ipynb), [04 reverse inference and inside the model](notebooks/04_reverse_and_inside.ipynb).
+```
+data/processed/      data snapshot (first_names.csv, surnames.csv, villages.csv), see data/DATA.md
+data/population.csv  population of the Bundesländer (Destatis), prior of the reverse inference
+scripts/             download, cleaning and dataset building
+src/                 dataset encoding, bigram, MLP, reverse inference
+experiments/         training, model selection and evaluation scripts (write results/)
+tests/               split by name, encoding, likelihood used for reverse inference (python -m pytest)
+notebooks/           01 data, 02 models, 03 samples and quality, 04 reverse inference and inside the model
+results/             all result tables (CSV)
+figures/             the charts in this README (written by the notebooks)
+```
+
+The notebooks only read `results/` and do not train anything:
+
+- [01 data](notebooks/01_data.ipynb)
+- [02 models](notebooks/02_models.ipynb)
+- [03 samples and quality](notebooks/03_samples_quality.ipynb)
+- [04 reverse inference and inside the model](notebooks/04_reverse_and_inside.ipynb)
 
 ## License
 
