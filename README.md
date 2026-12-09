@@ -23,6 +23,11 @@ training or model selection):
 - Some results are negative: surnames carry almost no regional signal in this data, and the model weakens
   the typical endings of small states such as Saarland.
 
+![Share of place names with a regional ending: real names in the typical state, generated names for that state, real names in all other states](figures/regional_endings.png)
+
+*Regional endings of place names: the generated names (orange) keep the regional pattern of the real names
+(blue vs gray), but weaker; details in [Regional endings](#regional-endings).*
+
 A browser demo (the same models in plain JavaScript) is in preparation.
 
 ## Data
@@ -71,15 +76,15 @@ A browser demo (the same models in plain JavaScript) is in preparation.
 - *Bigram baselines* ([`src/bigram.py`](src/bigram.py)): counts of character pairs in three variants:
   - unconditional;
   - per condition cell, with add-k smoothing;
-  - an interpolation λ · P_cell + (1 − λ) · P_unconditional.
+  - an interpolation $\lambda \cdot P_\text{cell} + (1 - \lambda) \cdot P_\text{unconditional}$.
 
-  k and λ are chosen on the validation split.
+  $k$ and $\lambda$ are chosen on the validation split.
 - *Conditional MLP* ([`src/mlp.py`](src/mlp.py), after Bengio et al. 2003 and makemore part 2):
   - The inputs are the previous 5 characters (a 16-dimensional embedding each) and an 8-dimensional
     embedding per condition. They are concatenated and fed into 512 tanh units, followed by a softmax over
     the next character.
   - There is no BatchNorm, so the forward pass is easy to reimplement in JavaScript.
-  - The last layer is scaled by 0.1 at initialization, so the initial loss is close to ln(vocabulary size).
+  - The last layer is scaled by 0.1 at initialization, so the initial loss is close to $\ln V$ ($V$ = vocabulary size).
 
 **Training** ([`experiments/train_mlp.py`](experiments/train_mlp.py)):
 
@@ -104,7 +109,7 @@ A more complex option is chosen only if it is better by more than 0.005 nats, ab
 The test split was used once, at the end, for the chosen models.
 
 **Reverse inference** ([`src/reverse.py`](src/reverse.py)) uses Bayes' rule,
-P(c | name) ∝ P(name | c) · P(c). The likelihood comes from the generative model itself; there is no
+$P(c \mid \text{name}) \propto P(\text{name} \mid c) \cdot P(c)$. The likelihood comes from the generative model itself; there is no
 separate classifier.
 
 - **Place name → Bundesland:** the prior is each state's share of the training place names.
@@ -188,9 +193,7 @@ New first names and surnames are the first ten of a random sample:
 
 ### Regional endings
 
-![Share of place names with a regional ending: real names in the typical state, generated names for that state, real names in all other states](figures/regional_endings.png)
-
-Every regional ending is far more common in its own state than in the rest, both in the data and in the
+See the chart at the top. Every regional ending is far more common in its own state than in the rest, both in the data and in the
 generated names. For example, *-ing* ends 9.4% of the training place names in Bayern, 0.3% elsewhere, and
 8.2% of the names generated for Bayern; *-dorf* is the control and is common everywhere.
 
@@ -244,7 +247,7 @@ oracle shows the best possible accuracy from the name alone.
   - The probabilities are well calibrated (expected calibration error 0.015 on names that exist in one
     state only).
   - The prior favors large states: Bayern is the top answer for 39% of the names, Saarland for none.
-  - For a single answer, the planned demo shows the state with the highest ratio P(state | name) / P(state),
+  - For a single answer, the planned demo shows the state $s$ with the highest ratio $P(s \mid \text{name}) / P(s)$,
     i.e. the state the name is most typical for. This lowers top-1 to 37.0% but raises the balanced
     accuracy from 27.5% to 31.0%, and Saarland's recall from 0% to 29%. The bars still show the full
     posterior.
@@ -252,7 +255,7 @@ oracle shows the best possible accuracy from the name alone.
 - **Why some states are hard:**
   - Recall per state follows the number of training names (Spearman 0.96 over the 13 states).
   - 59% of the errors go to a neighboring state (36% expected by chance), because naming regions cross
-    state borders. For example, *-eiler* ends 14.2% of the names in Saarland, 4.7% in Baden-Württemberg and
+    state borders. For example, *-weiler* ends 14.2% of the names in Saarland, 4.7% in Baden-Württemberg and
     4.4% in Rheinland-Pfalz.
 - **A classifier is better at this task:**
   - A logistic regression on character 1–4-grams, trained only to tell the states apart, reaches 51.5% top-1
@@ -265,7 +268,7 @@ oracle shows the best possible accuracy from the name alone.
   - So the surname model carries almost no regional signal, and the demo shows no surname → Bundesland
     estimate.
 - **First names → period:**
-  - Balanced accuracy is the mean recall over the 14 periods; a constant guess gets 1/14.
+  - Balanced accuracy is the mean recall over the 14 periods; a constant guess gets $1/14$.
   - Plain accuracy (19.4%) is below always answering "2010er" (31.5%): 59% of the test rows are from the
     2010s or 2020s, but the prior is uniform by design.
   - The 2010s and 2020s cannot be told apart (both come from the same city registers), so the demo merges
