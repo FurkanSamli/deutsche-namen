@@ -1,13 +1,13 @@
 """Reproduce all results, starting from the data snapshot in data/processed/ (see data/DATA.md).
 
     python run_all.py                 tests -> training -> test evaluation -> evaluation scripts
-                                      -> notebooks
+                                      -> website models -> notebooks
     python run_all.py --refresh-data  first download the sources again and rebuild data/processed/
                                       (the sources are live databases, so the numbers will differ a
                                       little from the README)
 
 Every step is a script that can also be run on its own (see the README); this list is the order in
-which they depend on each other. Outputs: results/ (tables), checkpoints/ (models, not committed).
+which they depend on each other. Outputs: results/ (tables), checkpoints/ (models, not committed), web/models/ (website models), figures/.
 """
 import subprocess
 import sys
@@ -38,6 +38,10 @@ STEPS = [
     ["-m", "experiments.eval_states"],             # decision rules and hard states (villages)
     ["-m", "experiments.learning_curve"],          # would more data help? (val)
     ["-m", "experiments.inside"],                  # state map, same-seed names, letter by letter (villages)
+    # Website: retrain the chosen models on all data, export them to web/models/, check JavaScript = Python
+    # (the test is skipped if Node.js is not installed).
+    ["-m", "experiments.export_web"],
+    ["-m", "pytest", "-q", "tests/test_web.py"],
     # The notebooks only read results/; run them again so their charts show the new numbers.
     # record_timing=False: no execution timestamps, so an unchanged result gives an unchanged notebook.
     ["-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--inplace",

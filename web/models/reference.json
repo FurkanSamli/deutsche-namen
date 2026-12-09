@@ -1,0 +1,224 @@
+{
+ "first_names": [
+  {
+   "name": "gertrud",
+   "condition": {
+    "gender": "f",
+    "period": "1950er",
+    "state": "Bayern"
+   },
+   "loglik": -6.428126290440559
+  },
+  {
+   "name": "gertrud",
+   "condition": {
+    "gender": "m",
+    "period": "2010er",
+    "state": "Nordrhein-Westfalen"
+   },
+   "loglik": -14.314384907484055
+  },
+  {
+   "name": "kevin",
+   "condition": {
+    "gender": "f",
+    "period": "1950er",
+    "state": "Bayern"
+   },
+   "loglik": -11.463641941547394
+  },
+  {
+   "name": "kevin",
+   "condition": {
+    "gender": "m",
+    "period": "2010er",
+    "state": "Nordrhein-Westfalen"
+   },
+   "loglik": -9.940409786067903
+  },
+  {
+   "name": "mia",
+   "condition": {
+    "gender": "f",
+    "period": "1950er",
+    "state": "Bayern"
+   },
+   "loglik": -7.9847158789634705
+  },
+  {
+   "name": "mia",
+   "condition": {
+    "gender": "m",
+    "period": "2010er",
+    "state": "Nordrhein-Westfalen"
+   },
+   "loglik": -8.495940446853638
+  },
+  {
+   "name": "ayşe",
+   "condition": {
+    "gender": "f",
+    "period": "1950er",
+    "state": "Bayern"
+   },
+   "loglik": -20.305631518363953
+  },
+  {
+   "name": "ayşe",
+   "condition": {
+    "gender": "m",
+    "period": "2010er",
+    "state": "Nordrhein-Westfalen"
+   },
+   "loglik": -17.45063281059265
+  },
+  {
+   "name": "jean-luc",
+   "condition": {
+    "gender": "f",
+    "period": "1950er",
+    "state": "Bayern"
+   },
+   "loglik": -28.05031046271324
+  },
+  {
+   "name": "jean-luc",
+   "condition": {
+    "gender": "m",
+    "period": "2010er",
+    "state": "Nordrhein-Westfalen"
+   },
+   "loglik": -30.51647099852562
+  }
+ ],
+ "surnames": [
+  {
+   "name": "müller",
+   "condition": {
+    "state": "Bayern"
+   },
+   "loglik": -4.979769145138562
+  },
+  {
+   "name": "müller",
+   "condition": {
+    "state": "Hamburg"
+   },
+   "loglik": -5.075925087556243
+  },
+  {
+   "name": "hinterhuber",
+   "condition": {
+    "state": "Bayern"
+   },
+   "loglik": -21.128463193774223
+  },
+  {
+   "name": "hinterhuber",
+   "condition": {
+    "state": "Hamburg"
+   },
+   "loglik": -24.417039040476084
+  },
+  {
+   "name": "nguyen",
+   "condition": {
+    "state": "Bayern"
+   },
+   "loglik": -25.82902455329895
+  },
+  {
+   "name": "nguyen",
+   "condition": {
+    "state": "Hamburg"
+   },
+   "loglik": -23.986164927482605
+  }
+ ],
+ "villages": [
+  {
+   "name": "kleinwaldering",
+   "condition": {
+    "state": "Bayern"
+   },
+   "loglik": -19.051986560225487
+  },
+  {
+   "name": "kleinwaldering",
+   "condition": {
+    "state": "Sachsen"
+   },
+   "loglik": -20.608923263847828
+  },
+  {
+   "name": "kleinwaldering",
+   "condition": {
+    "state": "Saarland"
+   },
+   "loglik": -24.112459883093834
+  },
+  {
+   "name": "drauschkowitz",
+   "condition": {
+    "state": "Bayern"
+   },
+   "loglik": -26.651149271521717
+  },
+  {
+   "name": "drauschkowitz",
+   "condition": {
+    "state": "Sachsen"
+   },
+   "loglik": -21.120229518972337
+  },
+  {
+   "name": "drauschkowitz",
+   "condition": {
+    "state": "Saarland"
+   },
+   "loglik": -28.417956221848726
+  },
+  {
+   "name": "groß bölkow",
+   "condition": {
+    "state": "Bayern"
+   },
+   "loglik": -28.443466424942017
+  },
+  {
+   "name": "groß bölkow",
+   "condition": {
+    "state": "Sachsen"
+   },
+   "loglik": -19.521244887262583
+  },
+  {
+   "name": "groß bölkow",
+   "condition": {
+    "state": "Saarland"
+   },
+   "loglik": -26.200760811567307
+  },
+  {
+   "name": "bad tölz",
+   "condition": {
+    "state": "Bayern"
+   },
+   "loglik": -22.93722677230835
+  },
+  {
+   "name": "bad tölz",
+   "condition": {
+    "state": "Sachsen"
+   },
+   "loglik": -22.884168028831482
+  },
+  {
+   "name": "bad tölz",
+   "condition": {
+    "state": "Saarland"
+   },
+   "loglik": -22.622486770153046
+  }
+ ]
+}

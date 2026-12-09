@@ -28,7 +28,10 @@ training or model selection):
 *Regional endings of place names: the generated names (orange) keep the regional pattern of the real names
 (blue vs gray), but weaker; details in [Regional endings](#regional-endings).*
 
-A browser demo (the same models in plain JavaScript) is in preparation.
+A browser demo (the same models in plain JavaScript, see [web/README.md](web/README.md)) is in preparation. The
+demo uses the chosen models retrained on all data (train + validation + test, same settings and number of
+steps), so that common names of the held-out splits (Friedrich, Hermann, Müller) are included; all numbers
+in this README come from the held-out evaluation models.
 
 ## Data
 
@@ -354,11 +357,13 @@ python run_all.py
 2. trains the bigram baselines and the MLPs (block size, settings, model size, 3 seeds);
 3. evaluates the chosen models once on the test split;
 4. runs the evaluation scripts;
-5. re-executes the notebooks.
+5. retrains the chosen models on all data for the website and checks the JavaScript version against PyTorch;
+6. re-executes the notebooks.
 
 - **Time:** about 40 minutes on a laptop CPU (36 min measured on an Apple M3). No GPU is needed. Keep the
   computer awake, e.g. `caffeinate -i python run_all.py` on macOS.
-- **Outputs:** tables go to `results/`, models to `checkpoints/`, README charts to `figures/`.
+- **Outputs:** tables go to `results/`, models to `checkpoints/`, website models to `web/models/`, README
+  charts to `figures/`.
 - **Expected match:** with the package versions in `requirements.txt` the results should be identical to the
   numbers in this README. A fresh clone in a new Python 3.12 virtual environment (macOS, arm64) reproduced
   every file in `results/` byte for byte. Other hardware may differ in the last digits.
@@ -384,6 +389,7 @@ python -m experiments.train_bigram && python -m experiments.train_mlp
 python -m experiments.train_bigram --test && python -m experiments.train_mlp --test   # test split, once
 python -m experiments.eval_samples && python -m experiments.eval_detail && python -m experiments.eval_reverse
 python -m experiments.eval_states && python -m experiments.learning_curve && python -m experiments.inside
+python -m experiments.export_web && node web/check.js   # website models (all data), JavaScript = Python
 python -m jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb   # notebooks read results/
 ```
 
@@ -399,6 +405,7 @@ tests/               split by name, encoding, likelihood used for reverse infere
 notebooks/           01 data, 02 models, 03 samples and quality, 04 reverse inference and inside the model
 results/             all result tables (CSV)
 figures/             the charts in this README (written by the notebooks)
+web/                 the models in plain JavaScript and the website functions (see web/README.md)
 ```
 
 The notebooks only read `results/` and do not train anything:
