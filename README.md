@@ -104,14 +104,47 @@ village names as controls. 36 of the 50 generated names (72%, standard error 6 p
 names were rated plausible. At temperature 1, 10.5% of the generated village names are real names from the
 data, so about 75% of all generated village names are plausible (0.105 + 0.895 × 0.72).
 
-## Reproduce
+## Quickstart / reproduce
+
+**A) Reproduce all results from the data snapshot** (the processed data is in the repository, see
+[data/DATA.md](data/DATA.md)):
 
 ```bash
+git clone https://github.com/FurkanSamli/deutsche-namen.git
+cd deutsche-namen
+python3.12 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+python run_all.py
+```
+
+`run_all.py` runs the tests, trains the bigram baselines and the MLPs (block size, settings, model size,
+3 seeds), evaluates the chosen models once on the test split, and runs the evaluation scripts. It takes
+about 40 minutes on a laptop CPU (36 min measured on an Apple M3; no GPU needed; keep the computer awake,
+e.g. `caffeinate -i python run_all.py` on macOS). Tables are written to `results/`, models to
+`checkpoints/`. The results should be identical to the numbers in this README with the package versions
+in `requirements.txt`: a fresh clone in a new Python 3.12 virtual environment (macOS, arm64) reproduced
+every file in `results/` byte for byte. Other hardware may differ in the last digits.
+
+**B) Start from freshly downloaded data:**
+
+```bash
+python run_all.py --refresh-data
+```
+
+This downloads Wikidata (via QLever), the city statistics and GeoNames again and rebuilds
+`data/processed/` before training. The sources are live databases, so current data can give slightly
+different results.
+
+Every step is a script that can also be run on its own, from the project root, in this order:
+
+```bash
 python scripts/fetch_wikidata.py && python scripts/fetch_cities.py && python scripts/fetch_geonames.py
 python scripts/clean_cities.py && python scripts/clean_geonames.py && python scripts/clean_wikidata.py
 python scripts/build_datasets.py && python scripts/stats.py
+python -m pytest
 python -m experiments.train_bigram && python -m experiments.train_mlp
+python -m experiments.train_bigram --test && python -m experiments.train_mlp --test   # test split, once
 python -m experiments.eval_samples && python -m experiments.eval_detail && python -m experiments.eval_reverse
 python -m experiments.eval_states && python -m experiments.learning_curve
 ```
