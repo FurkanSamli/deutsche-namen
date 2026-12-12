@@ -366,8 +366,9 @@ Not tried in this project:
   than the generative model.
 - **Filtering city districts (PPLX) out of the place names.**
 - **Block size for first names with 3 seeds:** on the v1.2 data a single-seed comparison prefers 8 over 5
-  characters (val NLL 2.3013 vs 2.3163), about one seed standard deviation; a 3-seed comparison would settle
-  it.
+  characters (val NLL 2.3013 vs 2.3163, measured in the first selection step with 256 units and the default
+  weight decay, not with the final model), about one seed standard deviation (0.011 at 256 units); a 3-seed
+  comparison would settle it.
 - **Extra training data for place names, marked as such:** add other GeoNames place types, Austrian/Swiss
   place names and selected German words to the training split only, each row with a source label (real
   German village vs. extra data) that the model gets as an additional condition embedding. The model can

@@ -49,8 +49,8 @@ Sources, download dates, checksums and licenses: [data/DATA.md](data/DATA.md). T
 
 ## Results
 
-All numbers are on *test* names that the models never saw during training or model selection. The baseline
-is an *interpolated bigram*: a table of how often each character follows each other character, per
+The likelihoods and the "Woher?" accuracies are measured on *test* names that the models never saw during
+training or model selection; the other numbers describe generated samples. The baseline is an *interpolated bigram*: a table of how often each character follows each other character, per
 condition, mixed with the same table over all conditions.
 
 | Test NLL (nats per character, lower is better) | First names | Surnames | Place names |
@@ -61,8 +61,10 @@ condition, mixed with the same table over all conditions.
 - **New names:** at temperature 1 (the model's own probabilities; lower temperatures give more common
   names), 42.5% of the generated first names, 58.6% of the surnames and 87.2% of the place names are new.
   The rest are real names from the data.
-- **Realism:** a classifier that sees character pieces (1–3 letters) tries to tell real from generated place
-  names. At temperature 1 its AUC is 0.54, where 0.5 means it cannot tell them apart (bigram names: 0.95).
+- **Realism:** a classifier that sees character pieces (1–3 letters) and the name length tries to tell real
+  from generated names. Its AUC is 0.5 if it cannot tell them apart and 1 if it always can. For place names at
+  temperature 1 it is 0.54 (close to 0.5, but measurably above it; bigram names: 0.95). At temperatures 0.8
+  and 1.2 it rises to 0.63, and first names (0.66) and surnames (0.62) are easier to tell apart.
 - **"Woher?" (place name → Bundesland):** the right state is the first answer for 44.6% of unseen place
   names; always answering Bayern gives 26.2%. The right state is among the top 3 for 71.9%.
 
@@ -78,8 +80,8 @@ condition, mixed with the same table over all conditions.
 ## Limitations
 
 - The data biases above (Wikidata people, three cities for recent years) go straight into the models.
-- The model weakens the regional endings of small states: *-weiler* ends 14.2% of the Saarland place names,
-  but only 3.2% of the names generated for Saarland.
+- The model weakens regional endings, most of all in small states: *-weiler* ends 14.2% of the Saarland
+  place names, but only 3.2% of the names generated for Saarland.
 - The human evaluation is small: one rater (me), 50 generated place names, an earlier model version.
 - The test split was used twice: once for v1.1 and again after a data bug fix in v1.2 (same settings).
 - The realism test is simple (a linear classifier on character pieces); a stronger classifier might find
@@ -102,8 +104,9 @@ The step-by-step commands and the notebooks are in [docs/DETAILS.md](docs/DETAIL
 
 - **Larger models:** a GRU or a small Transformer instead of the fixed 5-character window.
 - **Block size for first names with 3 seeds:** on the v1.2 data a single-seed comparison prefers 8 over 5
-  characters (val NLL 2.3013 vs 2.3163), about one seed standard deviation; a 3-seed comparison would settle
-  it.
+  characters (val NLL 2.3013 vs 2.3163, measured in the first selection step with 256 units and the default
+  weight decay, not with the final model), about one seed standard deviation (0.011 at 256 units); a 3-seed
+  comparison would settle it.
 - **A blind human evaluation** with several raters and the final models.
 - **More training data for place names,** marked as extra data, from other GeoNames place types and from
   Austria and Switzerland.
