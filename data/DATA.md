@@ -18,8 +18,8 @@ from this snapshot. The checksums below document exactly which files the results
 
 | File | Size | Rows | SHA-256 |
 |---|---|---|---|
-| `data/processed/first_names.csv` | 18.38 MB | 303,249 | `b8015a819b6c3232f1aefa581b1a30f0b005e4527437184b8f58a2de9f98979d` |
-| `data/processed/surnames.csv` | 3.91 MB | 134,984 | `371e5ad12256fb2c21ff5653f5ff71bde756960a4f6319ea25b981b872cf7359` |
+| `data/processed/first_names.csv` | 18.38 MB | 303,222 | `02553a4284d1b066296af102ccb9514bb4829f08530d8eab9150f4051dd12e98` |
+| `data/processed/surnames.csv` | 3.91 MB | 134,912 | `1203fb8137f4342a8c3b6ff030ed6052b5d79fd1c86156e6b57cf54036a67b19` |
 | `data/processed/villages.csv` | 2.06 MB | 68,366 | `bbbfa6775218599efcf08165e292d2f2cd55e0eb57c7100c1cb83286fd8284b4` |
 | `data/population.csv` | 1 KB | 16 | `fc464b6062a078ab92ee06d12797260ace75395d3d327f659301a9c4a73f5f97` |
 

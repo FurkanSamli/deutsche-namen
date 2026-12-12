@@ -299,7 +299,7 @@ Achterberg,Schleswig-Holstein,1,train
 Achterfeld,Nordrhein-Westfalen,3,train
 Achterkirchen,Niedersachsen,1,val
 Achtermann,Niedersachsen,3,train
-Achtermann,Nordrhein-Westfalen,2,train
+Achtermann,Nordrhein-Westfalen,1,train
 Achtermeyer,Nordrhein-Westfalen,1,train
 Achternbosch,Nordrhein-Westfalen,1,train
 Achternbusch,Bayern,1,train
@@ -414,7 +414,7 @@ Adamski,Nordrhein-Westfalen,2,train
 Adamski,Schleswig-Holstein,1,train
 Adamu,Baden-Württemberg,19,val
 Adamu,Bayern,34,val
-Adamu,Berlin,14,val
+Adamu,Berlin,13,val
 Adamu,Brandenburg,2,val
 Adamu,Bremen,2,val
 Adamu,Hamburg,4,val
@@ -1373,7 +1373,6 @@ Alsleben,Berlin,1,val
 Alsleben,Nordrhein-Westfalen,1,val
 Alsleben,Sachsen-Anhalt,2,val
 Alsmeier,Niedersachsen,1,val
-Alsted,Hessen,1,test
 Alstein,Sachsen-Anhalt,1,train
 Alster,Berlin,1,val
 Alster,Nordrhein-Westfalen,1,val
@@ -1708,7 +1707,6 @@ Ameling,Sachsen-Anhalt,1,val
 Amelius,Baden-Württemberg,1,train
 Ameln,Nordrhein-Westfalen,4,test
 Amelung,Baden-Württemberg,1,train
-Amelung,Berlin,1,train
 Amelung,Bremen,1,train
 Amelung,Hessen,8,train
 Amelung,Mecklenburg-Vorpommern,1,train
@@ -2919,7 +2917,7 @@ Arons,Sachsen-Anhalt,1,train
 Aronsbach,Berlin,2,val
 Aronsheim,Nordrhein-Westfalen,1,train
 Aronson,Sachsen,1,train
-Aronstein,Nordrhein-Westfalen,3,val
+Aronstein,Nordrhein-Westfalen,2,val
 Aronthal,Baden-Württemberg,1,test
 Aronthal,Rheinland-Pfalz,1,test
 Arora,Hamburg,1,train
@@ -2971,7 +2969,7 @@ Artus,Bremen,1,train
 Artus,Sachsen,1,train
 Artus,Sachsen-Anhalt,1,train
 Artus,Thüringen,1,train
-Artz,Nordrhein-Westfalen,3,train
+Artz,Nordrhein-Westfalen,2,train
 Artz,Rheinland-Pfalz,1,train
 Artz,Thüringen,1,train
 Artzt,Sachsen,1,train
@@ -4916,7 +4914,7 @@ Bard,Mecklenburg-Vorpommern,2,train
 Bard,Niedersachsen,1,train
 Bard,Sachsen,2,train
 Bardavelidze,Bayern,1,train
-Bardeleben,Berlin,2,val
+Bardeleben,Berlin,1,val
 Bardeleben,Brandenburg,4,val
 Bardeleben,Hessen,1,val
 Bardeleben,Niedersachsen,1,val
@@ -6040,7 +6038,7 @@ Bayerle,Rheinland-Pfalz,1,train
 Bayerlein,Bayern,6,val
 Bayerlein,Hessen,1,val
 Bayern,Baden-Württemberg,2,train
-Bayern,Bayern,37,train
+Bayern,Bayern,36,train
 Bayerschmidt,Bayern,1,train
 Bayersdorfer,Bayern,1,test
 Bayersdörfer,Rheinland-Pfalz,1,test
@@ -6059,7 +6057,6 @@ Bayrer,Rheinland-Pfalz,1,train
 Bayreuther,Nordrhein-Westfalen,1,train
 Bayrhammer,Baden-Württemberg,1,train
 Bayrhammer,Bayern,3,train
-Bayrhoff,Bayern,1,train
 Bayrhoffer,Berlin,1,train
 Bayrhoffer,Hessen,2,train
 Bayrhoffer,Nordrhein-Westfalen,1,train
@@ -6889,7 +6886,7 @@ Beker,Baden-Württemberg,1,val
 Bekes,Nordrhein-Westfalen,1,train
 Bekier,Berlin,1,train
 Bekiroğlu,Bayern,1,train
-Bekker,Baden-Württemberg,3,train
+Bekker,Baden-Württemberg,2,train
 Bekker,Berlin,3,train
 Bekker,Brandenburg,1,train
 Bekker,Hamburg,1,train
@@ -8760,7 +8757,7 @@ Beye,Nordrhein-Westfalen,1,train
 Beye,Rheinland-Pfalz,1,train
 Beye,Sachsen-Anhalt,1,train
 Beyel,Nordrhein-Westfalen,1,train
-Beyer,Baden-Württemberg,16,train
+Beyer,Baden-Württemberg,15,train
 Beyer,Bayern,16,train
 Beyer,Berlin,22,train
 Beyer,Brandenburg,6,train
@@ -8773,7 +8770,7 @@ Beyer,Nordrhein-Westfalen,19,train
 Beyer,Rheinland-Pfalz,9,train
 Beyer,Saarland,3,train
 Beyer,Sachsen,75,train
-Beyer,Sachsen-Anhalt,20,train
+Beyer,Sachsen-Anhalt,19,train
 Beyer,Schleswig-Holstein,4,train
 Beyer,Thüringen,36,train
 Beyerl,Sachsen,1,test
@@ -9590,7 +9587,6 @@ Birckmann,Nordrhein-Westfalen,1,train
 Birckner,Bayern,1,train
 Birckner,Thüringen,1,train
 Bird,Nordrhein-Westfalen,1,train
-Birgel,Nordrhein-Westfalen,1,test
 Birgfeld,Hamburg,2,train
 Birghan,Berlin,2,val
 Birghan,Sachsen,1,val
@@ -9709,7 +9705,6 @@ Birnbaum,Rheinland-Pfalz,1,train
 Birnbaum,Sachsen,14,train
 Birnbaum,Sachsen-Anhalt,3,train
 Birnbaum,Schleswig-Holstein,1,train
-Birndorfer,Bayern,1,train
 Birner,Bayern,3,train
 Birngruber,Bayern,1,train
 Birnstein,Sachsen,1,val
@@ -9839,7 +9834,6 @@ Bissing,Brandenburg,2,train
 Bissing,Hessen,1,train
 Bissing,Mecklenburg-Vorpommern,1,train
 Bissing,Nordrhein-Westfalen,1,train
-Bissing,Sachsen-Anhalt,1,train
 Bissinger,Baden-Württemberg,4,val
 Bissinger,Bayern,4,val
 Bissinger,Berlin,1,val
@@ -9988,7 +9982,6 @@ Blaicher,Baden-Württemberg,2,val
 Blair,Hessen,1,train
 Blair,Nordrhein-Westfalen,1,train
 Blake,Berlin,1,train
-Blake,Hessen,1,train
 Blakely,Hessen,1,train
 Blamberger,Hessen,1,train
 Blanc,Baden-Württemberg,1,train
@@ -10721,7 +10714,6 @@ Blömer,Nordrhein-Westfalen,1,train
 Blöming,Nordrhein-Westfalen,1,train
 Blöß,Nordrhein-Westfalen,1,train
 Blübaum,Nordrhein-Westfalen,1,train
-Blüchel,Bayern,1,train
 Blücher,Berlin,1,train
 Blücher,Mecklenburg-Vorpommern,6,train
 Blücher,Nordrhein-Westfalen,1,train
@@ -11367,7 +11359,7 @@ Bohnen,Nordrhein-Westfalen,4,train
 Bohnenberg,Nordrhein-Westfalen,1,train
 Bohnenberger,Baden-Württemberg,6,train
 Bohnenberger,Bayern,2,train
-Bohnenkamp,Nordrhein-Westfalen,7,val
+Bohnenkamp,Nordrhein-Westfalen,6,val
 Bohnenstengel,Bayern,1,train
 Bohner,Baden-Württemberg,3,train
 Bohner,Rheinland-Pfalz,1,train
@@ -11653,7 +11645,7 @@ Bolz,Nordrhein-Westfalen,3,train
 Bolz,Rheinland-Pfalz,3,train
 Bolz,Sachsen,2,train
 Bolz,Thüringen,2,train
-Bolza,Bayern,2,train
+Bolza,Bayern,1,train
 Bolza,Rheinland-Pfalz,1,train
 Bolzano,Bayern,1,train
 Bolze,Hessen,1,train
@@ -11848,7 +11840,6 @@ Bonsdorff,Nordrhein-Westfalen,1,train
 Bonse,Nordrhein-Westfalen,3,train
 Bonsels,Schleswig-Holstein,1,train
 Bonsu,Berlin,1,test
-Bontamps,Nordrhein-Westfalen,1,test
 Bonte,Baden-Württemberg,1,val
 Bonte,Berlin,1,val
 Bonte,Brandenburg,2,val
@@ -12959,7 +12950,7 @@ Brandis,Bayern,1,train
 Brandis,Berlin,1,train
 Brandis,Hamburg,3,train
 Brandis,Hessen,2,train
-Brandis,Niedersachsen,12,train
+Brandis,Niedersachsen,11,train
 Brandis,Nordrhein-Westfalen,8,train
 Brandis,Sachsen,3,train
 Brandis,Sachsen-Anhalt,2,train
@@ -13154,13 +13145,13 @@ Braumüller,Brandenburg,1,train
 Braumüller,Niedersachsen,1,train
 Braumüller,Thüringen,1,train
 Braun,Baden-Württemberg,122,train
-Braun,Bayern,84,train
+Braun,Bayern,83,train
 Braun,Berlin,35,train
 Braun,Brandenburg,4,train
 Braun,Bremen,2,train
 Braun,Hamburg,9,train
 Braun,Hessen,57,train
-Braun,Mecklenburg-Vorpommern,11,train
+Braun,Mecklenburg-Vorpommern,10,train
 Braun,Niedersachsen,14,train
 Braun,Nordrhein-Westfalen,83,train
 Braun,Rheinland-Pfalz,29,train
@@ -14922,7 +14913,6 @@ Bréal,Rheinland-Pfalz,1,train
 Bréard,Bayern,1,train
 Bréchôt,Mecklenburg-Vorpommern,1,train
 Brée,Nordrhein-Westfalen,1,train
-Brósk,Sachsen,1,train
 Bröckel,Baden-Württemberg,3,val
 Bröckel,Niedersachsen,1,val
 Bröckelmann,Bremen,1,train
@@ -17341,7 +17331,7 @@ Büning-Fesel,Nordrhein-Westfalen,1,test
 Bünnig,Brandenburg,1,train
 Bünning,Hamburg,2,train
 Bünning,Schleswig-Holstein,1,train
-Bünsow,Schleswig-Holstein,2,train
+Bünsow,Schleswig-Holstein,1,train
 Bünstorf,Hamburg,1,train
 Bünstorf,Niedersachsen,1,train
 Bünte,Bayern,1,train
@@ -18085,7 +18075,6 @@ Castner,Berlin,2,train
 Castoldi,Nordrhein-Westfalen,1,train
 Castonier,Sachsen,1,train
 Castorf,Berlin,1,train
-Castorp,Baden-Württemberg,1,train
 Castorp,Nordrhein-Westfalen,1,train
 Castorp,Schleswig-Holstein,1,train
 Castritius,Hessen,1,train
@@ -18458,7 +18447,6 @@ Chudoba,Nordrhein-Westfalen,1,val
 Chudy,Sachsen-Anhalt,1,train
 Chudziak,Sachsen-Anhalt,1,train
 Chudzinski,Schleswig-Holstein,1,train
-Chun,Hessen,1,train
 Chung,Nordrhein-Westfalen,2,train
 Chvala,Mecklenburg-Vorpommern,1,train
 Chwastek,Bayern,1,train
@@ -18520,7 +18508,6 @@ Cipollone,Baden-Württemberg,1,train
 Cirksena,Niedersachsen,1,test
 Cirl,Bayern,1,train
 Ciskowski,Schleswig-Holstein,1,train
-Cisnerus,Baden-Württemberg,1,train
 Ciss,Nordrhein-Westfalen,1,test
 Cissarz,Sachsen,1,train
 Cissee,Schleswig-Holstein,1,train
@@ -19985,7 +19972,7 @@ Dahl,Nordrhein-Westfalen,15,train
 Dahl,Rheinland-Pfalz,3,train
 Dahl,Sachsen,2,train
 Dahl,Sachsen-Anhalt,2,train
-Dahl,Schleswig-Holstein,6,train
+Dahl,Schleswig-Holstein,5,train
 Dahl,Thüringen,1,train
 Dahlbeck,Nordrhein-Westfalen,1,test
 Dahlberg,Nordrhein-Westfalen,2,val
@@ -20136,7 +20123,7 @@ Dallmann,Berlin,2,train
 Dallmann,Bremen,1,train
 Dallmann,Nordrhein-Westfalen,6,train
 Dallmann,Thüringen,1,train
-Dallmayr,Baden-Württemberg,2,train
+Dallmayr,Baden-Württemberg,1,train
 Dallmayr,Bayern,1,train
 Dallmeier,Bayern,1,test
 Dallmeier,Nordrhein-Westfalen,2,test
@@ -21137,7 +21124,7 @@ Deigert,Hessen,1,train
 Deiglmayr,Bayern,2,train
 Deike,Niedersachsen,6,train
 Deike,Nordrhein-Westfalen,1,train
-Deiker,Hessen,2,train
+Deiker,Hessen,1,train
 Deiker,Nordrhein-Westfalen,1,train
 Deil,Sachsen,1,train
 Deiler,Berlin,1,train
@@ -21451,7 +21438,6 @@ Denck,Bayern,1,train
 Dencker,Baden-Württemberg,1,train
 Dencker,Berlin,1,train
 Dencker,Hamburg,1,train
-Dencker,Niedersachsen,1,train
 Dencker,Rheinland-Pfalz,1,train
 Denckmann,Niedersachsen,2,train
 Denckmann,Nordrhein-Westfalen,1,train
@@ -21786,7 +21772,7 @@ Detmann,Bayern,1,train
 Detmar,Baden-Württemberg,1,val
 Detmer,Hamburg,2,train
 Detmers,Niedersachsen,3,train
-Detmers,Nordrhein-Westfalen,2,train
+Detmers,Nordrhein-Westfalen,1,train
 Detmold,Niedersachsen,3,train
 Detrick,Nordrhein-Westfalen,1,train
 Dett,Baden-Württemberg,1,val
@@ -22996,7 +22982,7 @@ Dix,Hessen,2,train
 Dix,Nordrhein-Westfalen,1,train
 Dix,Rheinland-Pfalz,1,train
 Dix,Sachsen,5,train
-Dix,Thüringen,3,train
+Dix,Thüringen,2,train
 Dixie,Sachsen,1,train
 Dixius,Rheinland-Pfalz,1,train
 Dixon,Nordrhein-Westfalen,1,train
@@ -23872,7 +23858,7 @@ Drazek,Nordrhein-Westfalen,1,train
 Drebing,Bremen,1,train
 Dreblow,Brandenburg,1,train
 Drebusch,Nordrhein-Westfalen,2,train
-Drechsel,Bayern,10,train
+Drechsel,Bayern,9,train
 Drechsel,Berlin,2,train
 Drechsel,Hamburg,1,train
 Drechsel,Nordrhein-Westfalen,1,train
@@ -24072,7 +24058,7 @@ Dreves,Hamburg,1,train
 Dreves,Mecklenburg-Vorpommern,1,train
 Dreves,Nordrhein-Westfalen,1,train
 Drevs,Baden-Württemberg,1,train
-Drevs,Mecklenburg-Vorpommern,2,train
+Drevs,Mecklenburg-Vorpommern,1,train
 Drevs,Schleswig-Holstein,1,train
 Drewel,Nordrhein-Westfalen,1,train
 Drewello,Bayern,1,train
@@ -25693,7 +25679,7 @@ Eckelmann,Bremen,1,train
 Eckelmann,Hamburg,4,train
 Eckelmann,Niedersachsen,3,train
 Eckelmann,Nordrhein-Westfalen,1,train
-Eckelmann,Sachsen,2,train
+Eckelmann,Sachsen,1,train
 Eckels,Niedersachsen,3,train
 Eckelt,Bayern,1,train
 Eckelt,Mecklenburg-Vorpommern,1,train
@@ -26265,7 +26251,6 @@ Ehmck,Bremen,1,test
 Ehmcke,Hamburg,1,train
 Ehmcke,Nordrhein-Westfalen,1,train
 Ehmer,Baden-Württemberg,1,train
-Ehmer,Hessen,1,train
 Ehmer,Niedersachsen,1,train
 Ehmer,Nordrhein-Westfalen,2,train
 Ehmer,Rheinland-Pfalz,1,train
@@ -27188,7 +27173,7 @@ Eitner,Hamburg,1,train
 Eitner,Niedersachsen,1,train
 Eitner,Sachsen,1,train
 Eitner,Sachsen-Anhalt,1,train
-Eitner,Schleswig-Holstein,2,train
+Eitner,Schleswig-Holstein,1,train
 Eitner,Thüringen,1,train
 Eitz,Sachsen-Anhalt,1,train
 Eitzen,Hamburg,1,train
@@ -28215,7 +28200,7 @@ Epe,Nordrhein-Westfalen,1,train
 Epha,Bayern,1,train
 Epha,Schleswig-Holstein,1,train
 Epheser,Niedersachsen,1,train
-Ephraim,Berlin,14,train
+Ephraim,Berlin,13,train
 Ephraim,Brandenburg,2,train
 Ephraim,Hamburg,1,train
 Ephraim,Hessen,1,train
@@ -28360,7 +28345,6 @@ Erckmann,Rheinland-Pfalz,1,train
 Erckrath,Hessen,1,train
 Erdel,Nordrhein-Westfalen,1,train
 Erdell,Nordrhein-Westfalen,1,train
-Erdelmann,Nordrhein-Westfalen,1,train
 Erdem,Niedersachsen,1,val
 Erdemir,Nordrhein-Westfalen,1,test
 Erdenberger,Nordrhein-Westfalen,2,train
@@ -29321,7 +29305,7 @@ Fabrice,Niedersachsen,1,train
 Fabrice,Nordrhein-Westfalen,1,train
 Fabrice,Sachsen,2,train
 Fabricius,Baden-Württemberg,3,train
-Fabricius,Bayern,14,train
+Fabricius,Bayern,13,train
 Fabricius,Berlin,4,train
 Fabricius,Brandenburg,4,train
 Fabricius,Hamburg,3,train
@@ -29380,7 +29364,6 @@ Faehnrich,Sachsen,1,train
 Faehse,Sachsen-Anhalt,1,val
 Faelton,Thüringen,1,train
 Faerber,Baden-Württemberg,1,val
-Faes,Nordrhein-Westfalen,1,train
 Faeser,Hessen,1,train
 Fagius,Rheinland-Pfalz,1,train
 Fahima,Hessen,1,train
@@ -31045,7 +31028,7 @@ Fiedler,Niedersachsen,10,val
 Fiedler,Nordrhein-Westfalen,16,val
 Fiedler,Rheinland-Pfalz,1,val
 Fiedler,Saarland,2,val
-Fiedler,Sachsen,62,val
+Fiedler,Sachsen,61,val
 Fiedler,Sachsen-Anhalt,10,val
 Fiedler,Schleswig-Holstein,2,val
 Fiedler,Thüringen,14,val
@@ -31438,7 +31421,7 @@ Fischer,Baden-Württemberg,254,train
 Fischer,Bayern,283,train
 Fischer,Berlin,87,train
 Fischer,Brandenburg,35,train
-Fischer,Bremen,17,train
+Fischer,Bremen,16,train
 Fischer,Hamburg,36,train
 Fischer,Hessen,90,train
 Fischer,Mecklenburg-Vorpommern,20,train
@@ -33005,7 +32988,6 @@ Fremder,Brandenburg,1,train
 Fremersdorf,Rheinland-Pfalz,1,train
 Fremuth,Baden-Württemberg,1,train
 Fremuth,Nordrhein-Westfalen,1,train
-Frenay,Hessen,1,train
 Frenay,Nordrhein-Westfalen,1,train
 Frencel,Sachsen,3,train
 French,Bayern,1,train
@@ -34118,7 +34100,6 @@ Frühauf,Hamburg,1,test
 Frühauf,Hessen,2,test
 Frühauf,Rheinland-Pfalz,1,test
 Frühauf,Saarland,1,test
-Frühauf,Sachsen,1,test
 Frühauf,Sachsen-Anhalt,2,test
 Frühauf,Schleswig-Holstein,1,test
 Frühbeis,Bayern,2,val
@@ -35751,7 +35732,6 @@ Geffken,Nordrhein-Westfalen,1,train
 Geffroy,Nordrhein-Westfalen,1,train
 Gegenbauer,Berlin,1,train
 Gegenbaur,Baden-Württemberg,2,val
-Gegenbaur,Bayern,1,val
 Gegenfurtner,Bayern,2,train
 Gegenheimer,Baden-Württemberg,2,train
 Gegg,Bayern,1,train
@@ -35776,7 +35756,7 @@ Gehler,Sachsen,10,train
 Gehler,Thüringen,1,train
 Gehlert,Bayern,1,train
 Gehlert,Nordrhein-Westfalen,1,train
-Gehlert,Sachsen,2,train
+Gehlert,Sachsen,1,train
 Gehlhaar,Nordrhein-Westfalen,3,train
 Gehlhaar,Sachsen,1,train
 Gehlhar,Sachsen-Anhalt,1,test
@@ -37583,7 +37563,7 @@ Glaeser,Bayern,1,train
 Glaeser,Berlin,1,train
 Glaeser,Brandenburg,1,train
 Glaeser,Hessen,1,train
-Glaeser,Sachsen,5,train
+Glaeser,Sachsen,4,train
 Glaeser,Sachsen-Anhalt,1,train
 Glaeske,Sachsen-Anhalt,1,train
 Glaesner,Niedersachsen,1,train
@@ -39065,7 +39045,6 @@ Goßler,Rheinland-Pfalz,1,train
 Goßler,Sachsen-Anhalt,7,train
 Goßler,Thüringen,1,train
 Goßner,Baden-Württemberg,1,train
-Goßner,Bayern,1,train
 Goßrau,Baden-Württemberg,1,train
 Goßweyler,Baden-Württemberg,2,train
 Graach,Saarland,1,train
@@ -40766,7 +40745,6 @@ Grube,Nordrhein-Westfalen,3,train
 Grube,Sachsen-Anhalt,3,train
 Grube,Schleswig-Holstein,4,train
 Grube,Thüringen,2,train
-Grubel,Hessen,1,test
 Gruben,Niedersachsen,1,train
 Gruben,Nordrhein-Westfalen,2,train
 Gruber,Baden-Württemberg,25,train
@@ -42196,7 +42174,6 @@ Göktürk,Baden-Württemberg,1,train
 Göldner,Mecklenburg-Vorpommern,1,train
 Göldner,Sachsen,2,train
 Göler,Baden-Württemberg,2,train
-Göler,Rheinland-Pfalz,1,train
 Göler,Saarland,1,train
 Göler von Ravensburg,Baden-Württemberg,1,train
 Göll,Baden-Württemberg,1,train
@@ -43006,7 +42983,6 @@ Habl,Baden-Württemberg,1,train
 Habla,Bayern,1,train
 Hable,Bayern,1,train
 Hablitschek,Bayern,1,train
-Hablitzel,Bayern,1,train
 Habrecht,Sachsen,1,val
 Habrich,Hessen,1,train
 Habryka,Niedersachsen,1,val
@@ -43510,7 +43486,7 @@ Hahm,Sachsen,1,train
 Hahmann,Brandenburg,2,val
 Hahmann,Sachsen,3,val
 Hahmann,Thüringen,1,val
-Hahn,Baden-Württemberg,86,train
+Hahn,Baden-Württemberg,85,train
 Hahn,Bayern,41,train
 Hahn,Berlin,33,train
 Hahn,Brandenburg,14,train
@@ -44094,7 +44070,6 @@ Hampe,Berlin,2,train
 Hampe,Bremen,2,train
 Hampe,Mecklenburg-Vorpommern,1,train
 Hampe,Niedersachsen,8,train
-Hampe,Nordrhein-Westfalen,1,train
 Hampe,Sachsen,3,train
 Hampe,Thüringen,6,train
 Hampel,Baden-Württemberg,5,train
@@ -45369,7 +45344,6 @@ Hastings,Bayern,1,test
 Hastings,Sachsen,1,test
 Hastreiter,Bayern,1,train
 Hasucha,Berlin,1,train
-Hatas,Sachsen,1,test
 Hathway,Bayern,1,train
 Hatje,Hamburg,2,test
 Hatlapa,Nordrhein-Westfalen,1,train
@@ -45515,7 +45489,6 @@ Hauenstein,Hessen,1,test
 Hauenstein,Sachsen,2,test
 Hauer,Baden-Württemberg,10,train
 Hauer,Bayern,8,train
-Hauer,Berlin,1,train
 Hauer,Bremen,1,train
 Hauer,Hamburg,1,train
 Hauer,Hessen,1,train
@@ -47386,7 +47359,7 @@ Heller,Bayern,27,train
 Heller,Berlin,9,train
 Heller,Brandenburg,2,train
 Heller,Hamburg,1,train
-Heller,Hessen,16,train
+Heller,Hessen,15,train
 Heller,Mecklenburg-Vorpommern,3,train
 Heller,Niedersachsen,5,train
 Heller,Nordrhein-Westfalen,18,train
@@ -48685,7 +48658,6 @@ Herrgott,Bayern,1,val
 Herrgott,Thüringen,1,val
 Herrhausen,Nordrhein-Westfalen,1,train
 Herrich,Sachsen-Anhalt,1,train
-Herrich-Schäffer,Bayern,1,train
 Herricht,Sachsen-Anhalt,1,train
 Herrig,Berlin,1,test
 Herrig,Niedersachsen,1,test
@@ -48742,7 +48714,6 @@ Herrscher,Niedersachsen,1,train
 Herrschmann,Bayern,1,val
 Herröder,Hessen,2,train
 Hersch,Nordrhein-Westfalen,1,train
-Herschel,Brandenburg,1,val
 Herschel,Hamburg,1,val
 Herschel,Niedersachsen,4,val
 Herschel,Nordrhein-Westfalen,3,val
@@ -49805,7 +49776,6 @@ Hildesheim,Hamburg,3,train
 Hildesheimer,Bayern,1,test
 Hildesheimer,Hamburg,1,test
 Hildesheimer,Rheinland-Pfalz,1,test
-Hildesheimer,Sachsen-Anhalt,1,test
 Hildisch,Thüringen,1,train
 Hildmann,Baden-Württemberg,1,train
 Hildmann,Bayern,3,train
@@ -49915,7 +49885,7 @@ Hillebrandt,Nordrhein-Westfalen,1,train
 Hillebrecht,Baden-Württemberg,1,test
 Hillebrecht,Berlin,1,test
 Hillebrecht,Hamburg,2,test
-Hillebrecht,Niedersachsen,8,test
+Hillebrecht,Niedersachsen,7,test
 Hillemann,Berlin,1,train
 Hillemann,Schleswig-Holstein,1,train
 Hillemanns,Baden-Württemberg,2,train
@@ -50187,7 +50157,6 @@ Hinniger,Hamburg,1,train
 Hinrich,Berlin,2,val
 Hinrich,Mecklenburg-Vorpommern,1,val
 Hinrichs,Baden-Württemberg,1,train
-Hinrichs,Bayern,1,train
 Hinrichs,Bremen,3,train
 Hinrichs,Hamburg,6,train
 Hinrichs,Hessen,1,train
@@ -50351,7 +50320,7 @@ Hirning,Baden-Württemberg,1,train
 Hirrlinger,Baden-Württemberg,3,train
 Hirsacker,Schleswig-Holstein,1,train
 Hirsch,Baden-Württemberg,56,val
-Hirsch,Bayern,39,val
+Hirsch,Bayern,38,val
 Hirsch,Berlin,45,val
 Hirsch,Brandenburg,6,val
 Hirsch,Bremen,1,val
@@ -50929,7 +50898,7 @@ Hoffmann,Berlin,97,val
 Hoffmann,Brandenburg,31,val
 Hoffmann,Bremen,11,val
 Hoffmann,Hamburg,20,val
-Hoffmann,Hessen,78,val
+Hoffmann,Hessen,77,val
 Hoffmann,Mecklenburg-Vorpommern,22,val
 Hoffmann,Niedersachsen,68,val
 Hoffmann,Nordrhein-Westfalen,162,val
@@ -51941,7 +51910,6 @@ Hoogland,Nordrhein-Westfalen,1,train
 Hook,Hessen,1,test
 Hooker,Hessen,1,train
 Hoop,Hessen,2,train
-Hoop,Niedersachsen,1,train
 Hoop,Schleswig-Holstein,3,train
 Hoops,Baden-Württemberg,2,test
 Hoops,Bremen,2,test
@@ -52434,7 +52402,7 @@ Hovemann,Rheinland-Pfalz,1,train
 Hoven,Baden-Württemberg,2,train
 Hoven,Bayern,1,train
 Hoven,Berlin,2,train
-Hoven,Hessen,2,train
+Hoven,Hessen,1,train
 Hoven,Niedersachsen,1,train
 Hoven,Nordrhein-Westfalen,5,train
 Hovenjürgen,Nordrhein-Westfalen,1,train
@@ -53363,7 +53331,7 @@ Händel,Baden-Württemberg,2,train
 Händel,Bayern,3,train
 Händel,Nordrhein-Westfalen,1,train
 Händel,Sachsen,4,train
-Händel,Sachsen-Anhalt,2,train
+Händel,Sachsen-Anhalt,1,train
 Händel,Thüringen,3,train
 Händeler,Nordrhein-Westfalen,1,train
 Händl,Bayern,1,train
@@ -53529,7 +53497,7 @@ Hórnik,Sachsen,1,train
 Höbel,Bayern,1,train
 Höber,Berlin,1,train
 Höber,Sachsen,1,train
-Höch,Thüringen,2,train
+Höch,Thüringen,1,train
 Höchberg,Hessen,1,train
 Höche,Thüringen,1,train
 Höchenberger,Baden-Württemberg,1,train
@@ -55043,7 +55011,6 @@ Jablonski,Berlin,2,train
 Jablonski,Brandenburg,1,train
 Jablonski,Nordrhein-Westfalen,2,train
 Jablonski,Sachsen-Anhalt,1,train
-Jablonsky,Berlin,1,train
 Jablonsky,Nordrhein-Westfalen,1,train
 Jabs,Niedersachsen,1,train
 Jabs,Nordrhein-Westfalen,1,train
@@ -55096,7 +55063,7 @@ Jacob,Niedersachsen,8,val
 Jacob,Nordrhein-Westfalen,13,val
 Jacob,Rheinland-Pfalz,10,val
 Jacob,Saarland,3,val
-Jacob,Sachsen,25,val
+Jacob,Sachsen,24,val
 Jacob,Sachsen-Anhalt,13,val
 Jacob,Thüringen,11,val
 Jacobacci,Hessen,1,train
@@ -56091,7 +56058,7 @@ Jentzsch,Berlin,2,train
 Jentzsch,Brandenburg,4,train
 Jentzsch,Bremen,1,train
 Jentzsch,Nordrhein-Westfalen,1,train
-Jentzsch,Sachsen,19,train
+Jentzsch,Sachsen,18,train
 Jentzsch,Sachsen-Anhalt,6,train
 Jentzsch,Schleswig-Holstein,1,train
 Jentzsch,Thüringen,1,train
@@ -58988,7 +58955,6 @@ Katzer,Nordrhein-Westfalen,1,val
 Katzer,Sachsen,2,val
 Katzer,Sachsen-Anhalt,1,val
 Katzer,Schleswig-Holstein,1,val
-Katzke,Berlin,1,train
 Katzki,Nordrhein-Westfalen,1,val
 Katzki,Rheinland-Pfalz,1,val
 Katzky,Nordrhein-Westfalen,1,train
@@ -59650,7 +59616,7 @@ Kemner,Nordrhein-Westfalen,1,train
 Kemnitz,Berlin,4,train
 Kemnitz,Brandenburg,2,train
 Kemnitz,Sachsen,1,train
-Kemnitz,Sachsen-Anhalt,4,train
+Kemnitz,Sachsen-Anhalt,3,train
 Kemnitzer,Bayern,2,train
 Kemp,Bayern,2,train
 Kemp,Hessen,1,train
@@ -61090,7 +61056,7 @@ Kissel,Saarland,1,train
 Kisseler,Nordrhein-Westfalen,1,train
 Kissenberth,Bayern,1,test
 Kissingen,Bayern,1,train
-Kissinger,Bayern,4,train
+Kissinger,Bayern,3,train
 Kissinger,Brandenburg,1,train
 Kisskalt,Bayern,1,train
 Kissler,Rheinland-Pfalz,1,train
@@ -61588,7 +61554,7 @@ Klein,Hamburg,11,train
 Klein,Hessen,43,train
 Klein,Mecklenburg-Vorpommern,2,train
 Klein,Niedersachsen,15,train
-Klein,Nordrhein-Westfalen,152,train
+Klein,Nordrhein-Westfalen,151,train
 Klein,Rheinland-Pfalz,62,train
 Klein,Saarland,21,train
 Klein,Sachsen,21,train
@@ -61688,7 +61654,7 @@ Kleinjung,Nordrhein-Westfalen,1,train
 Kleinkauf,Niedersachsen,1,train
 Kleinke,Berlin,2,test
 Kleinke,Hessen,1,test
-Kleinknecht,Baden-Württemberg,9,train
+Kleinknecht,Baden-Württemberg,8,train
 Kleinknecht,Bayern,7,train
 Kleinknecht,Nordrhein-Westfalen,1,train
 Kleinknecht,Rheinland-Pfalz,1,train
@@ -62071,7 +62037,7 @@ Klimpel,Thüringen,1,train
 Klimpke,Baden-Württemberg,1,train
 Klimpke,Hessen,1,train
 Klimsch,Berlin,2,train
-Klimsch,Hessen,8,train
+Klimsch,Hessen,7,train
 Klimt,Hessen,1,train
 Klimó,Baden-Württemberg,1,train
 Klin,Sachsen,1,train
@@ -63021,7 +62987,7 @@ Knoblach,Bayern,2,train
 Knoblach,Sachsen-Anhalt,2,train
 Knoblach-Wolff,Bayern,1,train
 Knoblauch,Baden-Württemberg,3,train
-Knoblauch,Berlin,8,train
+Knoblauch,Berlin,7,train
 Knoblauch,Hessen,2,train
 Knoblauch,Nordrhein-Westfalen,2,train
 Knoblauch,Sachsen,3,train
@@ -63406,7 +63372,7 @@ Koch,Saarland,4,train
 Koch,Sachsen,67,train
 Koch,Sachsen-Anhalt,57,train
 Koch,Schleswig-Holstein,15,train
-Koch,Thüringen,64,train
+Koch,Thüringen,63,train
 Koch-Breuberg,Bayern,1,test
 Koch-Grünberg,Hessen,1,train
 Koch-Isenburg,Hessen,1,val
@@ -64242,7 +64208,7 @@ Kopp,Berlin,1,train
 Kopp,Brandenburg,1,train
 Kopp,Hessen,14,train
 Kopp,Mecklenburg-Vorpommern,3,train
-Kopp,Niedersachsen,6,train
+Kopp,Niedersachsen,5,train
 Kopp,Nordrhein-Westfalen,11,train
 Kopp,Rheinland-Pfalz,2,train
 Kopp,Saarland,1,train
@@ -64439,7 +64405,7 @@ Kornhas,Baden-Württemberg,2,train
 Kornhuber,Baden-Württemberg,2,val
 Kornhäusel,Sachsen,1,test
 Kornick,Berlin,1,train
-Kornis,Bayern,4,train
+Kornis,Bayern,3,train
 Kornitzky,Mecklenburg-Vorpommern,1,train
 Kornmann,Bayern,3,train
 Kornmann,Hessen,1,train
@@ -64480,7 +64446,7 @@ Korte,Baden-Württemberg,1,test
 Korte,Hamburg,1,test
 Korte,Hessen,3,test
 Korte,Niedersachsen,13,test
-Korte,Nordrhein-Westfalen,25,test
+Korte,Nordrhein-Westfalen,24,test
 Korte,Rheinland-Pfalz,2,test
 Kortemeier,Bayern,1,train
 Korten,Nordrhein-Westfalen,1,val
@@ -64922,7 +64888,7 @@ Kracht,Nordrhein-Westfalen,12,train
 Kracht,Sachsen,2,train
 Kracht,Schleswig-Holstein,4,train
 Krachten,Hessen,1,train
-Krack,Mecklenburg-Vorpommern,2,train
+Krack,Mecklenburg-Vorpommern,1,train
 Krack,Niedersachsen,1,train
 Krack,Sachsen,1,train
 Kracke,Berlin,1,train
@@ -65405,12 +65371,11 @@ Krauße,Nordrhein-Westfalen,1,train
 Krauße,Sachsen,4,train
 Krauße,Thüringen,5,train
 Kraußeneck,Berlin,1,train
-Kraußer,Bayern,1,train
 Kraußer,Thüringen,2,train
 Kravanja,Nordrhein-Westfalen,1,test
 Kravetz,Hamburg,1,train
 Krawc,Brandenburg,1,train
-Krawc,Sachsen,3,train
+Krawc,Sachsen,2,train
 Krawcec,Sachsen,2,val
 Krawczak,Nordrhein-Westfalen,1,train
 Krawczewicz,Nordrhein-Westfalen,1,test
@@ -65475,7 +65440,6 @@ Krecke,Nordrhein-Westfalen,2,train
 Kreckel,Bayern,1,train
 Kreckel,Nordrhein-Westfalen,1,train
 Kreckemeyer,Thüringen,1,train
-Krecker,Bayern,1,train
 Krecker,Hessen,1,train
 Kredel,Bayern,1,test
 Kredel,Hessen,5,test
@@ -66017,7 +65981,6 @@ Krieger,Nordrhein-Westfalen,10,train
 Krieger,Rheinland-Pfalz,5,train
 Krieger,Sachsen,5,train
 Krieger,Sachsen-Anhalt,2,train
-Krieger,Thüringen,1,train
 Kriegerstein,Sachsen,1,train
 Kriegeskotte,Nordrhein-Westfalen,1,train
 Kriegesmann,Nordrhein-Westfalen,2,train
@@ -67651,7 +67614,7 @@ Kurtulus,Nordrhein-Westfalen,1,train
 Kurtuluş,Niedersachsen,1,train
 Kurtz,Baden-Württemberg,9,train
 Kurtz,Bayern,2,train
-Kurtz,Berlin,4,train
+Kurtz,Berlin,3,train
 Kurtz,Brandenburg,1,train
 Kurtz,Hessen,2,train
 Kurtz,Niedersachsen,2,train
@@ -68532,7 +68495,7 @@ Kübel,Sachsen,1,train
 Kübert,Bayern,3,train
 Kübert,Hessen,2,train
 Küble,Baden-Württemberg,2,test
-Kübler,Baden-Württemberg,32,train
+Kübler,Baden-Württemberg,31,train
 Kübler,Bayern,4,train
 Kübler,Berlin,5,train
 Kübler,Hessen,1,train
@@ -68542,7 +68505,6 @@ Kübler,Sachsen,1,train
 Kübler,Schleswig-Holstein,1,train
 Küch,Hessen,1,train
 Küchel,Rheinland-Pfalz,1,train
-Küchelbecker,Thüringen,1,train
 Küchemann,Niedersachsen,2,train
 Küchenmeister,Berlin,4,train
 Küchenmeister,Niedersachsen,1,train
@@ -68723,7 +68685,7 @@ Kühr,Berlin,1,train
 Kührer,Nordrhein-Westfalen,1,train
 Kührt,Thüringen,1,train
 Kükelhaus,Nordrhein-Westfalen,1,val
-Kükenthal,Sachsen-Anhalt,2,val
+Kükenthal,Sachsen-Anhalt,1,val
 Külb,Rheinland-Pfalz,3,val
 Külbel,Bayern,1,train
 Külbel,Thüringen,1,train
@@ -68936,8 +68898,8 @@ Kıyak,Niedersachsen,1,test
 Kızmaz,Saarland,1,train
 Kızıl,Baden-Württemberg,1,train
 Kızıltepe,Berlin,1,train
-Křižan,Sachsen,2,val
-Kříž,Hamburg,1,train
+Křižan,Sachsen,1,val
+KřÞ,Hamburg,1,train
 L'Allemand,Hessen,1,train
 L'Arronge,Bayern,2,test
 L'Arronge,Berlin,1,test
@@ -68969,7 +68931,6 @@ Laabs,Schleswig-Holstein,1,train
 Laabs,Thüringen,1,train
 Laack,Berlin,1,train
 Laack,Nordrhein-Westfalen,2,train
-Laackmann,Schleswig-Holstein,1,train
 Laage,Nordrhein-Westfalen,1,train
 Laage,Schleswig-Holstein,1,train
 Laak,Nordrhein-Westfalen,5,train
@@ -69137,7 +69098,7 @@ Ladwig,Thüringen,2,train
 Ladzinski,Sachsen,1,test
 Laeger,Thüringen,1,train
 Laehr,Berlin,2,train
-Laeisz,Hamburg,4,train
+Laeisz,Hamburg,3,train
 Laemmle,Baden-Württemberg,3,train
 Laemmle,Bayern,2,train
 Laengerer,Baden-Württemberg,1,train
@@ -69409,7 +69370,7 @@ Lampe,Bremen,5,train
 Lampe,Hamburg,1,train
 Lampe,Hessen,3,train
 Lampe,Mecklenburg-Vorpommern,1,train
-Lampe,Niedersachsen,16,train
+Lampe,Niedersachsen,15,train
 Lampe,Nordrhein-Westfalen,5,train
 Lampe,Sachsen,4,train
 Lampe,Sachsen-Anhalt,4,train
@@ -71515,7 +71476,7 @@ Lent,Nordrhein-Westfalen,4,val
 Lent,Sachsen-Anhalt,1,val
 Lente,Niedersachsen,2,train
 Lente,Schleswig-Holstein,1,train
-Lenthe,Niedersachsen,8,test
+Lenthe,Niedersachsen,7,test
 Lenthe,Schleswig-Holstein,1,test
 Lentner,Bayern,1,test
 Lentz,Bayern,1,train
@@ -73821,7 +73782,7 @@ Loeschcke,Nordrhein-Westfalen,2,train
 Loeschcke,Sachsen,1,train
 Loescher,Berlin,2,train
 Loescher,Nordrhein-Westfalen,1,train
-Loescher,Sachsen,2,train
+Loescher,Sachsen,1,train
 Loescher,Sachsen-Anhalt,1,train
 Loeschke,Brandenburg,1,train
 Loeschke,Nordrhein-Westfalen,1,train
@@ -74106,7 +74067,6 @@ London,Rheinland-Pfalz,1,train
 Loner,Berlin,1,train
 Loner,Sachsen,1,train
 Long,Baden-Württemberg,1,val
-Long,Sachsen,1,val
 Longard,Berlin,1,train
 Longard,Rheinland-Pfalz,2,train
 Longard,Saarland,1,train
@@ -74506,7 +74466,7 @@ Loë,Berlin,1,train
 Loë,Brandenburg,1,train
 Loë,Niedersachsen,2,train
 Loë,Nordrhein-Westfalen,13,train
-Loë,Rheinland-Pfalz,13,train
+Loë,Rheinland-Pfalz,11,train
 Loë,Thüringen,1,train
 Loës,Baden-Württemberg,1,train
 Lubach,Hessen,1,train
@@ -75814,7 +75774,7 @@ Lüttichau,Brandenburg,1,train
 Lüttichau,Hessen,1,train
 Lüttichau,Mecklenburg-Vorpommern,1,train
 Lüttichau,Niedersachsen,2,train
-Lüttichau,Sachsen,7,train
+Lüttichau,Sachsen,6,train
 Lüttichau,Sachsen-Anhalt,1,train
 Lüttkenhaus,Hamburg,1,train
 Lüttmann,Hamburg,2,train
@@ -76084,7 +76044,7 @@ Madelung,Nordrhein-Westfalen,2,test
 Madelung,Thüringen,1,test
 Mademann,Nordrhein-Westfalen,1,train
 Maden,Baden-Württemberg,1,val
-Mader,Baden-Württemberg,8,train
+Mader,Baden-Württemberg,7,train
 Mader,Bayern,20,train
 Mader,Brandenburg,1,train
 Mader,Hamburg,2,train
@@ -77675,7 +77635,7 @@ Marwig,Nordrhein-Westfalen,1,train
 Marwinski,Nordrhein-Westfalen,1,train
 Marwitz,Baden-Württemberg,1,train
 Marwitz,Berlin,6,train
-Marwitz,Brandenburg,10,train
+Marwitz,Brandenburg,9,train
 Marwitz,Hessen,1,train
 Marwitz,Mecklenburg-Vorpommern,1,train
 Marwitz,Niedersachsen,1,train
@@ -78282,7 +78242,7 @@ Maurer,Hessen,20,val
 Maurer,Niedersachsen,4,val
 Maurer,Nordrhein-Westfalen,12,val
 Maurer,Rheinland-Pfalz,9,val
-Maurer,Saarland,8,val
+Maurer,Saarland,7,val
 Maurer,Sachsen,2,val
 Maurer,Sachsen-Anhalt,2,val
 Maurer,Schleswig-Holstein,1,val
@@ -79127,7 +79087,7 @@ Meissner,Schleswig-Holstein,2,train
 Meissner,Thüringen,2,train
 Meissner-Blau,Sachsen,1,train
 Meist,Nordrhein-Westfalen,1,train
-Meister,Baden-Württemberg,19,train
+Meister,Baden-Württemberg,18,train
 Meister,Bayern,15,train
 Meister,Berlin,2,train
 Meister,Brandenburg,1,train
@@ -79201,7 +79161,7 @@ Melcher,Sachsen-Anhalt,1,train
 Melchers,Berlin,1,train
 Melchers,Bremen,2,train
 Melchers,Niedersachsen,1,train
-Melchers,Nordrhein-Westfalen,3,train
+Melchers,Nordrhein-Westfalen,2,train
 Melchert,Berlin,1,test
 Melchert,Hamburg,1,test
 Melchert,Niedersachsen,2,test
@@ -80709,7 +80669,6 @@ Mietzsch,Sachsen,1,train
 Mieves,Nordrhein-Westfalen,1,train
 Mießner,Berlin,1,train
 Mießner,Brandenburg,1,train
-Migault,Bremen,1,train
 Migault,Niedersachsen,1,train
 Migdal,Nordrhein-Westfalen,3,train
 Migette,Rheinland-Pfalz,1,train
@@ -80899,7 +80858,6 @@ Minden,Niedersachsen,1,train
 Minden,Sachsen,2,train
 Minden,Schleswig-Holstein,1,train
 Mindermann,Bremen,3,train
-Mindler,Bayern,1,train
 Mindrup,Nordrhein-Westfalen,1,train
 Mindt,Berlin,1,train
 Mindt,Hessen,1,train
@@ -81926,7 +81884,6 @@ Mory,Sachsen,1,train
 Mory,Thüringen,1,train
 Morys,Thüringen,1,train
 Morzycki,Berlin,1,train
-Morávek,Sachsen,1,train
 Moré,Berlin,1,train
 Moré,Niedersachsen,1,train
 Mosa,Nordrhein-Westfalen,1,val
@@ -82751,7 +82708,7 @@ Mögle,Rheinland-Pfalz,1,train
 Möglich,Bayern,1,train
 Möglich,Berlin,1,train
 Möglich,Hessen,1,train
-Mögling,Baden-Württemberg,8,train
+Mögling,Baden-Württemberg,7,train
 Möhl,Bayern,3,train
 Möhl,Brandenburg,1,train
 Möhl,Nordrhein-Westfalen,1,train
@@ -84053,7 +84010,6 @@ Neisser,Sachsen-Anhalt,1,train
 Neisser,Schleswig-Holstein,1,train
 Neithardt,Bayern,1,train
 Neithardt,Thüringen,1,train
-Neithold,Hessen,1,train
 Neithold,Sachsen,1,train
 Neitmann,Nordrhein-Westfalen,1,train
 Neitsch,Brandenburg,1,train
@@ -84493,7 +84449,6 @@ Neuhäuser,Thüringen,1,train
 Neuhäusler,Bayern,2,test
 Neuhäusser,Hessen,1,val
 Neuhöfer,Hessen,1,test
-Neui,Niedersachsen,1,train
 Neukam,Baden-Württemberg,1,train
 Neukam,Bayern,1,train
 Neukam,Nordrhein-Westfalen,1,train
@@ -85564,7 +85519,6 @@ Noeth,Bayern,1,train
 Noether,Baden-Württemberg,3,train
 Noether,Bayern,2,train
 Noether,Sachsen,1,train
-Noetling,Baden-Württemberg,1,train
 Noetzel,Berlin,1,train
 Noetzel,Hessen,1,train
 Noetzel,Mecklenburg-Vorpommern,1,train
@@ -86031,7 +85985,6 @@ Nyungura,Baden-Württemberg,1,train
 Nyča,Sachsen,1,train
 Nzeocha,Bayern,2,train
 Nákovics,Baden-Württemberg,1,train
-Nákó,Bayern,1,train
 Näbauer,Bayern,2,train
 Näder,Hessen,1,train
 Näder,Thüringen,1,train
@@ -87362,7 +87315,6 @@ Orbach,Hessen,1,val
 Orbach,Nordrhein-Westfalen,2,val
 Orban,Bayern,1,train
 Orban,Brandenburg,1,train
-Orban,Rheinland-Pfalz,1,train
 Orbanowski,Nordrhein-Westfalen,1,train
 Orbin,Baden-Württemberg,1,train
 Orbison,Nordrhein-Westfalen,1,train
@@ -87530,7 +87482,6 @@ Osbahr,Schleswig-Holstein,1,train
 Osborn,Berlin,1,train
 Osborn,Nordrhein-Westfalen,1,train
 Osborn,Schleswig-Holstein,1,train
-Osborne,Rheinland-Pfalz,1,train
 Osburg,Hamburg,1,train
 Osburg,Niedersachsen,1,train
 Osburg,Nordrhein-Westfalen,1,train
@@ -89130,7 +89081,7 @@ Pech,Bayern,1,train
 Pech,Berlin,2,train
 Pech,Brandenburg,1,train
 Pech,Nordrhein-Westfalen,1,train
-Pech,Sachsen,9,train
+Pech,Sachsen,8,train
 Pech,Sachsen-Anhalt,1,train
 Pech,Thüringen,1,train
 Pechar,Baden-Württemberg,1,train
@@ -89683,7 +89634,7 @@ Peschel,Brandenburg,2,train
 Peschel,Hamburg,1,train
 Peschel,Hessen,1,train
 Peschel,Niedersachsen,1,train
-Peschel,Sachsen,13,train
+Peschel,Sachsen,12,train
 Peschel,Sachsen-Anhalt,2,train
 Peschke,Berlin,3,train
 Peschke,Brandenburg,1,train
@@ -90409,7 +90360,6 @@ Pfründer,Baden-Württemberg,1,train
 Pfuel,Brandenburg,1,train
 Pfuhl,Berlin,2,train
 Pfuhl,Hessen,2,train
-Pfuhl,Sachsen,1,train
 Pfund,Bayern,1,train
 Pfund,Berlin,1,train
 Pfund,Sachsen,3,train
@@ -90470,7 +90420,7 @@ Philippen,Mecklenburg-Vorpommern,1,train
 Philippen,Nordrhein-Westfalen,2,train
 Philippi,Baden-Württemberg,3,val
 Philippi,Bayern,1,val
-Philippi,Berlin,5,val
+Philippi,Berlin,4,val
 Philippi,Brandenburg,1,val
 Philippi,Hamburg,5,val
 Philippi,Hessen,6,val
@@ -93786,7 +93736,6 @@ Quednau,Berlin,1,train
 Quednau,Brandenburg,1,train
 Quednau,Sachsen-Anhalt,1,train
 Quehl,Nordrhein-Westfalen,1,train
-Quehl,Sachsen,1,train
 Quehl,Thüringen,3,train
 Queis,Brandenburg,1,train
 Queitsch,Bayern,1,train
@@ -95144,7 +95093,7 @@ Raveaux,Nordrhein-Westfalen,1,train
 Raveh,Niedersachsen,1,train
 Ravel,Bayern,1,train
 Raven,Berlin,1,train
-Raven,Niedersachsen,3,train
+Raven,Niedersachsen,2,train
 Raven,Nordrhein-Westfalen,1,train
 Ravens,Niedersachsen,4,train
 Ravens,Schleswig-Holstein,1,train
@@ -95494,7 +95443,6 @@ Regelmann,Baden-Württemberg,1,test
 Regelmann,Nordrhein-Westfalen,1,test
 Regelsberger,Bayern,1,val
 Regelsberger,Nordrhein-Westfalen,1,val
-Regelsky,Berlin,1,train
 Regemann,Bayern,1,train
 Regemann,Bremen,1,train
 Regen,Niedersachsen,1,train
@@ -96597,7 +96545,6 @@ Reller,Nordrhein-Westfalen,1,train
 Relles,Rheinland-Pfalz,1,train
 Rellstab,Berlin,4,train
 Rellstab,Schleswig-Holstein,1,train
-Relotius,Hamburg,1,val
 Rem,Bayern,1,test
 Remak,Berlin,2,train
 Remane,Brandenburg,1,train
@@ -97077,7 +97024,7 @@ Reuter,Bayern,17,train
 Reuter,Berlin,11,train
 Reuter,Brandenburg,7,train
 Reuter,Bremen,1,train
-Reuter,Hessen,24,train
+Reuter,Hessen,23,train
 Reuter,Mecklenburg-Vorpommern,10,train
 Reuter,Niedersachsen,13,train
 Reuter,Nordrhein-Westfalen,47,train
@@ -98202,7 +98149,6 @@ Risius,Niedersachsen,2,train
 Riske,Baden-Württemberg,2,train
 Riske,Berlin,1,train
 Risler,Baden-Württemberg,3,train
-Risler,Nordrhein-Westfalen,1,train
 Risner,Hessen,1,train
 Riso,Sachsen,1,val
 Riss,Bayern,2,train
@@ -98271,7 +98217,7 @@ Rittelmeyer,Thüringen,1,train
 Ritter,Baden-Württemberg,33,train
 Ritter,Bayern,46,train
 Ritter,Berlin,18,train
-Ritter,Brandenburg,6,train
+Ritter,Brandenburg,5,train
 Ritter,Bremen,2,train
 Ritter,Hamburg,10,train
 Ritter,Hessen,22,train
@@ -99684,7 +99630,7 @@ Rost,Rheinland-Pfalz,3,train
 Rost,Sachsen,23,train
 Rost,Sachsen-Anhalt,4,train
 Rost,Schleswig-Holstein,3,train
-Rost,Thüringen,12,train
+Rost,Thüringen,11,train
 Rostain,Nordrhein-Westfalen,1,train
 Rostalski,Hessen,1,train
 Rosteck,Bremen,1,val
@@ -100548,7 +100494,6 @@ Ruppel,Nordrhein-Westfalen,3,train
 Ruppel,Thüringen,2,train
 Ruppelt,Niedersachsen,1,train
 Ruppenthal,Hessen,1,train
-Ruppenthal,Rheinland-Pfalz,1,train
 Ruppert,Baden-Württemberg,9,train
 Ruppert,Bayern,6,train
 Ruppert,Hessen,10,train
@@ -101012,7 +100957,7 @@ Rölz,Sachsen,1,train
 Römeling,Niedersachsen,1,train
 Römer,Baden-Württemberg,11,test
 Römer,Bayern,4,test
-Römer,Berlin,7,test
+Römer,Berlin,6,test
 Römer,Brandenburg,2,test
 Römer,Hamburg,1,test
 Römer,Hessen,8,test
@@ -101080,7 +101025,7 @@ Rösch,Baden-Württemberg,24,train
 Rösch,Bayern,13,train
 Rösch,Hessen,2,train
 Rösch,Nordrhein-Westfalen,3,train
-Rösch,Rheinland-Pfalz,4,train
+Rösch,Rheinland-Pfalz,3,train
 Rösch,Sachsen,8,train
 Rösch,Thüringen,2,train
 Röschlaub,Bayern,1,test
@@ -101370,7 +101315,6 @@ Rühland,Nordrhein-Westfalen,1,train
 Rühland,Schleswig-Holstein,1,train
 Rühle,Baden-Württemberg,6,train
 Rühle,Bayern,1,train
-Rühle,Berlin,1,train
 Rühle,Hessen,3,train
 Rühle,Sachsen,5,train
 Rühle,Sachsen-Anhalt,3,train
@@ -101886,7 +101830,7 @@ Salje,Niedersachsen,2,train
 Salje,Nordrhein-Westfalen,1,train
 Sallach,Nordrhein-Westfalen,1,train
 Sallat,Sachsen,1,test
-Sallentien,Niedersachsen,3,train
+Sallentien,Niedersachsen,2,train
 Sallentien,Sachsen-Anhalt,2,train
 Saller,Baden-Württemberg,1,train
 Saller,Bayern,7,train
@@ -102797,7 +102741,7 @@ Schad,Hessen,4,val
 Schad,Rheinland-Pfalz,2,val
 Schad von Mittelbiberach,Baden-Württemberg,2,train
 Schade,Baden-Württemberg,1,train
-Schade,Berlin,8,train
+Schade,Berlin,7,train
 Schade,Brandenburg,7,train
 Schade,Bremen,3,train
 Schade,Hamburg,2,train
@@ -103334,7 +103278,6 @@ Schaumberg,Sachsen-Anhalt,1,test
 Schaumberger,Bayern,2,val
 Schaumberger,Hessen,1,val
 Schaumburg,Hessen,3,train
-Schaumburg,Niedersachsen,1,train
 Schaumburg,Nordrhein-Westfalen,5,train
 Schaumburg,Rheinland-Pfalz,1,train
 Schaumburg,Sachsen-Anhalt,1,train
@@ -103461,7 +103404,6 @@ Scheer,Thüringen,2,train
 Scheerbarth,Baden-Württemberg,1,train
 Scheeren,Baden-Württemberg,1,train
 Scheerer,Baden-Württemberg,7,train
-Scheerer,Berlin,1,train
 Scheerer,Nordrhein-Westfalen,5,train
 Scheerer,Rheinland-Pfalz,1,train
 Scheerer,Sachsen,1,train
@@ -104654,7 +104596,7 @@ Schill,Brandenburg,2,val
 Schill,Hamburg,2,val
 Schill,Hessen,2,val
 Schill,Rheinland-Pfalz,1,val
-Schill,Sachsen,4,val
+Schill,Sachsen,3,val
 Schill,Thüringen,2,val
 Schillack,Nordrhein-Westfalen,1,train
 Schillbach,Thüringen,1,val
@@ -104896,7 +104838,6 @@ Schips,Bayern,1,train
 Schira,Hamburg,1,train
 Schirach,Bayern,4,train
 Schirach,Berlin,1,train
-Schirach,Sachsen,1,train
 Schirdewahn,Berlin,2,train
 Schirdewahn,Nordrhein-Westfalen,1,train
 Schirges,Niedersachsen,1,test
@@ -105104,7 +105045,7 @@ Schlegel,Berlin,3,train
 Schlegel,Brandenburg,4,train
 Schlegel,Bremen,1,train
 Schlegel,Hamburg,1,train
-Schlegel,Hessen,5,train
+Schlegel,Hessen,4,train
 Schlegel,Mecklenburg-Vorpommern,1,train
 Schlegel,Niedersachsen,9,train
 Schlegel,Nordrhein-Westfalen,5,train
@@ -105113,7 +105054,7 @@ Schlegel,Saarland,1,train
 Schlegel,Sachsen,34,train
 Schlegel,Sachsen-Anhalt,7,train
 Schlegel,Schleswig-Holstein,3,train
-Schlegel,Thüringen,18,train
+Schlegel,Thüringen,17,train
 Schlegelberger,Bayern,1,train
 Schlegelberger,Berlin,4,train
 Schlegelmilch,Hessen,1,train
@@ -105179,7 +105120,7 @@ Schleime,Berlin,2,train
 Schleimer,Nordrhein-Westfalen,1,train
 Schleinitz,Bayern,4,test
 Schleinitz,Brandenburg,2,test
-Schleinitz,Niedersachsen,2,test
+Schleinitz,Niedersachsen,1,test
 Schleinitz,Sachsen,7,test
 Schleinitz,Sachsen-Anhalt,4,test
 Schleinkofer,Bayern,4,val
@@ -105723,7 +105664,7 @@ Schlüter,Hamburg,16,train
 Schlüter,Hessen,4,train
 Schlüter,Mecklenburg-Vorpommern,9,train
 Schlüter,Niedersachsen,30,train
-Schlüter,Nordrhein-Westfalen,31,train
+Schlüter,Nordrhein-Westfalen,30,train
 Schlüter,Saarland,1,train
 Schlüter,Sachsen,3,train
 Schlüter,Sachsen-Anhalt,6,train
@@ -105965,11 +105906,11 @@ Schmid,Brandenburg,2,train
 Schmid,Bremen,1,train
 Schmid,Hamburg,9,train
 Schmid,Hessen,12,train
-Schmid,Mecklenburg-Vorpommern,2,train
+Schmid,Mecklenburg-Vorpommern,1,train
 Schmid,Niedersachsen,14,train
 Schmid,Nordrhein-Westfalen,10,train
 Schmid,Rheinland-Pfalz,7,train
-Schmid,Sachsen,18,train
+Schmid,Sachsen,17,train
 Schmid,Sachsen-Anhalt,11,train
 Schmid,Thüringen,13,train
 Schmid-Burgk,Thüringen,1,train
@@ -106022,7 +105963,7 @@ Schmidt,Saarland,31,train
 Schmidt,Sachsen,288,train
 Schmidt,Sachsen-Anhalt,149,train
 Schmidt,Schleswig-Holstein,60,train
-Schmidt,Thüringen,160,train
+Schmidt,Thüringen,159,train
 Schmidt auf Altenstadt,Sachsen,1,train
 Schmidt auf Altenstadt,Sachsen-Anhalt,1,train
 Schmidt-Bäumler,Baden-Württemberg,2,train
@@ -107266,7 +107207,7 @@ Schreger,Sachsen-Anhalt,2,train
 Schreib,Berlin,1,val
 Schreib,Niedersachsen,1,val
 Schreiber,Baden-Württemberg,26,train
-Schreiber,Bayern,37,train
+Schreiber,Bayern,36,train
 Schreiber,Berlin,17,train
 Schreiber,Brandenburg,2,train
 Schreiber,Bremen,2,train
@@ -107505,7 +107446,7 @@ Schröder,Bayern,19,train
 Schröder,Berlin,47,train
 Schröder,Brandenburg,13,train
 Schröder,Bremen,17,train
-Schröder,Hamburg,40,train
+Schröder,Hamburg,39,train
 Schröder,Hessen,31,train
 Schröder,Mecklenburg-Vorpommern,54,train
 Schröder,Niedersachsen,56,train
@@ -107862,7 +107803,7 @@ Schultz,Sachsen,9,train
 Schultz,Sachsen-Anhalt,7,train
 Schultz,Schleswig-Holstein,13,train
 Schultz,Thüringen,2,train
-Schultze,Baden-Württemberg,4,train
+Schultze,Baden-Württemberg,3,train
 Schultze,Bayern,6,train
 Schultze,Berlin,13,train
 Schultze,Brandenburg,13,train
@@ -107893,7 +107834,7 @@ Schulz,Niedersachsen,68,train
 Schulz,Nordrhein-Westfalen,81,train
 Schulz,Rheinland-Pfalz,10,train
 Schulz,Saarland,5,train
-Schulz,Sachsen,58,train
+Schulz,Sachsen,57,train
 Schulz,Sachsen-Anhalt,35,train
 Schulz,Schleswig-Holstein,16,train
 Schulz,Thüringen,37,train
@@ -109287,7 +109228,7 @@ Schönfuß,Sachsen,1,train
 Schönfärber,Bayern,1,test
 Schöngarth,Baden-Württemberg,1,train
 Schöngrün,Mecklenburg-Vorpommern,1,test
-Schönhaar,Baden-Württemberg,3,train
+Schönhaar,Baden-Württemberg,2,train
 Schönhaar,Hessen,1,train
 Schönhaar,Thüringen,1,train
 Schönhals,Hessen,2,train
@@ -109307,7 +109248,7 @@ Schönherr,Bayern,1,test
 Schönherr,Berlin,1,test
 Schönherr,Hamburg,1,test
 Schönherr,Mecklenburg-Vorpommern,1,test
-Schönherr,Sachsen,21,test
+Schönherr,Sachsen,20,test
 Schönherr,Sachsen-Anhalt,2,test
 Schönherr,Thüringen,2,test
 Schönhof,Bayern,1,train
@@ -109525,7 +109466,7 @@ Schünzel,Hamburg,2,train
 Schüppel,Baden-Württemberg,1,train
 Schüppenhauer,Berlin,1,test
 Schüppenhauer,Hamburg,1,test
-Schüren,Nordrhein-Westfalen,2,train
+Schüren,Nordrhein-Westfalen,1,train
 Schürenberg,Baden-Württemberg,1,train
 Schürenberg,Nordrhein-Westfalen,5,train
 Schürer,Bayern,2,train
@@ -109618,7 +109559,7 @@ Schütze,Hessen,1,test
 Schütze,Mecklenburg-Vorpommern,3,test
 Schütze,Niedersachsen,5,test
 Schütze,Nordrhein-Westfalen,7,test
-Schütze,Sachsen,21,test
+Schütze,Sachsen,20,test
 Schütze,Sachsen-Anhalt,10,test
 Schütze,Schleswig-Holstein,2,test
 Schütze,Thüringen,7,test
@@ -110864,7 +110805,7 @@ Setzer,Bayern,2,train
 Setzer,Mecklenburg-Vorpommern,1,train
 Setzwein,Bayern,1,train
 Seubelt,Thüringen,1,train
-Seubert,Baden-Württemberg,2,val
+Seubert,Baden-Württemberg,1,val
 Seubert,Bayern,6,val
 Seubert,Hamburg,1,val
 Seubert,Hessen,1,val
@@ -111134,7 +111075,7 @@ Sichel,Hessen,5,train
 Sichel,Niedersachsen,1,train
 Sichel,Rheinland-Pfalz,4,train
 Sichelbein,Baden-Württemberg,3,test
-Sichelbein,Bayern,10,test
+Sichelbein,Bayern,9,test
 Sichelschmidt,Nordrhein-Westfalen,3,train
 Sicherer,Baden-Württemberg,2,train
 Sichert,Baden-Württemberg,1,train
@@ -112216,7 +112157,6 @@ Slotty,Hessen,1,train
 Slovák,Berlin,1,train
 Slowik,Berlin,1,train
 Sluyter,Mecklenburg-Vorpommern,1,train
-Sluyter,Nordrhein-Westfalen,1,train
 Slüter,Mecklenburg-Vorpommern,1,train
 Slüter,Niedersachsen,1,train
 Smailes,Hamburg,1,val
@@ -113545,7 +113485,7 @@ Sprenger,Niedersachsen,5,test
 Sprenger,Nordrhein-Westfalen,13,test
 Sprenger,Rheinland-Pfalz,4,test
 Sprenger,Sachsen,2,test
-Sprenger,Sachsen-Anhalt,2,test
+Sprenger,Sachsen-Anhalt,1,test
 Sprenger,Thüringen,1,test
 Sprengler,Bayern,1,train
 Sprengler,Rheinland-Pfalz,1,train
@@ -114780,7 +114720,7 @@ Steinbrück,Baden-Württemberg,1,train
 Steinbrück,Berlin,2,train
 Steinbrück,Hamburg,1,train
 Steinbrück,Nordrhein-Westfalen,1,train
-Steinbrück,Sachsen-Anhalt,3,train
+Steinbrück,Sachsen-Anhalt,2,train
 Steinbrück,Thüringen,1,train
 Steinbuch,Baden-Württemberg,2,train
 Steinburg,Niedersachsen,3,train
@@ -115098,8 +115038,8 @@ Steinwachs,Hessen,1,train
 Steinwachs,Niedersachsen,1,train
 Steinwand,Rheinland-Pfalz,1,val
 Steinwascher,Nordrhein-Westfalen,1,train
-Steinwasser,Nordrhein-Westfalen,2,val
-Steinway,Niedersachsen,2,train
+Steinwasser,Nordrhein-Westfalen,1,val
+Steinway,Niedersachsen,1,train
 Steinwede,Niedersachsen,1,train
 Steinwedel,Baden-Württemberg,1,train
 Steinwedel,Niedersachsen,1,train
@@ -115274,7 +115214,6 @@ Stengler,Sachsen,1,train
 Stenglin,Bayern,2,train
 Stenglin,Hamburg,1,train
 Stenglin,Mecklenburg-Vorpommern,1,train
-Stenglin,Sachsen-Anhalt,1,train
 Stenglin,Schleswig-Holstein,1,train
 Stenke,Baden-Württemberg,1,train
 Stenner,Nordrhein-Westfalen,3,train
@@ -115748,7 +115687,6 @@ Stiffel,Sachsen-Anhalt,1,train
 Stifter,Bayern,1,train
 Stifter,Rheinland-Pfalz,1,train
 Stigelli,Baden-Württemberg,1,train
-Stiglegger,Rheinland-Pfalz,1,val
 Stigler,Baden-Württemberg,1,train
 Stigler,Bayern,4,train
 Stigrot,Bayern,1,train
@@ -116165,7 +116103,7 @@ Stolz,Saarland,1,train
 Stolz,Sachsen,2,train
 Stolz,Sachsen-Anhalt,1,train
 Stolz,Schleswig-Holstein,3,train
-Stolz,Thüringen,3,train
+Stolz,Thüringen,2,train
 Stolzberg,Nordrhein-Westfalen,1,train
 Stolze,Bayern,2,train
 Stolze,Berlin,4,train
@@ -116256,7 +116194,7 @@ Storck,Sachsen-Anhalt,1,train
 Storer,Baden-Württemberg,2,train
 Storjohann,Hamburg,1,train
 Storjohann,Schleswig-Holstein,1,train
-Stork,Baden-Württemberg,3,train
+Stork,Baden-Württemberg,2,train
 Stork,Bayern,2,train
 Stork,Hessen,2,train
 Stork,Nordrhein-Westfalen,9,train
@@ -116359,7 +116297,7 @@ Strack-Zimmermann,Nordrhein-Westfalen,1,train
 Strackbein,Nordrhein-Westfalen,1,train
 Stracke,Bayern,1,train
 Stracke,Hessen,2,train
-Stracke,Nordrhein-Westfalen,6,train
+Stracke,Nordrhein-Westfalen,5,train
 Stracke,Rheinland-Pfalz,1,train
 Strackeljan,Niedersachsen,1,train
 Strackerjan,Niedersachsen,2,val
@@ -116387,7 +116325,7 @@ Straka,Berlin,2,test
 Straka,Sachsen,1,test
 Strakerjahn,Nordrhein-Westfalen,1,test
 Strakosch,Hessen,1,test
-Stralendorff,Mecklenburg-Vorpommern,2,train
+Stralendorff,Mecklenburg-Vorpommern,1,train
 Stralendorff,Niedersachsen,1,train
 Stralendorff,Nordrhein-Westfalen,1,train
 Stramm,Nordrhein-Westfalen,1,train
@@ -116516,7 +116454,7 @@ Strauch,Niedersachsen,7,train
 Strauch,Nordrhein-Westfalen,11,train
 Strauch,Rheinland-Pfalz,1,train
 Strauch,Saarland,1,train
-Strauch,Sachsen,10,train
+Strauch,Sachsen,9,train
 Strauch,Sachsen-Anhalt,6,train
 Strauchmann,Sachsen-Anhalt,1,train
 Straulino,Hessen,1,train
@@ -116545,7 +116483,7 @@ Strauss,Thüringen,1,train
 Strautmann,Niedersachsen,2,train
 Strauven,Nordrhein-Westfalen,1,train
 Strauß,Baden-Württemberg,12,train
-Strauß,Bayern,23,train
+Strauß,Bayern,22,train
 Strauß,Berlin,8,train
 Strauß,Brandenburg,1,train
 Strauß,Hessen,7,train
@@ -118655,7 +118593,6 @@ Tausch,Thüringen,1,train
 Tauschek,Baden-Württemberg,1,train
 Tauscher,Baden-Württemberg,2,train
 Tauscher,Bayern,1,train
-Tauscher,Berlin,1,train
 Tauscher,Brandenburg,1,train
 Tauscher,Nordrhein-Westfalen,1,train
 Tauscher,Sachsen,4,train
@@ -119085,7 +119022,6 @@ Tessenow,Mecklenburg-Vorpommern,2,train
 Tessenow,Sachsen,1,train
 Tesseraux,Baden-Württemberg,1,train
 Tessloff,Hamburg,3,train
-Tessman,Schleswig-Holstein,1,val
 Tessmann,Mecklenburg-Vorpommern,1,train
 Tessmann,Schleswig-Holstein,1,train
 Tessmer,Bayern,1,train
@@ -121119,7 +121055,6 @@ Trautmann,Baden-Württemberg,7,train
 Trautmann,Bayern,7,train
 Trautmann,Berlin,4,train
 Trautmann,Brandenburg,3,train
-Trautmann,Bremen,1,train
 Trautmann,Hamburg,1,train
 Trautmann,Hessen,8,train
 Trautmann,Niedersachsen,7,train
@@ -121253,7 +121188,6 @@ Trendelenburg,Mecklenburg-Vorpommern,4,train
 Trendelenburg,Nordrhein-Westfalen,1,train
 Trendelenburg,Sachsen,1,train
 Trendelenburg,Schleswig-Holstein,4,train
-Trenka,Berlin,1,val
 Trenkel,Berlin,1,test
 Trenker,Berlin,1,train
 Trenker,Hessen,1,train
@@ -121455,7 +121389,7 @@ Tripp,Hessen,2,train
 Tripp,Nordrhein-Westfalen,4,train
 Tripp,Rheinland-Pfalz,2,train
 Tripp,Thüringen,1,train
-Trippe,Nordrhein-Westfalen,3,train
+Trippe,Nordrhein-Westfalen,2,train
 Trippel,Baden-Württemberg,2,train
 Trippel,Brandenburg,1,train
 Trippel,Hessen,3,train
@@ -121697,7 +121631,7 @@ Träger,Nordrhein-Westfalen,1,val
 Träger,Sachsen,2,val
 Träger,Thüringen,1,val
 Tränkner,Sachsen,2,train
-Tréfousse,Hessen,2,train
+Tréfousse,Hessen,1,train
 Tröger,Baden-Württemberg,1,train
 Tröger,Bayern,9,train
 Tröger,Nordrhein-Westfalen,1,train
@@ -122299,7 +122233,7 @@ Uhe,Nordrhein-Westfalen,1,train
 Uhing,Baden-Württemberg,1,train
 Uhing,Rheinland-Pfalz,1,train
 Uhl,Baden-Württemberg,17,train
-Uhl,Bayern,13,train
+Uhl,Bayern,12,train
 Uhl,Berlin,2,train
 Uhl,Brandenburg,1,train
 Uhl,Bremen,1,train
@@ -123389,7 +123323,7 @@ Vequel,Bayern,1,train
 Vera,Nordrhein-Westfalen,1,train
 Verardi,Hessen,1,train
 Verbeek,Hamburg,1,train
-Verbeek,Nordrhein-Westfalen,6,train
+Verbeek,Nordrhein-Westfalen,4,train
 Verbeek,Rheinland-Pfalz,1,train
 Verbruggen,Bayern,1,train
 Vercamer,Berlin,1,train
@@ -124136,7 +124070,7 @@ Volkamer,Rheinland-Pfalz,1,train
 Volkamer,Sachsen,1,train
 Volkamer,Thüringen,2,train
 Volkart,Baden-Württemberg,2,train
-Volkart,Bayern,2,train
+Volkart,Bayern,1,train
 Volke,Bayern,2,train
 Volke,Brandenburg,1,train
 Volke,Hessen,2,train
@@ -124554,7 +124488,6 @@ Voßmerbäumer,Schleswig-Holstein,1,train
 Voßschulte,Hamburg,1,train
 Vrabec,Hessen,1,train
 Vranckx,Nordrhein-Westfalen,1,test
-Vrandečić,Baden-Württemberg,1,train
 Vranken,Nordrhein-Westfalen,1,val
 Vrba,Hamburg,1,train
 Vrede,Nordrhein-Westfalen,1,train
@@ -124979,7 +124912,7 @@ Wagner,Niedersachsen,53,train
 Wagner,Nordrhein-Westfalen,95,train
 Wagner,Rheinland-Pfalz,85,train
 Wagner,Saarland,27,train
-Wagner,Sachsen,137,train
+Wagner,Sachsen,136,train
 Wagner,Sachsen-Anhalt,36,train
 Wagner,Schleswig-Holstein,9,train
 Wagner,Thüringen,88,train
@@ -125098,7 +125031,7 @@ Wakonigg,Nordrhein-Westfalen,1,val
 Wal,Nordrhein-Westfalen,1,train
 Wala,Hamburg,1,test
 Walach,Bayern,1,train
-Walbaum,Niedersachsen,4,train
+Walbaum,Niedersachsen,3,train
 Walbaum,Nordrhein-Westfalen,3,train
 Walbeck,Hessen,1,train
 Walbeck,Nordrhein-Westfalen,1,train
@@ -125696,7 +125629,7 @@ Warbeck,Baden-Württemberg,1,train
 Warber,Baden-Württemberg,1,val
 Warburg,Baden-Württemberg,2,train
 Warburg,Berlin,1,train
-Warburg,Hamburg,20,train
+Warburg,Hamburg,19,train
 Warburg,Niedersachsen,1,train
 Warburg,Nordrhein-Westfalen,1,train
 Warburg,Rheinland-Pfalz,1,train
@@ -125816,7 +125749,7 @@ Warscycek,Mecklenburg-Vorpommern,2,train
 Warsinsky,Nordrhein-Westfalen,1,train
 Warsitz,Hamburg,1,val
 Warsitz,Niedersachsen,1,val
-Warsitz,Nordrhein-Westfalen,2,val
+Warsitz,Nordrhein-Westfalen,1,val
 Warstat,Berlin,1,train
 Warszawski,Hamburg,1,train
 Warsönke,Brandenburg,1,train
@@ -126044,7 +125977,7 @@ Weber,Hessen,101,test
 Weber,Mecklenburg-Vorpommern,16,test
 Weber,Niedersachsen,44,test
 Weber,Nordrhein-Westfalen,200,test
-Weber,Rheinland-Pfalz,85,test
+Weber,Rheinland-Pfalz,84,test
 Weber,Saarland,20,test
 Weber,Sachsen,92,test
 Weber,Sachsen-Anhalt,43,test
@@ -127210,13 +127143,13 @@ Weisner,Baden-Württemberg,1,val
 Weispfennig,Nordrhein-Westfalen,1,train
 Weispfenning,Hessen,1,train
 Weiss,Baden-Württemberg,41,train
-Weiss,Bayern,47,train
+Weiss,Bayern,46,train
 Weiss,Berlin,25,train
 Weiss,Brandenburg,2,train
 Weiss,Bremen,1,train
 Weiss,Hamburg,7,train
 Weiss,Hessen,18,train
-Weiss,Mecklenburg-Vorpommern,2,train
+Weiss,Mecklenburg-Vorpommern,1,train
 Weiss,Niedersachsen,11,train
 Weiss,Nordrhein-Westfalen,27,train
 Weiss,Rheinland-Pfalz,7,train
@@ -127334,7 +127267,7 @@ Weitz,Sachsen-Anhalt,1,val
 Weitz,Thüringen,2,val
 Weitze,Baden-Württemberg,1,train
 Weitze,Nordrhein-Westfalen,1,train
-Weitzel,Baden-Württemberg,3,train
+Weitzel,Baden-Württemberg,2,train
 Weitzel,Bayern,1,train
 Weitzel,Hamburg,1,train
 Weitzel,Hessen,8,train
@@ -129701,7 +129634,7 @@ Willhoeft,Schleswig-Holstein,1,train
 Willhöfft,Sachsen,1,train
 Willi,Baden-Württemberg,4,train
 William,Bayern,1,train
-Williams,Baden-Württemberg,2,test
+Williams,Baden-Württemberg,1,test
 Williams,Bayern,3,test
 Williams,Hamburg,4,test
 Williams,Hessen,1,test
@@ -131496,7 +131429,6 @@ Wrage,Schleswig-Holstein,2,train
 Wrampe,Bayern,1,test
 Wrana,Baden-Württemberg,1,train
 Wrangel,Berlin,1,train
-Wrangel,Mecklenburg-Vorpommern,1,train
 Wrangel,Nordrhein-Westfalen,1,train
 Wrangel,Sachsen-Anhalt,1,train
 Wrangel,Schleswig-Holstein,1,train
@@ -131865,7 +131797,6 @@ Wyss,Baden-Württemberg,1,train
 Wyss,Bayern,1,train
 Wyss,Hessen,1,train
 Wyttenbach,Hessen,1,train
-Wyttenbach,Rheinland-Pfalz,1,train
 Wächter,Baden-Württemberg,16,train
 Wächter,Bayern,4,train
 Wächter,Hamburg,4,train
@@ -132498,7 +132429,7 @@ Zamperoni,Hessen,2,train
 Zamzow,Schleswig-Holstein,1,train
 Zander,Baden-Württemberg,1,train
 Zander,Bayern,4,train
-Zander,Berlin,22,train
+Zander,Berlin,21,train
 Zander,Brandenburg,4,train
 Zander,Hamburg,5,train
 Zander,Hessen,1,train
@@ -132959,7 +132890,6 @@ Zelenka,Rheinland-Pfalz,1,train
 Zelewsky,Sachsen-Anhalt,1,train
 Zelger,Nordrhein-Westfalen,1,test
 Zelik,Bayern,1,train
-Zelinka,Hessen,1,train
 Zelinka,Nordrhein-Westfalen,1,train
 Zelinsky,Baden-Württemberg,1,train
 Zelinsky,Niedersachsen,1,train
@@ -133336,7 +133266,6 @@ Ziche,Thüringen,1,test
 Zichner,Berlin,1,train
 Zichner,Sachsen,1,train
 Zicht,Niedersachsen,1,test
-Zichy,Nordrhein-Westfalen,1,train
 Zick,Baden-Württemberg,1,train
 Zick,Bayern,3,train
 Zick,Hessen,2,train
@@ -134452,7 +134381,6 @@ Zwanziger,Sachsen-Anhalt,1,train
 Zwarg,Nordrhein-Westfalen,2,train
 Zwarg,Sachsen,5,train
 Zweck,Nordrhein-Westfalen,1,test
-Zweck,Sachsen,1,test
 Zwecker,Baden-Württemberg,1,train
 Zwecker,Brandenburg,2,train
 Zwecker,Hessen,1,train
@@ -134717,7 +134645,7 @@ da Silva,Bayern,1,train
 del Castillo,Baden-Württemberg,1,train
 des Barres,Rheinland-Pfalz,2,train
 dos Santos,Nordrhein-Westfalen,1,train
-du Bois-Reymond,Berlin,2,train
+du Bois-Reymond,Berlin,1,train
 du Coëtlosquet,Bayern,1,test
 du Faÿ,Hessen,1,train
 du Manoir,Rheinland-Pfalz,1,train

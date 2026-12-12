@@ -47,9 +47,9 @@ in this README come from the held-out evaluation models.
 | [Statistisches Bundesamt (Destatis)](https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/02-bundeslaender.html) | Population of the 16 Bundesländer on 31.12.2024 (based on Zensus 2022), the prior of the reverse inference ([`data/population.csv`](data/population.csv)) | Reproduction permitted with source attribution: © Statistisches Bundesamt (Destatis), 2025 |
 
 - **Size:**
-  - First names: 303,249 rows (name × gender × period × Bundesland × source) with 14,111 distinct names,
-    covering 319,575 people from Wikidata and 472,608 newborns from the city registers.
-  - Surnames: 134,984 rows with 63,083 distinct names (322,520 people, Wikidata only).
+  - First names: 303,222 rows (name × gender × period × Bundesland × source) with 14,112 distinct names,
+    covering 319,389 people from Wikidata and 472,865 newborns from the city registers.
+  - Surnames: 134,912 rows with 63,052 distinct names (322,323 people, Wikidata only).
   - Place names: 68,366 (name, Bundesland) pairs with 61,497 distinct names.
   - The processed snapshot is in the repository; [data/DATA.md](data/DATA.md) lists download dates,
     checksums and licenses.
@@ -64,7 +64,7 @@ in this README come from the held-out evaluation models.
 - **Weights:** a first-name or surname row counts with its number of people. The city registers count every
   newborn, while Wikidata has a few thousand people per decade. Without weights, München, Köln and Bonn would
   dominate the training data, so each city period is scaled down to the size of an average Wikidata decade of
-  the 1900s–1990s (2010s × 0.069, 2020s × 0.117).
+  the 1900s–1990s (2010s × 0.069, 2020s × 0.116).
 - **Cleaning:**
   - Broken encodings are repaired where possible (e.g. "AyÅŸe" → "Ayşe" in the Köln files). Only records
     that cannot be repaired are removed (placeholders, lost characters).
