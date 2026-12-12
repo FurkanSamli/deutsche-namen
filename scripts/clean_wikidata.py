@@ -6,7 +6,8 @@ if the data is unambiguous:
 
 - gender is male or female, and the birth year is valid and not in the future,
 - the person appears in exactly one state file,
-- the first given name is clear: the one with series ordinal 1, or the only one.
+- the first given name is clear: the only one with series ordinal 1, or the only one
+  (persons with two different ordinal-1 given names are dropped as ambiguous).
 
 Nobility particles are stripped from family names ("von Weizsäcker" -> "Weizsäcker"),
 and broken names are dropped with the shared rule in name_rules.py. There is no
@@ -56,6 +57,7 @@ def main():
 
     # One row per person. nunique() counts distinct values and ignores NaN.
     by_person = raw.groupby("person")
+    ordinal_1 = raw[raw["ord"] == "1"].groupby("person")["given"]
     persons = pd.DataFrame({
         "n_genders": by_person["gender"].nunique(),
         "gender": by_person["gender"].first(),
@@ -64,7 +66,8 @@ def main():
         "state": by_person["state"].first(),
         "n_given": by_person["given"].nunique(),
         "any_given": by_person["given"].first(),
-        "ordinal_1_given": raw[raw["ord"] == "1"].groupby("person")["given"].first(),
+        "n_ordinal_1": ordinal_1.nunique(),
+        "ordinal_1_given": ordinal_1.first(),  # unique after the "two ordinal-1 names" drop below
         # Several family names are usually birth name + married name. We keep the
         # smallest QID: arbitrary but deterministic, and every person counts once.
         "family_qid": by_person["family"].min(),
@@ -77,6 +80,9 @@ def main():
     persons = drop(persons, persons["n_states"] > 1, "found in several states")
     persons = drop(persons, persons["ordinal_1_given"].isna() & (persons["n_given"] > 1),
                    "several given names in unknown order")
+    # Two different given names both marked as ordinal 1 (e.g. a full name and an initial): .first()
+    # would depend on the row order of the download, which has no ORDER BY, so drop them instead.
+    persons = drop(persons, persons["n_ordinal_1"] > 1, "two different given names with ordinal 1")
     # Now every person has either an ordinal-1 given name or exactly one given name.
     persons["given_qid"] = persons["ordinal_1_given"].fillna(persons["any_given"])
 
