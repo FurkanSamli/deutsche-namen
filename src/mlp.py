@@ -1,4 +1,6 @@
 """Conditional character-level MLP (Bengio et al. 2003), as in makemore part 2."""
+import re
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -65,15 +67,15 @@ def build_dataset(data, stoi, cond_vocab, split, block_size):
 
 
 @torch.no_grad()
-def sample(model, itos, cond, n, temperature=1.0, generator=None, max_len=50):
-    """Generate n names for one condition, character by character (the makemore sampling loop).
+def sample_raw(model, itos, cond, n, temperature=1.0, generator=None, max_len=50):
+    """Generate n strings for one condition, character by character (the makemore sampling loop).
 
     cond: condition indices, e.g. [gender, period, state]; [] for the unconditional model.
     temperature: the logits are divided by it before the softmax. 1 = the model's own
       distribution; < 1 sharper (common names more often); > 1 flatter (more unusual names).
-    max_len: safety limit (longest training name: 41 characters). A returned name of
-      length max_len never sampled "." and was cut off; the caller counts these.
-    Returns a list of n strings without the end ".".
+    max_len: safety limit (longest training name: 41 characters). A returned string of
+      length max_len never sampled "." and was cut off.
+    Returns a list of n strings without the end ".", including broken ones (see sample()).
     """
     C = torch.tensor([cond] * n, dtype=torch.long).view(n, len(cond))  # the same condition for every row
     context = torch.zeros(n, model.block_size, dtype=torch.long)       # start: "...", all "."
@@ -91,6 +93,34 @@ def sample(model, itos, cond, n, temperature=1.0, generator=None, max_len=50):
         context = torch.cat([context[:, 1:], ix[:, None]], dim=1)  # crop and append
     # decode and cut at the first "." (names contain no other dots)
     return ["".join(itos[ix] for ix in row).split(".")[0] for row in out.tolist()]
+
+
+# A generated string counts as a name if it is not empty, ended with "." before max_len, and has
+# letters joined by single "-", "'" or " " (none at the start or end, never two in a row): the
+# shape of every training name. The same rule is isClean() in web/model.js, so the evaluation
+# here and the website show the same kind of names.
+NAME_SHAPE = re.compile(r"[^-' ]+(?:[-' ][^-' ]+)*")
+MAX_ROUNDS = 20  # broken strings are ~0.1-0.3% at T = 1-1.2, so one extra round is almost always enough
+
+
+def is_clean(name, max_len=50):
+    """True if a generated string is a well-formed name (see NAME_SHAPE)."""
+    return len(name) < max_len and NAME_SHAPE.fullmatch(name) is not None
+
+
+def sample(model, itos, cond, n, temperature=1.0, generator=None, max_len=50):
+    """n well-formed names for one condition: sample_raw(), broken strings rejected and redrawn.
+
+    Rejection changes the sampling distribution only by leaving out the broken strings; the
+    likelihoods (and the reverse inference) are not affected.
+    """
+    names = []
+    for _ in range(MAX_ROUNDS):
+        names += [name for name in sample_raw(model, itos, cond, n - len(names), temperature, generator, max_len)
+                  if is_clean(name, max_len)]
+        if len(names) == n:
+            return names
+    raise RuntimeError(f"only {len(names)} of {n} well-formed names after {MAX_ROUNDS} rounds")
 
 
 def load_checkpoint(path):

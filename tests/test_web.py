@@ -10,7 +10,8 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from src.mlp import load_checkpoint
+from src.dataset import build_vocab
+from src.mlp import ConditionalMLP, is_clean, load_checkpoint, sample, sample_raw
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 
@@ -67,3 +68,31 @@ def test_next_letters_match_python_softmax():
         # same tolerance as web/check.js (1e-3 nats), here per log-probability
         worst = max(abs(math.log(js_probs[ch]) - logp[ix].item()) for ch, ix in stoi.items())
         assert worst < 1e-3, f"{task} {prefix!r}: {worst:.2e}"
+
+
+# Generated strings: the rule that rejects broken ones must be the same in Python and JavaScript.
+SHAPE_CASES = ["anna", "hans-peter", "d'angelo", "groß kreutz", "a", "", "-anna", "anna-", "anna ", " anna",
+               "a--b", "a -b", "a''b", "x" * 49, "x" * 50, "x" * 51]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js")
+def test_clean_rule_same_in_python_and_javascript():
+    code = (f'const {{ isClean }} = await import("{WEB.as_uri()}/model.js");\n'
+            'const { readFileSync } = await import("node:fs");\n'
+            'console.log(JSON.stringify(JSON.parse(readFileSync(0, "utf8")).map((name) => isClean(name))));')
+    result = subprocess.run(["node", "--input-type=module", "-e", code], input=json.dumps(SHAPE_CASES),
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == [is_clean(name) for name in SHAPE_CASES]
+    assert [is_clean(name) for name in SHAPE_CASES] == [True] * 5 + [False] * 8 + [True, False, False]
+
+
+def test_sample_rejects_broken_names():
+    # An untrained model over ".", "-", "a", "b" draws all four about equally often, so many raw strings
+    # start or end with "-", have "--" or hit the length limit; sample() must return only clean ones.
+    stoi, itos = build_vocab(["a-b"])
+    model = ConditionalMLP(len(stoi), [], block_size=3)
+    raw = sample_raw(model, itos, [], 100, generator=torch.Generator().manual_seed(0), max_len=8)
+    assert sum(not is_clean(name, max_len=8) for name in raw) > 30  # about two thirds
+    names = sample(model, itos, [], 100, generator=torch.Generator().manual_seed(0), max_len=8)
+    assert len(names) == 100 and all(is_clean(name, max_len=8) for name in names)

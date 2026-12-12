@@ -135,6 +135,14 @@ export function sample(model, cond, temperature = 1, rng = Math.random, maxLen =
   return name;
 }
 
+// A generated string counts as a name if it is not empty, ended before maxLen, and has letters joined by
+// single "-", "'" or " " (none at the start or end, never two in a row). Same rule as is_clean() in
+// src/mlp.py, so the website and the Python evaluation show the same kind of names.
+const NAME_SHAPE = /^[^-' ]+(?:[-' ][^-' ]+)*$/;
+export function isClean(name, maxLen = 50) {
+  return name.length < maxLen && NAME_SHAPE.test(name);
+}
+
 // Posterior P(c | name) from log-likelihoods and log-priors, with logsumexp (Bayes' rule).
 export function posterior(loglik, logPrior) {
   const joint = loglik.map((v, i) => v + logPrior[i]);

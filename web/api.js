@@ -2,8 +2,8 @@
 // The model math (forward pass, sampling, likelihood) is in model.js; this file adds the sampling
 // of random conditions, the priors and the formatting of the results.
 import {
-  conditionIndices, loadModel, logLikelihood, logLikelihoods, logSumExp, nextCharProbs, normalizeName, posterior,
-  sample, unknownChars,
+  conditionIndices, isClean, loadModel, logLikelihood, logLikelihoods, logSumExp, nextCharProbs, normalizeName,
+  posterior, sample, unknownChars,
 } from "./model.js";
 
 // The value of a condition that means "choose at random"; for the Bundesland this is
@@ -92,9 +92,17 @@ function personCell({ gender, period, state } = {}) {
   return { gender: g, period: p, state: s };
 }
 
+// One name; broken strings ("anna-", "a--b", cut off at the length limit) are rejected and redrawn
+// (~0.1-0.3% at temperature 1-1.2), like sample() in src/mlp.py.
+const MAX_TRIES = 20;
 function generate(task, labels, temperature) {
   const model = models[task];
-  return titleCase(sample(model, conditionIndices(model, labels), temperature));
+  const cond = conditionIndices(model, labels);
+  for (let i = 0; i < MAX_TRIES; i++) {
+    const name = sample(model, cond, temperature);
+    if (isClean(name)) return titleCase(name);
+  }
+  throw new Error(`no well-formed name after ${MAX_TRIES} tries`);
 }
 
 // Check a typed name: normalized name, or an Error with the unknown characters.
