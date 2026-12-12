@@ -46,8 +46,8 @@ Sources, download dates, checksums and licenses: [data/DATA.md](data/DATA.md). T
 - Wikidata only has people notable enough for an entry: about 80% men, mostly older birth years.
 - First names of the 2010s and 2020s come almost only from three cities (München, Köln, Bonn). For other
   states in these decades the model extrapolates.
-- GeoNames lists hamlets, small towns and some city districts, not only villages. Berlin, Hamburg and Bremen
-  are left out of the place names (their places are city districts).
+- GeoNames lists all populated places, from hamlets to large cities, and some city districts, not only villages. Berlin, Hamburg and Bremen
+  are left out of the place names (their places are mostly city districts).
 
 ## Results
 

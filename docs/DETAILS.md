@@ -332,7 +332,7 @@ accuracy from the name alone. For balanced accuracy it is only a reference point
 - **Small counts in München:** for privacy, München publishes "4 oder weniger" (2025: "5 oder weniger")
   instead of small counts. These names are kept with a count of 2.
 - **Place names are not only villages:**
-  - GeoNames lists all populated places: villages, hamlets, small towns and some city districts.
+  - GeoNames lists all populated places: villages, hamlets, towns, large cities (München, Köln) and some city districts.
   - The places in Berlin, Hamburg and Bremen (503, mostly city districts such as Charlottenburg) are
     removed.
   - Sections of cities in the other states (GeoNames feature code PPLX, about 4,500 in the raw data) are

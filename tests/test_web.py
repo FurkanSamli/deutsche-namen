@@ -65,9 +65,9 @@ def test_next_letters_match_python_softmax():
         js_probs = {row["char"]: row["prob"] for row in js}
         assert abs(sum(js_probs.values()) - 1) < 1e-9
         assert set(js_probs) == set(stoi)
-        # same tolerance as web/check.js (1e-3 nats), here per log-probability
+        # same tolerance as web/check.js (1e-4 nats), here per log-probability
         worst = max(abs(math.log(js_probs[ch]) - logp[ix].item()) for ch, ix in stoi.items())
-        assert worst < 1e-3, f"{task} {prefix!r}: {worst:.2e}"
+        assert worst < 1e-4, f"{task} {prefix!r}: {worst:.2e}"
 
 
 # Generated strings: the rule that rejects broken ones must be the same in Python and JavaScript.

@@ -5,7 +5,7 @@ import { conditionIndices, loadModel, logLikelihood } from "./model.js";
 
 const dir = new URL("./models/", import.meta.url);
 const reference = JSON.parse(readFileSync(new URL("reference.json", dir)));
-const TOLERANCE = 1e-3; // nats per name; Python computes in float32, JavaScript in float64
+const TOLERANCE = 1e-4; // nats per name; Python computes in float32, JavaScript in float64
 
 let worst = 0;
 for (const [task, rows] of Object.entries(reference)) {
