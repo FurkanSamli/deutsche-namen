@@ -5,6 +5,8 @@ fictional first names, surnames and village names seen in Germany, conditioned o
 Bundesland. With Bayes' rule the same models also work in reverse: "Which Bundesland is this place name
 typical for?", "Which decade does this first name fit?"
 
+A live demo runs at https://furkansamli.github.io/deutsche-namen-site/
+
 > The models reflect the distribution of names in the data below; they say nothing about who is
 > German or where a name originally comes from.
 
@@ -28,7 +30,7 @@ training or model selection):
 *Regional endings of place names: the generated names (orange) keep the regional pattern of the real names
 (blue vs gray), but weaker; details in [Regional endings](#regional-endings).*
 
-A browser demo (the same models in plain JavaScript, see [web/README.md](web/README.md)) is in preparation. The
+A browser demo (the same models in plain JavaScript, see [web/README.md](web/README.md)) runs at the link above. The
 demo uses the chosen models retrained on all data (train + validation + test, same settings and number of
 steps), so that common names of the held-out splits (Friedrich, Hermann, Müller) are included; all numbers
 in this README come from the held-out evaluation models.
