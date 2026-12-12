@@ -6,55 +6,55 @@ val,villages,training share,single-state names,names,5636,top3,0.5218,0.7244,1.0
 val,villages,training share,multi-state names,names,430,top1,0.4116,0.5767,1.0000,0.5359,0.6241,0.1143,0.2138,
 val,villages,training share,multi-state names,names,430,top3,0.6884,0.8465,1.0000,0.8086,0.8781,0.1124,0.2043,
 val,villages,training share,single-state names,names,5636,ece,,0.0174,,0.0114,0.0311,,,
-val,surnames,population,all,rows,6313,top1,0.1510,0.1649,0.4676,0.1588,0.1711,0.0095,0.0184,
-val,surnames,population,all,rows,6313,top3,0.3680,0.3813,0.7644,0.3737,0.3896,0.0084,0.0179,
-val,surnames,population,single-state names,rows,3711,top1,0.2083,0.2458,1.0000,0.2317,0.2594,0.0253,0.0503,
-val,surnames,population,single-state names,rows,3711,top3,0.4958,0.5028,1.0000,0.4865,0.5195,-0.0035,0.0182,
-val,surnames,population,all,rows,6313,ece,,0.0912,,0.0847,0.0973,,,
-val,surnames,population,all,people,6313,top1,0.1547,0.1857,0.4583,0.1754,0.1981,0.0215,0.0413,
-val,surnames,population,all,people,6313,top3,0.4259,0.4386,0.7379,0.4184,0.4593,0.0046,0.0210,
-val,surnames,population,single-state names,people,3711,top1,0.2264,0.2818,1.0000,0.2636,0.3028,0.0406,0.0711,
-val,surnames,population,single-state names,people,3711,top3,0.5323,0.5430,1.0000,0.5245,0.5618,-0.0008,0.0232,
-val,surnames,population,all,people,6313,ece,,0.0709,,0.0581,0.0826,,,
-val,surnames,training share (check),all,people,6313,top1,0.1547,0.1900,0.4583,0.1786,0.2041,0.0233,0.0481,
-val,surnames,training share (check),all,people,6313,ece,,0.0198,,0.0088,0.0331,,,
-val,first_names,uniform,all,rows,1378,top1,0.3064,0.1867,0.3408,0.1767,0.1968,-0.1329,-0.1081,14 periods
-val,first_names,uniform,all,rows,1378,top3,0.6091,0.4543,0.7253,0.4362,0.4745,-0.1750,-0.1361,14 periods
-val,first_names,uniform,all,rows,1378,within 1 period,0.5922,0.4182,0.6009,0.4002,0.4388,-0.1954,-0.1544,14 periods
-val,first_names,uniform,all,rows,1378,balanced accuracy,0.0714,0.1137,0.2374,0.1055,0.1220,0.0340,0.0506,14 periods
-val,first_names,uniform,vor 1900,rows,188,recall,0.0000,0.1809,0.4468,,,,,14 periods
-val,first_names,uniform,1900er,rows,102,recall,0.0000,0.0490,0.1863,,,,,14 periods
-val,first_names,uniform,1910er,rows,106,recall,0.0000,0.0660,0.1321,,,,,14 periods
-val,first_names,uniform,1920er,rows,118,recall,0.0000,0.0678,0.1780,,,,,14 periods
-val,first_names,uniform,1930er,rows,108,recall,0.0000,0.1111,0.1759,,,,,14 periods
+val,surnames,population,all,rows,6309,top1,0.1511,0.1657,0.4675,0.1598,0.1717,0.0101,0.0197,
+val,surnames,population,all,rows,6309,top3,0.3682,0.3794,0.7643,0.3718,0.3882,0.0061,0.0159,
+val,surnames,population,single-state names,rows,3709,top1,0.2084,0.2486,1.0000,0.2347,0.2628,0.0287,0.0519,
+val,surnames,population,single-state names,rows,3709,top3,0.4966,0.4982,1.0000,0.4825,0.5136,-0.0094,0.0118,
+val,surnames,population,all,rows,6309,ece,,0.0923,,0.0868,0.0984,,,
+val,surnames,population,all,people,6309,top1,0.1546,0.1815,0.4582,0.1720,0.1926,0.0185,0.0372,
+val,surnames,population,all,people,6309,top3,0.4259,0.4438,0.7379,0.4282,0.4635,0.0092,0.0271,
+val,surnames,population,single-state names,people,3709,top1,0.2261,0.2752,1.0000,0.2568,0.2935,0.0321,0.0669,
+val,surnames,population,single-state names,people,3709,top3,0.5330,0.5437,1.0000,0.5248,0.5623,-0.0017,0.0229,
+val,surnames,population,all,people,6309,ece,,0.0735,,0.0612,0.0845,,,
+val,surnames,training share (check),all,people,6309,top1,0.1546,0.1919,0.4582,0.1816,0.2041,0.0270,0.0494,
+val,surnames,training share (check),all,people,6309,ece,,0.0173,,0.0103,0.0303,,,
+val,first_names,uniform,all,rows,1378,top1,0.3065,0.1828,0.3408,0.1734,0.1939,-0.1367,-0.1118,14 periods
+val,first_names,uniform,all,rows,1378,top3,0.6166,0.4521,0.7252,0.4349,0.4724,-0.1850,-0.1463,14 periods
+val,first_names,uniform,all,rows,1378,within 1 period,0.5924,0.4178,0.6010,0.3996,0.4389,-0.1943,-0.1547,14 periods
+val,first_names,uniform,all,rows,1378,balanced accuracy,0.0714,0.1125,0.2375,0.1045,0.1209,0.0331,0.0495,14 periods
+val,first_names,uniform,vor 1900,rows,188,recall,0.0000,0.1702,0.4468,,,,,14 periods
+val,first_names,uniform,1900er,rows,102,recall,0.0000,0.0294,0.1863,,,,,14 periods
+val,first_names,uniform,1910er,rows,106,recall,0.0000,0.0566,0.1321,,,,,14 periods
+val,first_names,uniform,1920er,rows,118,recall,0.0000,0.1186,0.1780,,,,,14 periods
+val,first_names,uniform,1930er,rows,108,recall,0.0000,0.0741,0.1759,,,,,14 periods
 val,first_names,uniform,1940er,rows,122,recall,0.0000,0.0902,0.1803,,,,,14 periods
-val,first_names,uniform,1950er,rows,146,recall,0.0000,0.0479,0.1301,,,,,14 periods
-val,first_names,uniform,1960er,rows,153,recall,0.0000,0.0784,0.1699,,,,,14 periods
-val,first_names,uniform,1970er,rows,199,recall,0.0000,0.1106,0.2864,,,,,14 periods
-val,first_names,uniform,1980er,rows,218,recall,0.0000,0.0734,0.3119,,,,,14 periods
-val,first_names,uniform,1990er,rows,189,recall,0.0000,0.1005,0.1640,,,,,14 periods
-val,first_names,uniform,2000er,rows,120,recall,0.0000,0.0500,0.0750,,,,,14 periods
-val,first_names,uniform,2010er,rows,1239,recall,1.0000,0.0500,0.3479,,,,,14 periods
-val,first_names,uniform,2020er,rows,1036,recall,0.0000,0.5154,0.5386,,,,,14 periods
-val,first_names,uniform,all,rows,1378,top1,0.4266,0.3485,0.4467,0.3293,0.3723,-0.0910,-0.0666,13 periods (2010er–2020er merged)
-val,first_names,uniform,all,rows,1378,top3,0.5582,0.4979,0.7109,0.4786,0.5196,-0.0784,-0.0437,13 periods (2010er–2020er merged)
-val,first_names,uniform,all,rows,1378,within 1 period,0.4655,0.4337,0.5452,0.4149,0.4564,-0.0491,-0.0147,13 periods (2010er–2020er merged)
-val,first_names,uniform,all,rows,1378,balanced accuracy,0.0769,0.1171,0.2289,0.1092,0.1251,0.0322,0.0482,13 periods (2010er–2020er merged)
-val,first_names,uniform,vor 1900,rows,188,recall,0.0000,0.1383,0.4202,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1900er,rows,102,recall,0.0000,0.0490,0.1765,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1910er,rows,106,recall,0.0000,0.0660,0.1132,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1920er,rows,118,recall,0.0000,0.0678,0.1610,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1930er,rows,108,recall,0.0000,0.1111,0.1667,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1940er,rows,122,recall,0.0000,0.0738,0.1721,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1950er,rows,146,recall,0.0000,0.0411,0.1301,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1960er,rows,153,recall,0.0000,0.0654,0.1634,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1970er,rows,199,recall,0.0000,0.0955,0.2412,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,1980er,rows,218,recall,0.0000,0.0688,0.2844,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1950er,rows,146,recall,0.0000,0.0548,0.1301,,,,,14 periods
+val,first_names,uniform,1960er,rows,152,recall,0.0000,0.0789,0.1711,,,,,14 periods
+val,first_names,uniform,1970er,rows,199,recall,0.0000,0.0804,0.2864,,,,,14 periods
+val,first_names,uniform,1980er,rows,218,recall,0.0000,0.1147,0.3119,,,,,14 periods
+val,first_names,uniform,1990er,rows,189,recall,0.0000,0.1164,0.1640,,,,,14 periods
+val,first_names,uniform,2000er,rows,120,recall,0.0000,0.0417,0.0750,,,,,14 periods
+val,first_names,uniform,2010er,rows,1239,recall,1.0000,0.0379,0.3479,,,,,14 periods
+val,first_names,uniform,2020er,rows,1036,recall,0.0000,0.5116,0.5386,,,,,14 periods
+val,first_names,uniform,all,rows,1378,top1,0.4267,0.3489,0.4468,0.3285,0.3732,-0.0885,-0.0669,13 periods (2010er–2020er merged)
+val,first_names,uniform,all,rows,1378,top3,0.5584,0.4987,0.7108,0.4802,0.5216,-0.0759,-0.0436,13 periods (2010er–2020er merged)
+val,first_names,uniform,all,rows,1378,within 1 period,0.4656,0.4348,0.5454,0.4161,0.4578,-0.0448,-0.0161,13 periods (2010er–2020er merged)
+val,first_names,uniform,all,rows,1378,balanced accuracy,0.0769,0.1122,0.2290,0.1046,0.1206,0.0277,0.0437,13 periods (2010er–2020er merged)
+val,first_names,uniform,vor 1900,rows,188,recall,0.0000,0.1330,0.4202,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1900er,rows,102,recall,0.0000,0.0196,0.1765,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1910er,rows,106,recall,0.0000,0.0283,0.1132,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1920er,rows,118,recall,0.0000,0.1102,0.1610,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1930er,rows,108,recall,0.0000,0.0648,0.1667,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1940er,rows,122,recall,0.0000,0.0820,0.1721,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1950er,rows,146,recall,0.0000,0.0548,0.1301,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1960er,rows,152,recall,0.0000,0.0526,0.1645,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1970er,rows,199,recall,0.0000,0.0653,0.2412,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,1980er,rows,218,recall,0.0000,0.0963,0.2844,,,,,13 periods (2010er–2020er merged)
 val,first_names,uniform,1990er,rows,189,recall,0.0000,0.0212,0.1058,,,,,13 periods (2010er–2020er merged)
 val,first_names,uniform,2000er,rows,120,recall,0.0000,0.0000,0.0583,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,2010er–2020er,rows,1316,recall,1.0000,0.7249,0.7827,,,,,13 periods (2010er–2020er merged)
-val,first_names,uniform,all,periods balanced,1378,ece,,0.0322,,0.0173,0.0520,,,14 periods
-val,first_names,uniform,all,rows,1378,ece,,0.0235,,0.0170,0.0339,,,14 periods
+val,first_names,uniform,2010er–2020er,rows,1316,recall,1.0000,0.7310,0.7827,,,,,13 periods (2010er–2020er merged)
+val,first_names,uniform,all,periods balanced,1378,ece,,0.0345,,0.0196,0.0603,,,14 periods
+val,first_names,uniform,all,rows,1378,ece,,0.0306,,0.0225,0.0398,,,14 periods
 test,villages,training share,all,names,6076,top1,0.2615,0.4459,1.0000,0.4335,0.4587,0.1712,0.1978,
 test,villages,training share,all,names,6076,top3,0.5194,0.7187,1.0000,0.7074,0.7296,0.1856,0.2146,
 test,villages,training share,single-state names,names,5639,top1,0.2515,0.4354,1.0000,0.4226,0.4488,0.1705,0.1980,
@@ -62,52 +62,52 @@ test,villages,training share,single-state names,names,5639,top3,0.5045,0.7102,1.
 test,villages,training share,multi-state names,names,437,top1,0.3913,0.5812,1.0000,0.5346,0.6268,0.1403,0.2379,
 test,villages,training share,multi-state names,names,437,top3,0.7117,0.8284,1.0000,0.7942,0.8623,0.0776,0.1558,
 test,villages,training share,single-state names,names,5639,ece,,0.0149,,0.0110,0.0293,,,
-test,surnames,population,all,rows,6299,top1,0.1534,0.1642,0.4718,0.1585,0.1699,0.0065,0.0152,
-test,surnames,population,all,rows,6299,top3,0.3696,0.3801,0.7694,0.3716,0.3886,0.0058,0.0154,
-test,surnames,population,single-state names,rows,3712,top1,0.2158,0.2395,1.0000,0.2247,0.2536,0.0113,0.0358,
-test,surnames,population,single-state names,rows,3712,top3,0.4989,0.4997,1.0000,0.4843,0.5160,-0.0112,0.0123,
-test,surnames,population,all,rows,6299,ece,,0.0931,,0.0879,0.0992,,,
-test,surnames,population,all,people,6299,top1,0.1638,0.1825,0.4326,0.1680,0.1967,0.0110,0.0273,
-test,surnames,population,all,people,6299,top3,0.4121,0.4291,0.7065,0.4113,0.4476,0.0089,0.0258,
-test,surnames,population,single-state names,people,3712,top1,0.2279,0.2672,1.0000,0.2500,0.2844,0.0236,0.0546,
-test,surnames,population,single-state names,people,3712,top3,0.5401,0.5392,1.0000,0.5211,0.5576,-0.0134,0.0118,
-test,surnames,population,all,people,6299,ece,,0.0651,,0.0526,0.0774,,,
-test,surnames,training share (check),all,people,6299,top1,0.1638,0.1788,0.4326,0.1655,0.1928,0.0060,0.0253,
-test,surnames,training share (check),all,people,6299,ece,,0.0203,,0.0100,0.0324,,,
-test,first_names,uniform,all,rows,1417,top1,0.3151,0.1942,0.3584,0.1832,0.2051,-0.1343,-0.1083,14 periods
-test,first_names,uniform,all,rows,1417,top3,0.6345,0.4638,0.7489,0.4443,0.4835,-0.1895,-0.1509,14 periods
-test,first_names,uniform,all,rows,1417,within 1 period,0.6080,0.4299,0.6229,0.4106,0.4488,-0.1984,-0.1573,14 periods
-test,first_names,uniform,all,rows,1417,balanced accuracy,0.0714,0.1150,0.2466,0.1063,0.1244,0.0349,0.0530,14 periods
-test,first_names,uniform,vor 1900,rows,181,recall,0.0000,0.1768,0.5691,,,,,14 periods
-test,first_names,uniform,1900er,rows,95,recall,0.0000,0.1158,0.1158,,,,,14 periods
-test,first_names,uniform,1910er,rows,95,recall,0.0000,0.0526,0.1263,,,,,14 periods
-test,first_names,uniform,1920er,rows,131,recall,0.0000,0.0763,0.1069,,,,,14 periods
-test,first_names,uniform,1930er,rows,126,recall,0.0000,0.0714,0.1905,,,,,14 periods
-test,first_names,uniform,1940er,rows,129,recall,0.0000,0.0465,0.1783,,,,,14 periods
-test,first_names,uniform,1950er,rows,140,recall,0.0000,0.0571,0.1786,,,,,14 periods
-test,first_names,uniform,1960er,rows,141,recall,0.0000,0.0780,0.2411,,,,,14 periods
-test,first_names,uniform,1970er,rows,178,recall,0.0000,0.0843,0.2978,,,,,14 periods
-test,first_names,uniform,1980er,rows,201,recall,0.0000,0.1095,0.3184,,,,,14 periods
+test,surnames,population,all,rows,6294,top1,0.1533,0.1671,0.4717,0.1614,0.1729,0.0093,0.0180,
+test,surnames,population,all,rows,6294,top3,0.3697,0.3800,0.7694,0.3717,0.3881,0.0055,0.0156,
+test,surnames,population,single-state names,rows,3708,top1,0.2157,0.2519,1.0000,0.2386,0.2662,0.0239,0.0470,
+test,surnames,population,single-state names,rows,3708,top3,0.4992,0.5022,1.0000,0.4874,0.5183,-0.0083,0.0137,
+test,surnames,population,all,rows,6294,ece,,0.0907,,0.0847,0.0965,,,
+test,surnames,population,all,people,6294,top1,0.1638,0.1821,0.4325,0.1686,0.1953,0.0111,0.0261,
+test,surnames,population,all,people,6294,top3,0.4122,0.4237,0.7065,0.4065,0.4423,0.0010,0.0223,
+test,surnames,population,single-state names,people,3708,top1,0.2279,0.2776,1.0000,0.2610,0.2956,0.0338,0.0649,
+test,surnames,population,single-state names,people,3708,top3,0.5403,0.5429,1.0000,0.5247,0.5608,-0.0099,0.0150,
+test,surnames,population,all,people,6294,ece,,0.0651,,0.0541,0.0754,,,
+test,surnames,training share (check),all,people,6294,top1,0.1638,0.1790,0.4325,0.1668,0.1923,0.0015,0.0274,
+test,surnames,training share (check),all,people,6294,ece,,0.0205,,0.0124,0.0303,,,
+test,first_names,uniform,all,rows,1416,top1,0.3154,0.1934,0.3584,0.1823,0.2046,-0.1355,-0.1095,14 periods
+test,first_names,uniform,all,rows,1416,top3,0.6401,0.4609,0.7489,0.4413,0.4820,-0.1992,-0.1591,14 periods
+test,first_names,uniform,all,rows,1416,within 1 period,0.6085,0.4260,0.6234,0.4056,0.4465,-0.2046,-0.1612,14 periods
+test,first_names,uniform,all,rows,1416,balanced accuracy,0.0714,0.1187,0.2465,0.1101,0.1276,0.0386,0.0562,14 periods
+test,first_names,uniform,vor 1900,rows,179,recall,0.0000,0.1676,0.5642,,,,,14 periods
+test,first_names,uniform,1900er,rows,95,recall,0.0000,0.0842,0.1158,,,,,14 periods
+test,first_names,uniform,1910er,rows,94,recall,0.0000,0.0745,0.1277,,,,,14 periods
+test,first_names,uniform,1920er,rows,131,recall,0.0000,0.0840,0.1069,,,,,14 periods
+test,first_names,uniform,1930er,rows,126,recall,0.0000,0.0635,0.1905,,,,,14 periods
+test,first_names,uniform,1940er,rows,129,recall,0.0000,0.0853,0.1783,,,,,14 periods
+test,first_names,uniform,1950er,rows,140,recall,0.0000,0.0500,0.1786,,,,,14 periods
+test,first_names,uniform,1960er,rows,141,recall,0.0000,0.0993,0.2411,,,,,14 periods
+test,first_names,uniform,1970er,rows,178,recall,0.0000,0.1180,0.2978,,,,,14 periods
+test,first_names,uniform,1980er,rows,201,recall,0.0000,0.1194,0.3184,,,,,14 periods
 test,first_names,uniform,1990er,rows,133,recall,0.0000,0.1128,0.1579,,,,,14 periods
-test,first_names,uniform,2000er,rows,76,recall,0.0000,0.0658,0.0789,,,,,14 periods
-test,first_names,uniform,2010er,rows,1246,recall,1.0000,0.0570,0.3668,,,,,14 periods
-test,first_names,uniform,2020er,rows,1082,recall,0.0000,0.5065,0.5268,,,,,14 periods
-test,first_names,uniform,all,rows,1417,top1,0.4518,0.3780,0.4777,0.3550,0.4016,-0.0857,-0.0622,13 periods (2010er–2020er merged)
-test,first_names,uniform,all,rows,1417,top3,0.5806,0.5226,0.7262,0.5020,0.5448,-0.0732,-0.0413,13 periods (2010er–2020er merged)
-test,first_names,uniform,all,rows,1417,within 1 period,0.4774,0.4589,0.5708,0.4386,0.4816,-0.0342,-0.0031,13 periods (2010er–2020er merged)
-test,first_names,uniform,all,rows,1417,balanced accuracy,0.0769,0.1181,0.2427,0.1100,0.1267,0.0331,0.0498,13 periods (2010er–2020er merged)
-test,first_names,uniform,vor 1900,rows,181,recall,0.0000,0.1381,0.5470,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,2000er,rows,76,recall,0.0000,0.0526,0.0789,,,,,14 periods
+test,first_names,uniform,2010er,rows,1246,recall,1.0000,0.0474,0.3684,,,,,14 periods
+test,first_names,uniform,2020er,rows,1082,recall,0.0000,0.5037,0.5259,,,,,14 periods
+test,first_names,uniform,all,rows,1416,top1,0.4522,0.3793,0.4779,0.3568,0.4047,-0.0851,-0.0607,13 periods (2010er–2020er merged)
+test,first_names,uniform,all,rows,1416,top3,0.5805,0.5140,0.7263,0.4934,0.5365,-0.0811,-0.0497,13 periods (2010er–2020er merged)
+test,first_names,uniform,all,rows,1416,within 1 period,0.4779,0.4556,0.5710,0.4349,0.4796,-0.0383,-0.0058,13 periods (2010er–2020er merged)
+test,first_names,uniform,all,rows,1416,balanced accuracy,0.0769,0.1228,0.2425,0.1140,0.1319,0.0371,0.0550,13 periods (2010er–2020er merged)
+test,first_names,uniform,vor 1900,rows,179,recall,0.0000,0.1453,0.5419,,,,,13 periods (2010er–2020er merged)
 test,first_names,uniform,1900er,rows,95,recall,0.0000,0.0737,0.1158,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,1910er,rows,95,recall,0.0000,0.0526,0.1263,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,1910er,rows,94,recall,0.0000,0.0638,0.1277,,,,,13 periods (2010er–2020er merged)
 test,first_names,uniform,1920er,rows,131,recall,0.0000,0.0763,0.1069,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,1930er,rows,126,recall,0.0000,0.0714,0.1825,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,1940er,rows,129,recall,0.0000,0.0465,0.1705,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,1950er,rows,140,recall,0.0000,0.0571,0.1643,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,1960er,rows,141,recall,0.0000,0.0638,0.2199,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,1970er,rows,178,recall,0.0000,0.0787,0.2528,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,1980er,rows,201,recall,0.0000,0.0896,0.2786,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,1930er,rows,126,recall,0.0000,0.0476,0.1825,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,1940er,rows,129,recall,0.0000,0.0853,0.1705,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,1950er,rows,140,recall,0.0000,0.0500,0.1643,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,1960er,rows,141,recall,0.0000,0.0780,0.2199,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,1970er,rows,178,recall,0.0000,0.0899,0.2528,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,1980er,rows,201,recall,0.0000,0.1045,0.2786,,,,,13 periods (2010er–2020er merged)
 test,first_names,uniform,1990er,rows,133,recall,0.0000,0.0376,0.1353,,,,,13 periods (2010er–2020er merged)
 test,first_names,uniform,2000er,rows,76,recall,0.0000,0.0000,0.0658,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,2010er–2020er,rows,1340,recall,1.0000,0.7500,0.7896,,,,,13 periods (2010er–2020er merged)
-test,first_names,uniform,all,periods balanced,1417,ece,,0.0573,,0.0265,0.0951,,,14 periods
-test,first_names,uniform,all,rows,1417,ece,,0.0206,,0.0154,0.0330,,,14 periods
+test,first_names,uniform,2010er–2020er,rows,1340,recall,1.0000,0.7448,0.7903,,,,,13 periods (2010er–2020er merged)
+test,first_names,uniform,all,periods balanced,1416,ece,,0.0547,,0.0284,0.0853,,,14 periods
+test,first_names,uniform,all,rows,1416,ece,,0.0209,,0.0132,0.0315,,,14 periods

@@ -1,7 +1,7 @@
 task,run,block_size,n_hidden,weight_decay,n_cond_embd,balance_states,best_step,drop_step,train_unw,val_unw,val_w,val_state_mean,chosen
-first_names,0,5,256,0.0100,8,False,18000,9000,1.7426,2.2972,1.9451,2.0919,False
-first_names,1,5,256,0.1000,8,False,48000,40000,1.6994,2.1602,1.7834,1.9597,True
-first_names,2,5,256,0.3000,8,False,32000,26000,1.9482,2.2238,1.8799,2.0291,False
+first_names,0,5,256,0.0100,8,False,24000,12000,1.7039,2.3163,1.9350,2.1187,False
+first_names,1,5,256,0.1000,8,False,33000,28000,1.7120,2.1684,1.7738,1.9721,True
+first_names,2,5,256,0.3000,8,False,24000,21000,1.9533,2.2222,1.8579,2.0267,False
 villages,0,5,256,0.0100,8,False,74000,61000,1.5941,1.6528,1.6528,1.6599,True
 villages,1,5,256,0.0100,8,True,65000,37000,1.6270,1.6850,1.6850,1.6714,False
 villages,2,5,256,0.0100,32,False,72000,35000,1.6023,1.6618,1.6618,1.6676,False

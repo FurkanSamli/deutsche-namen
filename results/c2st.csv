@@ -1,31 +1,31 @@
 task,version,comparison,n_real,n_other,accuracy,acc_low,acc_high,auc,auc_low,auc_high
-first_names,distinct,real vs real (same pool),4730,4731,0.5058,0.4958,0.5157,0.5100,0.4988,0.5214
-first_names,distinct,train vs test names,9461,9460,0.5017,0.4677,0.5355,0.4958,0.4559,0.5334
-first_names,distinct,bigram,9461,9461,0.7115,0.6750,0.7498,0.7967,0.7594,0.8317
-first_names,distinct,MLP T=0.8,9461,9461,0.6217,0.5817,0.6606,0.6851,0.6442,0.7254
-first_names,distinct,MLP T=1.0,9461,9461,0.6050,0.5710,0.6427,0.6805,0.6410,0.7193
-first_names,distinct,MLP T=1.2,9461,9461,0.6119,0.5778,0.6477,0.6531,0.6130,0.6959
-first_names,weighted,real vs real (same pool),5000,5000,0.5002,0.4917,0.5072,0.5046,0.4959,0.5112
-first_names,weighted,train vs test names,5000,4999,0.4521,0.3557,0.5676,0.4297,0.3223,0.5399
-first_names,weighted,bigram,5000,5000,0.6022,0.4928,0.7353,0.7266,0.5941,0.8308
-first_names,weighted,MLP T=0.8,5000,5000,0.5265,0.4092,0.6614,0.6467,0.5195,0.7582
-first_names,weighted,MLP T=1.0,5000,5000,0.5038,0.4049,0.6340,0.6501,0.5321,0.7424
-first_names,weighted,MLP T=1.2,5000,5000,0.4908,0.3925,0.6113,0.6359,0.5084,0.7391
-surnames,distinct,real vs real (same pool),6675,6676,0.5004,0.4921,0.5091,0.4987,0.4889,0.5087
-surnames,distinct,train vs test names,13351,13351,0.5014,0.4912,0.5110,0.4978,0.4863,0.5091
-surnames,distinct,bigram,13351,13351,0.8304,0.8226,0.8375,0.9126,0.9077,0.9170
-surnames,distinct,MLP T=0.8,13351,13351,0.6241,0.6120,0.6350,0.6628,0.6508,0.6759
-surnames,distinct,MLP T=1.0,13351,13351,0.5876,0.5763,0.5983,0.6165,0.6043,0.6280
-surnames,distinct,MLP T=1.2,13351,13351,0.5896,0.5799,0.6002,0.6340,0.6232,0.6450
-surnames,weighted,real vs real (same pool),5000,5000,0.4997,0.4907,0.5086,0.4943,0.4834,0.5051
-surnames,weighted,train vs test names,5000,5000,0.5262,0.4777,0.5781,0.5330,0.4828,0.5819
-surnames,weighted,bigram,5000,5000,0.7973,0.7656,0.8262,0.8751,0.8521,0.8940
-surnames,weighted,MLP T=0.8,5000,5000,0.5812,0.5342,0.6306,0.6328,0.5832,0.6820
-surnames,weighted,MLP T=1.0,5000,5000,0.5862,0.5419,0.6290,0.6103,0.5561,0.6673
-surnames,weighted,MLP T=1.2,5000,5000,0.6159,0.5725,0.6625,0.6717,0.6189,0.7244
-villages,distinct,real vs real (same pool),3352,3353,0.5075,0.4960,0.5200,0.5031,0.4897,0.5176
-villages,distinct,train vs test names,6705,6705,0.5034,0.4945,0.5121,0.5050,0.4953,0.5147
-villages,distinct,bigram,6705,6705,0.8823,0.8767,0.8879,0.9529,0.9496,0.9563
-villages,distinct,MLP T=0.8,6705,6705,0.5974,0.5891,0.6061,0.6317,0.6219,0.6415
-villages,distinct,MLP T=1.0,6705,6705,0.5383,0.5292,0.5471,0.5561,0.5461,0.5655
-villages,distinct,MLP T=1.2,6705,6705,0.5974,0.5883,0.6068,0.6378,0.6276,0.6484
+first_names,distinct,real vs real (same pool),4727,4728,0.4965,0.4856,0.5068,0.4988,0.4858,0.5111
+first_names,distinct,train vs test names,9455,9454,0.4818,0.4494,0.5161,0.4868,0.4486,0.5292
+first_names,distinct,bigram,9455,9455,0.6907,0.6560,0.7297,0.7863,0.7492,0.8232
+first_names,distinct,MLP T=0.8,9455,9455,0.6392,0.6003,0.6782,0.6997,0.6564,0.7391
+first_names,distinct,MLP T=1.0,9455,9455,0.6205,0.5834,0.6596,0.6648,0.6190,0.7103
+first_names,distinct,MLP T=1.2,9455,9455,0.6032,0.5678,0.6380,0.6678,0.6272,0.7075
+first_names,weighted,real vs real (same pool),5000,5000,0.4982,0.4903,0.5055,0.5017,0.4914,0.5091
+first_names,weighted,train vs test names,5000,5000,0.5131,0.4033,0.6383,0.5901,0.4602,0.6969
+first_names,weighted,bigram,5000,5000,0.5859,0.4732,0.7043,0.7390,0.6297,0.8317
+first_names,weighted,MLP T=0.8,5000,5000,0.5562,0.4417,0.6893,0.6532,0.5124,0.7706
+first_names,weighted,MLP T=1.0,5000,5000,0.6044,0.4906,0.7171,0.6751,0.5167,0.7918
+first_names,weighted,MLP T=1.2,5000,5000,0.5681,0.4553,0.6901,0.5958,0.4954,0.6961
+surnames,distinct,real vs real (same pool),6671,6672,0.4984,0.4903,0.5068,0.5008,0.4913,0.5098
+surnames,distinct,train vs test names,13343,13343,0.5018,0.4912,0.5121,0.5091,0.4974,0.5210
+surnames,distinct,bigram,13343,13343,0.8246,0.8167,0.8324,0.9103,0.9052,0.9150
+surnames,distinct,MLP T=0.8,13343,13343,0.6339,0.6219,0.6449,0.6784,0.6659,0.6908
+surnames,distinct,MLP T=1.0,13343,13343,0.5860,0.5752,0.5965,0.6170,0.6051,0.6291
+surnames,distinct,MLP T=1.2,13343,13343,0.5879,0.5778,0.5978,0.6316,0.6207,0.6419
+surnames,weighted,real vs real (same pool),5000,5000,0.4900,0.4809,0.4989,0.4873,0.4757,0.4980
+surnames,weighted,train vs test names,5000,5000,0.5497,0.5002,0.6013,0.5551,0.5026,0.6024
+surnames,weighted,bigram,5000,5000,0.8008,0.7698,0.8320,0.8819,0.8612,0.9017
+surnames,weighted,MLP T=0.8,5000,5000,0.5830,0.5346,0.6328,0.6315,0.5859,0.6759
+surnames,weighted,MLP T=1.0,5000,5000,0.6174,0.5762,0.6596,0.6326,0.5807,0.6779
+surnames,weighted,MLP T=1.2,5000,5000,0.6352,0.5968,0.6791,0.6789,0.6287,0.7283
+villages,distinct,real vs real (same pool),3352,3353,0.5101,0.4990,0.5222,0.5060,0.4930,0.5195
+villages,distinct,train vs test names,6705,6705,0.5079,0.4985,0.5169,0.5110,0.5003,0.5209
+villages,distinct,bigram,6705,6705,0.8842,0.8781,0.8901,0.9534,0.9499,0.9568
+villages,distinct,MLP T=0.8,6705,6705,0.6029,0.5937,0.6118,0.6320,0.6210,0.6422
+villages,distinct,MLP T=1.0,6705,6705,0.5274,0.5181,0.5362,0.5430,0.5334,0.5536
+villages,distinct,MLP T=1.2,6705,6705,0.5881,0.5786,0.5969,0.6301,0.6201,0.6400

@@ -143,265 +143,273 @@ Thüringen,Sachsen,55.0000,val,villages
 Thüringen,Sachsen-Anhalt,11.0000,val,villages
 Thüringen,Schleswig-Holstein,4.0000,val,villages
 Thüringen,Thüringen,7.0000,val,villages
-Baden-Württemberg,Baden-Württemberg,507.0000,val,surnames
-Baden-Württemberg,Bayern,1720.0000,val,surnames
-Baden-Württemberg,Niedersachsen,1.0000,val,surnames
-Baden-Württemberg,Nordrhein-Westfalen,2403.0000,val,surnames
-Baden-Württemberg,Sachsen,4.0000,val,surnames
-Bayern,Baden-Württemberg,353.0000,val,surnames
-Bayern,Bayern,1886.0000,val,surnames
-Bayern,Nordrhein-Westfalen,2310.0000,val,surnames
-Bayern,Sachsen,1.0000,val,surnames
-Berlin,Baden-Württemberg,132.0000,val,surnames
-Berlin,Bayern,505.0000,val,surnames
-Berlin,Niedersachsen,2.0000,val,surnames
-Berlin,Nordrhein-Westfalen,1800.0000,val,surnames
-Berlin,Sachsen,4.0000,val,surnames
-Brandenburg,Baden-Württemberg,44.0000,val,surnames
-Brandenburg,Bayern,214.0000,val,surnames
-Brandenburg,Nordrhein-Westfalen,642.0000,val,surnames
-Bremen,Baden-Württemberg,26.0000,val,surnames
-Bremen,Bayern,50.0000,val,surnames
-Bremen,Niedersachsen,1.0000,val,surnames
-Bremen,Nordrhein-Westfalen,239.0000,val,surnames
-Hamburg,Baden-Württemberg,39.0000,val,surnames
-Hamburg,Bayern,192.0000,val,surnames
-Hamburg,Nordrhein-Westfalen,777.0000,val,surnames
-Hessen,Baden-Württemberg,252.0000,val,surnames
-Hessen,Bayern,739.0000,val,surnames
-Hessen,Nordrhein-Westfalen,1633.0000,val,surnames
-Mecklenburg-Vorpommern,Baden-Württemberg,36.0000,val,surnames
-Mecklenburg-Vorpommern,Bayern,141.0000,val,surnames
-Mecklenburg-Vorpommern,Niedersachsen,1.0000,val,surnames
-Mecklenburg-Vorpommern,Nordrhein-Westfalen,577.0000,val,surnames
-Niedersachsen,Baden-Württemberg,104.0000,val,surnames
-Niedersachsen,Bayern,413.0000,val,surnames
-Niedersachsen,Niedersachsen,5.0000,val,surnames
-Niedersachsen,Nordrhein-Westfalen,1952.0000,val,surnames
-Niedersachsen,Sachsen,6.0000,val,surnames
-Nordrhein-Westfalen,Baden-Württemberg,341.0000,val,surnames
-Nordrhein-Westfalen,Bayern,1005.0000,val,surnames
-Nordrhein-Westfalen,Niedersachsen,5.0000,val,surnames
-Nordrhein-Westfalen,Nordrhein-Westfalen,3883.0000,val,surnames
-Nordrhein-Westfalen,Sachsen,4.0000,val,surnames
-Rheinland-Pfalz,Baden-Württemberg,162.0000,val,surnames
-Rheinland-Pfalz,Bayern,469.0000,val,surnames
-Rheinland-Pfalz,Nordrhein-Westfalen,1027.0000,val,surnames
-Rheinland-Pfalz,Sachsen,2.0000,val,surnames
-Saarland,Baden-Württemberg,24.0000,val,surnames
-Saarland,Bayern,75.0000,val,surnames
-Saarland,Nordrhein-Westfalen,174.0000,val,surnames
-Sachsen,Baden-Württemberg,198.0000,val,surnames
-Sachsen,Bayern,805.0000,val,surnames
+Baden-Württemberg,Baden-Württemberg,581.0000,val,surnames
+Baden-Württemberg,Bayern,1670.0000,val,surnames
+Baden-Württemberg,Niedersachsen,3.0000,val,surnames
+Baden-Württemberg,Nordrhein-Westfalen,2377.0000,val,surnames
+Baden-Württemberg,Sachsen,2.0000,val,surnames
+Baden-Württemberg,Schleswig-Holstein,1.0000,val,surnames
+Bayern,Baden-Württemberg,518.0000,val,surnames
+Bayern,Bayern,1765.0000,val,surnames
+Bayern,Niedersachsen,3.0000,val,surnames
+Bayern,Nordrhein-Westfalen,2259.0000,val,surnames
+Bayern,Sachsen,2.0000,val,surnames
+Bayern,Schleswig-Holstein,1.0000,val,surnames
+Berlin,Baden-Württemberg,126.0000,val,surnames
+Berlin,Bayern,531.0000,val,surnames
+Berlin,Niedersachsen,6.0000,val,surnames
+Berlin,Nordrhein-Westfalen,1775.0000,val,surnames
+Berlin,Sachsen,1.0000,val,surnames
+Brandenburg,Baden-Württemberg,59.0000,val,surnames
+Brandenburg,Bayern,210.0000,val,surnames
+Brandenburg,Niedersachsen,1.0000,val,surnames
+Brandenburg,Nordrhein-Westfalen,629.0000,val,surnames
+Bremen,Baden-Württemberg,19.0000,val,surnames
+Bremen,Bayern,51.0000,val,surnames
+Bremen,Niedersachsen,4.0000,val,surnames
+Bremen,Nordrhein-Westfalen,242.0000,val,surnames
+Hamburg,Baden-Württemberg,69.0000,val,surnames
+Hamburg,Bayern,199.0000,val,surnames
+Hamburg,Niedersachsen,1.0000,val,surnames
+Hamburg,Nordrhein-Westfalen,738.0000,val,surnames
+Hessen,Baden-Württemberg,296.0000,val,surnames
+Hessen,Bayern,703.0000,val,surnames
+Hessen,Niedersachsen,4.0000,val,surnames
+Hessen,Nordrhein-Westfalen,1620.0000,val,surnames
+Mecklenburg-Vorpommern,Baden-Württemberg,43.0000,val,surnames
+Mecklenburg-Vorpommern,Bayern,132.0000,val,surnames
+Mecklenburg-Vorpommern,Niedersachsen,2.0000,val,surnames
+Mecklenburg-Vorpommern,Nordrhein-Westfalen,578.0000,val,surnames
+Niedersachsen,Baden-Württemberg,136.0000,val,surnames
+Niedersachsen,Bayern,412.0000,val,surnames
+Niedersachsen,Niedersachsen,13.0000,val,surnames
+Niedersachsen,Nordrhein-Westfalen,1918.0000,val,surnames
+Niedersachsen,Schleswig-Holstein,1.0000,val,surnames
+Nordrhein-Westfalen,Baden-Württemberg,403.0000,val,surnames
+Nordrhein-Westfalen,Bayern,1038.0000,val,surnames
+Nordrhein-Westfalen,Niedersachsen,12.0000,val,surnames
+Nordrhein-Westfalen,Nordrhein-Westfalen,3780.0000,val,surnames
+Nordrhein-Westfalen,Sachsen,1.0000,val,surnames
+Rheinland-Pfalz,Baden-Württemberg,207.0000,val,surnames
+Rheinland-Pfalz,Bayern,407.0000,val,surnames
+Rheinland-Pfalz,Niedersachsen,1.0000,val,surnames
+Rheinland-Pfalz,Nordrhein-Westfalen,1044.0000,val,surnames
+Saarland,Baden-Württemberg,31.0000,val,surnames
+Saarland,Bayern,58.0000,val,surnames
+Saarland,Nordrhein-Westfalen,183.0000,val,surnames
+Sachsen,Baden-Württemberg,222.0000,val,surnames
+Sachsen,Bayern,862.0000,val,surnames
 Sachsen,Niedersachsen,5.0000,val,surnames
-Sachsen,Nordrhein-Westfalen,2097.0000,val,surnames
-Sachsen,Sachsen,9.0000,val,surnames
-Sachsen-Anhalt,Baden-Württemberg,74.0000,val,surnames
-Sachsen-Anhalt,Bayern,332.0000,val,surnames
-Sachsen-Anhalt,Nordrhein-Westfalen,1001.0000,val,surnames
-Sachsen-Anhalt,Sachsen,1.0000,val,surnames
-Schleswig-Holstein,Baden-Württemberg,33.0000,val,surnames
-Schleswig-Holstein,Bayern,152.0000,val,surnames
-Schleswig-Holstein,Nordrhein-Westfalen,804.0000,val,surnames
-Thüringen,Baden-Württemberg,108.0000,val,surnames
-Thüringen,Bayern,383.0000,val,surnames
-Thüringen,Niedersachsen,1.0000,val,surnames
-Thüringen,Nordrhein-Westfalen,983.0000,val,surnames
-vor 1900,vor 1900,34.0000,val,first_names
-vor 1900,1900er,8.0000,val,first_names
-vor 1900,1910er,9.0000,val,first_names
-vor 1900,1920er,12.0000,val,first_names
-vor 1900,1930er,10.0000,val,first_names
+Sachsen,Nordrhein-Westfalen,2017.0000,val,surnames
+Sachsen,Sachsen,3.0000,val,surnames
+Sachsen-Anhalt,Baden-Württemberg,91.0000,val,surnames
+Sachsen-Anhalt,Bayern,320.0000,val,surnames
+Sachsen-Anhalt,Niedersachsen,7.0000,val,surnames
+Sachsen-Anhalt,Nordrhein-Westfalen,989.0000,val,surnames
+Schleswig-Holstein,Baden-Württemberg,37.0000,val,surnames
+Schleswig-Holstein,Bayern,173.0000,val,surnames
+Schleswig-Holstein,Niedersachsen,9.0000,val,surnames
+Schleswig-Holstein,Nordrhein-Westfalen,769.0000,val,surnames
+Thüringen,Baden-Württemberg,98.0000,val,surnames
+Thüringen,Bayern,388.0000,val,surnames
+Thüringen,Niedersachsen,3.0000,val,surnames
+Thüringen,Nordrhein-Westfalen,986.0000,val,surnames
+vor 1900,vor 1900,32.0000,val,first_names
+vor 1900,1900er,7.0000,val,first_names
+vor 1900,1910er,6.0000,val,first_names
+vor 1900,1920er,14.0000,val,first_names
+vor 1900,1930er,13.0000,val,first_names
 vor 1900,1940er,9.0000,val,first_names
-vor 1900,1950er,8.0000,val,first_names
-vor 1900,1960er,9.0000,val,first_names
-vor 1900,1970er,14.0000,val,first_names
-vor 1900,1980er,7.0000,val,first_names
-vor 1900,1990er,8.0000,val,first_names
+vor 1900,1950er,6.0000,val,first_names
+vor 1900,1960er,16.0000,val,first_names
+vor 1900,1970er,8.0000,val,first_names
+vor 1900,1980er,13.0000,val,first_names
+vor 1900,1990er,13.0000,val,first_names
 vor 1900,2000er,6.0000,val,first_names
-vor 1900,2010er,11.0000,val,first_names
-vor 1900,2020er,43.0000,val,first_names
+vor 1900,2010er,7.0000,val,first_names
+vor 1900,2020er,38.0000,val,first_names
 1900er,vor 1900,18.0000,val,first_names
-1900er,1900er,5.0000,val,first_names
-1900er,1910er,7.0000,val,first_names
-1900er,1920er,8.0000,val,first_names
-1900er,1930er,7.0000,val,first_names
-1900er,1940er,5.0000,val,first_names
-1900er,1950er,7.0000,val,first_names
-1900er,1960er,4.0000,val,first_names
-1900er,1970er,5.0000,val,first_names
-1900er,1980er,3.0000,val,first_names
-1900er,1990er,3.0000,val,first_names
+1900er,1900er,3.0000,val,first_names
+1900er,1910er,5.0000,val,first_names
+1900er,1920er,13.0000,val,first_names
+1900er,1930er,6.0000,val,first_names
+1900er,1940er,6.0000,val,first_names
+1900er,1950er,4.0000,val,first_names
+1900er,1960er,9.0000,val,first_names
+1900er,1970er,3.0000,val,first_names
+1900er,1980er,4.0000,val,first_names
+1900er,1990er,5.0000,val,first_names
 1900er,2000er,4.0000,val,first_names
-1900er,2010er,4.0000,val,first_names
-1900er,2020er,22.0000,val,first_names
+1900er,2010er,5.0000,val,first_names
+1900er,2020er,17.0000,val,first_names
 1910er,vor 1900,19.0000,val,first_names
-1910er,1900er,7.0000,val,first_names
-1910er,1910er,7.0000,val,first_names
-1910er,1920er,9.0000,val,first_names
-1910er,1930er,11.0000,val,first_names
-1910er,1940er,5.0000,val,first_names
-1910er,1950er,6.0000,val,first_names
-1910er,1960er,5.0000,val,first_names
-1910er,1970er,3.0000,val,first_names
-1910er,1980er,4.0000,val,first_names
-1910er,1990er,1.0000,val,first_names
-1910er,2000er,3.0000,val,first_names
-1910er,2010er,4.0000,val,first_names
-1910er,2020er,22.0000,val,first_names
-1920er,vor 1900,20.0000,val,first_names
-1920er,1900er,5.0000,val,first_names
-1920er,1910er,7.0000,val,first_names
-1920er,1920er,8.0000,val,first_names
-1920er,1930er,14.0000,val,first_names
-1920er,1940er,5.0000,val,first_names
-1920er,1950er,8.0000,val,first_names
+1910er,1900er,4.0000,val,first_names
+1910er,1910er,6.0000,val,first_names
+1910er,1920er,15.0000,val,first_names
+1910er,1930er,8.0000,val,first_names
+1910er,1940er,7.0000,val,first_names
+1910er,1950er,7.0000,val,first_names
+1910er,1960er,7.0000,val,first_names
+1910er,1970er,1.0000,val,first_names
+1910er,1980er,5.0000,val,first_names
+1910er,1990er,3.0000,val,first_names
+1910er,2000er,4.0000,val,first_names
+1910er,2010er,5.0000,val,first_names
+1910er,2020er,15.0000,val,first_names
+1920er,vor 1900,17.0000,val,first_names
+1920er,1900er,6.0000,val,first_names
+1920er,1910er,6.0000,val,first_names
+1920er,1920er,14.0000,val,first_names
+1920er,1930er,7.0000,val,first_names
+1920er,1940er,13.0000,val,first_names
+1920er,1950er,4.0000,val,first_names
 1920er,1960er,6.0000,val,first_names
 1920er,1970er,4.0000,val,first_names
 1920er,1980er,4.0000,val,first_names
-1920er,1990er,1.0000,val,first_names
+1920er,1990er,6.0000,val,first_names
 1920er,2000er,4.0000,val,first_names
-1920er,2020er,32.0000,val,first_names
-1930er,vor 1900,10.0000,val,first_names
-1930er,1900er,6.0000,val,first_names
-1930er,1910er,10.0000,val,first_names
-1930er,1920er,10.0000,val,first_names
-1930er,1930er,12.0000,val,first_names
-1930er,1940er,6.0000,val,first_names
-1930er,1950er,9.0000,val,first_names
-1930er,1960er,6.0000,val,first_names
+1920er,2010er,2.0000,val,first_names
+1920er,2020er,25.0000,val,first_names
+1930er,vor 1900,11.0000,val,first_names
+1930er,1900er,7.0000,val,first_names
+1930er,1910er,6.0000,val,first_names
+1930er,1920er,14.0000,val,first_names
+1930er,1930er,8.0000,val,first_names
+1930er,1940er,12.0000,val,first_names
+1930er,1950er,8.0000,val,first_names
+1930er,1960er,8.0000,val,first_names
 1930er,1970er,5.0000,val,first_names
-1930er,1980er,2.0000,val,first_names
-1930er,1990er,2.0000,val,first_names
-1930er,2000er,7.0000,val,first_names
-1930er,2010er,1.0000,val,first_names
-1930er,2020er,22.0000,val,first_names
-1940er,vor 1900,15.0000,val,first_names
-1940er,1900er,7.0000,val,first_names
-1940er,1910er,4.0000,val,first_names
-1940er,1920er,9.0000,val,first_names
-1940er,1930er,13.0000,val,first_names
+1930er,1980er,3.0000,val,first_names
+1930er,1990er,4.0000,val,first_names
+1930er,2000er,3.0000,val,first_names
+1930er,2010er,3.0000,val,first_names
+1930er,2020er,16.0000,val,first_names
+1940er,vor 1900,16.0000,val,first_names
+1940er,1900er,8.0000,val,first_names
+1940er,1910er,6.0000,val,first_names
+1940er,1920er,11.0000,val,first_names
+1940er,1930er,7.0000,val,first_names
 1940er,1940er,11.0000,val,first_names
-1940er,1950er,5.0000,val,first_names
-1940er,1960er,11.0000,val,first_names
-1940er,1970er,6.0000,val,first_names
-1940er,1980er,1.0000,val,first_names
-1940er,1990er,4.0000,val,first_names
-1940er,2000er,5.0000,val,first_names
+1940er,1950er,7.0000,val,first_names
+1940er,1960er,8.0000,val,first_names
+1940er,1970er,3.0000,val,first_names
+1940er,1980er,7.0000,val,first_names
+1940er,1990er,8.0000,val,first_names
+1940er,2000er,4.0000,val,first_names
 1940er,2010er,4.0000,val,first_names
-1940er,2020er,27.0000,val,first_names
-1950er,vor 1900,22.0000,val,first_names
+1940er,2020er,22.0000,val,first_names
+1950er,vor 1900,19.0000,val,first_names
 1950er,1900er,4.0000,val,first_names
-1950er,1910er,7.0000,val,first_names
-1950er,1920er,11.0000,val,first_names
-1950er,1930er,13.0000,val,first_names
-1950er,1940er,11.0000,val,first_names
-1950er,1950er,7.0000,val,first_names
-1950er,1960er,10.0000,val,first_names
-1950er,1970er,10.0000,val,first_names
-1950er,1980er,6.0000,val,first_names
-1950er,1990er,9.0000,val,first_names
-1950er,2000er,3.0000,val,first_names
-1950er,2010er,4.0000,val,first_names
-1950er,2020er,29.0000,val,first_names
-1960er,vor 1900,17.0000,val,first_names
+1950er,1910er,8.0000,val,first_names
+1950er,1920er,14.0000,val,first_names
+1950er,1930er,9.0000,val,first_names
+1950er,1940er,14.0000,val,first_names
+1950er,1950er,8.0000,val,first_names
+1950er,1960er,13.0000,val,first_names
+1950er,1970er,2.0000,val,first_names
+1950er,1980er,14.0000,val,first_names
+1950er,1990er,8.0000,val,first_names
+1950er,2000er,6.0000,val,first_names
+1950er,2010er,7.0000,val,first_names
+1950er,2020er,20.0000,val,first_names
+1960er,vor 1900,16.0000,val,first_names
 1960er,1900er,5.0000,val,first_names
-1960er,1910er,6.0000,val,first_names
-1960er,1920er,8.0000,val,first_names
-1960er,1930er,12.0000,val,first_names
-1960er,1940er,11.0000,val,first_names
-1960er,1950er,4.0000,val,first_names
+1960er,1910er,4.0000,val,first_names
+1960er,1920er,12.0000,val,first_names
+1960er,1930er,7.0000,val,first_names
+1960er,1940er,15.0000,val,first_names
+1960er,1950er,5.0000,val,first_names
 1960er,1960er,12.0000,val,first_names
-1960er,1970er,15.0000,val,first_names
-1960er,1980er,11.0000,val,first_names
-1960er,1990er,7.0000,val,first_names
-1960er,2000er,5.0000,val,first_names
-1960er,2010er,5.0000,val,first_names
-1960er,2020er,35.0000,val,first_names
-1970er,vor 1900,17.0000,val,first_names
-1970er,1900er,7.0000,val,first_names
-1970er,1910er,4.0000,val,first_names
-1970er,1920er,4.0000,val,first_names
-1970er,1930er,9.0000,val,first_names
-1970er,1940er,11.0000,val,first_names
-1970er,1950er,8.0000,val,first_names
-1970er,1960er,13.0000,val,first_names
-1970er,1970er,22.0000,val,first_names
-1970er,1980er,15.0000,val,first_names
-1970er,1990er,15.0000,val,first_names
-1970er,2000er,8.0000,val,first_names
-1970er,2010er,6.0000,val,first_names
-1970er,2020er,60.0000,val,first_names
-1980er,vor 1900,25.0000,val,first_names
-1980er,1900er,5.0000,val,first_names
-1980er,1910er,3.0000,val,first_names
+1960er,1970er,10.0000,val,first_names
+1960er,1980er,17.0000,val,first_names
+1960er,1990er,11.0000,val,first_names
+1960er,2000er,4.0000,val,first_names
+1960er,2010er,7.0000,val,first_names
+1960er,2020er,27.0000,val,first_names
+1970er,vor 1900,15.0000,val,first_names
+1970er,1900er,4.0000,val,first_names
+1970er,1910er,6.0000,val,first_names
+1970er,1920er,11.0000,val,first_names
+1970er,1930er,8.0000,val,first_names
+1970er,1940er,12.0000,val,first_names
+1970er,1950er,6.0000,val,first_names
+1970er,1960er,17.0000,val,first_names
+1970er,1970er,16.0000,val,first_names
+1970er,1980er,26.0000,val,first_names
+1970er,1990er,17.0000,val,first_names
+1970er,2000er,6.0000,val,first_names
+1970er,2010er,9.0000,val,first_names
+1970er,2020er,46.0000,val,first_names
+1980er,vor 1900,20.0000,val,first_names
+1980er,1900er,4.0000,val,first_names
+1980er,1910er,6.0000,val,first_names
 1980er,1920er,4.0000,val,first_names
-1980er,1930er,10.0000,val,first_names
-1980er,1940er,9.0000,val,first_names
-1980er,1950er,7.0000,val,first_names
-1980er,1960er,14.0000,val,first_names
-1980er,1970er,18.0000,val,first_names
-1980er,1980er,16.0000,val,first_names
-1980er,1990er,17.0000,val,first_names
-1980er,2000er,11.0000,val,first_names
-1980er,2010er,8.0000,val,first_names
-1980er,2020er,71.0000,val,first_names
-1990er,vor 1900,14.0000,val,first_names
+1980er,1930er,8.0000,val,first_names
+1980er,1940er,11.0000,val,first_names
+1980er,1950er,4.0000,val,first_names
+1980er,1960er,15.0000,val,first_names
+1980er,1970er,16.0000,val,first_names
+1980er,1980er,25.0000,val,first_names
+1980er,1990er,21.0000,val,first_names
+1980er,2000er,10.0000,val,first_names
+1980er,2010er,11.0000,val,first_names
+1980er,2020er,63.0000,val,first_names
+1990er,vor 1900,16.0000,val,first_names
 1990er,1900er,4.0000,val,first_names
-1990er,1910er,5.0000,val,first_names
-1990er,1920er,1.0000,val,first_names
+1990er,1910er,2.0000,val,first_names
+1990er,1920er,5.0000,val,first_names
 1990er,1930er,4.0000,val,first_names
-1990er,1940er,8.0000,val,first_names
-1990er,1950er,5.0000,val,first_names
-1990er,1960er,6.0000,val,first_names
-1990er,1970er,19.0000,val,first_names
-1990er,1980er,13.0000,val,first_names
-1990er,1990er,19.0000,val,first_names
-1990er,2000er,7.0000,val,first_names
-1990er,2010er,7.0000,val,first_names
-1990er,2020er,77.0000,val,first_names
-2000er,vor 1900,13.0000,val,first_names
-2000er,1900er,4.0000,val,first_names
-2000er,1910er,2.0000,val,first_names
-2000er,1920er,4.0000,val,first_names
-2000er,1930er,6.0000,val,first_names
-2000er,1940er,6.0000,val,first_names
-2000er,1950er,2.0000,val,first_names
-2000er,1960er,3.0000,val,first_names
-2000er,1970er,10.0000,val,first_names
-2000er,1980er,5.0000,val,first_names
+1990er,1940er,9.0000,val,first_names
+1990er,1950er,2.0000,val,first_names
+1990er,1960er,12.0000,val,first_names
+1990er,1970er,16.0000,val,first_names
+1990er,1980er,24.0000,val,first_names
+1990er,1990er,22.0000,val,first_names
+1990er,2000er,5.0000,val,first_names
+1990er,2010er,6.0000,val,first_names
+1990er,2020er,62.0000,val,first_names
+2000er,vor 1900,14.0000,val,first_names
+2000er,1900er,1.0000,val,first_names
+2000er,1910er,4.0000,val,first_names
+2000er,1920er,5.0000,val,first_names
+2000er,1930er,4.0000,val,first_names
+2000er,1940er,4.0000,val,first_names
+2000er,1950er,1.0000,val,first_names
+2000er,1960er,8.0000,val,first_names
+2000er,1970er,9.0000,val,first_names
+2000er,1980er,13.0000,val,first_names
 2000er,1990er,14.0000,val,first_names
-2000er,2000er,6.0000,val,first_names
-2000er,2010er,5.0000,val,first_names
-2000er,2020er,40.0000,val,first_names
-2010er,vor 1900,90.0000,val,first_names
-2010er,1900er,30.0000,val,first_names
+2000er,2000er,5.0000,val,first_names
+2000er,2010er,3.0000,val,first_names
+2000er,2020er,35.0000,val,first_names
+2010er,vor 1900,73.0000,val,first_names
+2010er,1900er,34.0000,val,first_names
 2010er,1910er,30.0000,val,first_names
-2010er,1920er,26.0000,val,first_names
-2010er,1930er,27.0000,val,first_names
-2010er,1940er,46.0000,val,first_names
-2010er,1950er,19.0000,val,first_names
-2010er,1960er,51.0000,val,first_names
-2010er,1970er,50.0000,val,first_names
-2010er,1980er,68.0000,val,first_names
-2010er,1990er,99.0000,val,first_names
-2010er,2000er,29.0000,val,first_names
-2010er,2010er,62.0000,val,first_names
-2010er,2020er,612.0000,val,first_names
-2020er,vor 1900,69.0000,val,first_names
-2020er,1900er,26.0000,val,first_names
-2020er,1910er,25.0000,val,first_names
-2020er,1920er,20.0000,val,first_names
-2020er,1930er,21.0000,val,first_names
-2020er,1940er,31.0000,val,first_names
-2020er,1950er,12.0000,val,first_names
-2020er,1960er,40.0000,val,first_names
-2020er,1970er,43.0000,val,first_names
-2020er,1980er,61.0000,val,first_names
-2020er,1990er,80.0000,val,first_names
-2020er,2000er,25.0000,val,first_names
-2020er,2010er,49.0000,val,first_names
-2020er,2020er,534.0000,val,first_names
+2010er,1920er,33.0000,val,first_names
+2010er,1930er,26.0000,val,first_names
+2010er,1940er,45.0000,val,first_names
+2010er,1950er,11.0000,val,first_names
+2010er,1960er,63.0000,val,first_names
+2010er,1970er,56.0000,val,first_names
+2010er,1980er,77.0000,val,first_names
+2010er,1990er,106.0000,val,first_names
+2010er,2000er,33.0000,val,first_names
+2010er,2010er,47.0000,val,first_names
+2010er,2020er,605.0000,val,first_names
+2020er,vor 1900,52.0000,val,first_names
+2020er,1900er,27.0000,val,first_names
+2020er,1910er,21.0000,val,first_names
+2020er,1920er,24.0000,val,first_names
+2020er,1930er,22.0000,val,first_names
+2020er,1940er,34.0000,val,first_names
+2020er,1950er,7.0000,val,first_names
+2020er,1960er,51.0000,val,first_names
+2020er,1970er,47.0000,val,first_names
+2020er,1980er,66.0000,val,first_names
+2020er,1990er,85.0000,val,first_names
+2020er,2000er,28.0000,val,first_names
+2020er,2010er,42.0000,val,first_names
+2020er,2020er,530.0000,val,first_names
 Baden-Württemberg,Baden-Württemberg,155.0000,test,villages
 Baden-Württemberg,Bayern,291.0000,test,villages
 Baden-Württemberg,Brandenburg,2.0000,test,villages
@@ -542,265 +550,273 @@ Thüringen,Sachsen,43.0000,test,villages
 Thüringen,Sachsen-Anhalt,4.0000,test,villages
 Thüringen,Schleswig-Holstein,3.0000,test,villages
 Thüringen,Thüringen,6.0000,test,villages
-Baden-Württemberg,Baden-Württemberg,378.0000,test,surnames
-Baden-Württemberg,Bayern,1330.0000,test,surnames
+Baden-Württemberg,Baden-Württemberg,401.0000,test,surnames
+Baden-Württemberg,Bayern,1199.0000,test,surnames
 Baden-Württemberg,Niedersachsen,3.0000,test,surnames
-Baden-Württemberg,Nordrhein-Westfalen,2766.0000,test,surnames
-Baden-Württemberg,Sachsen,4.0000,test,surnames
-Bayern,Baden-Württemberg,287.0000,test,surnames
-Bayern,Bayern,1555.0000,test,surnames
-Bayern,Niedersachsen,2.0000,test,surnames
-Bayern,Nordrhein-Westfalen,2501.0000,test,surnames
-Bayern,Sachsen,2.0000,test,surnames
-Berlin,Baden-Württemberg,100.0000,test,surnames
-Berlin,Bayern,608.0000,test,surnames
-Berlin,Niedersachsen,2.0000,test,surnames
-Berlin,Nordrhein-Westfalen,1926.0000,test,surnames
-Berlin,Sachsen,2.0000,test,surnames
-Brandenburg,Baden-Württemberg,27.0000,test,surnames
-Brandenburg,Bayern,192.0000,test,surnames
-Brandenburg,Nordrhein-Westfalen,682.0000,test,surnames
-Brandenburg,Sachsen,2.0000,test,surnames
+Baden-Württemberg,Nordrhein-Westfalen,2863.0000,test,surnames
+Baden-Württemberg,Sachsen,14.0000,test,surnames
+Bayern,Baden-Württemberg,295.0000,test,surnames
+Bayern,Bayern,1406.0000,test,surnames
+Bayern,Niedersachsen,4.0000,test,surnames
+Bayern,Nordrhein-Westfalen,2637.0000,test,surnames
+Bayern,Sachsen,4.0000,test,surnames
+Berlin,Baden-Württemberg,152.0000,test,surnames
+Berlin,Bayern,488.0000,test,surnames
+Berlin,Niedersachsen,3.0000,test,surnames
+Berlin,Nordrhein-Westfalen,1982.0000,test,surnames
+Berlin,Sachsen,12.0000,test,surnames
+Brandenburg,Baden-Württemberg,38.0000,test,surnames
+Brandenburg,Bayern,144.0000,test,surnames
+Brandenburg,Niedersachsen,1.0000,test,surnames
+Brandenburg,Nordrhein-Westfalen,719.0000,test,surnames
+Brandenburg,Sachsen,1.0000,test,surnames
 Bremen,Baden-Württemberg,14.0000,test,surnames
-Bremen,Bayern,47.0000,test,surnames
-Bremen,Nordrhein-Westfalen,273.0000,test,surnames
-Hamburg,Baden-Württemberg,34.0000,test,surnames
-Hamburg,Bayern,231.0000,test,surnames
-Hamburg,Nordrhein-Westfalen,881.0000,test,surnames
-Hessen,Baden-Württemberg,171.0000,test,surnames
-Hessen,Bayern,627.0000,test,surnames
+Bremen,Bayern,38.0000,test,surnames
+Bremen,Nordrhein-Westfalen,282.0000,test,surnames
+Hamburg,Baden-Württemberg,59.0000,test,surnames
+Hamburg,Bayern,185.0000,test,surnames
+Hamburg,Niedersachsen,4.0000,test,surnames
+Hamburg,Nordrhein-Westfalen,895.0000,test,surnames
+Hamburg,Sachsen,3.0000,test,surnames
+Hessen,Baden-Württemberg,144.0000,test,surnames
+Hessen,Bayern,614.0000,test,surnames
 Hessen,Niedersachsen,2.0000,test,surnames
-Hessen,Nordrhein-Westfalen,1865.0000,test,surnames
-Hessen,Sachsen,1.0000,test,surnames
-Mecklenburg-Vorpommern,Baden-Württemberg,29.0000,test,surnames
-Mecklenburg-Vorpommern,Bayern,158.0000,test,surnames
+Hessen,Nordrhein-Westfalen,1858.0000,test,surnames
+Hessen,Sachsen,46.0000,test,surnames
+Mecklenburg-Vorpommern,Baden-Württemberg,46.0000,test,surnames
+Mecklenburg-Vorpommern,Bayern,131.0000,test,surnames
 Mecklenburg-Vorpommern,Niedersachsen,1.0000,test,surnames
-Mecklenburg-Vorpommern,Nordrhein-Westfalen,685.0000,test,surnames
-Niedersachsen,Baden-Württemberg,92.0000,test,surnames
-Niedersachsen,Bayern,422.0000,test,surnames
-Niedersachsen,Niedersachsen,2.0000,test,surnames
-Niedersachsen,Nordrhein-Westfalen,2329.0000,test,surnames
-Niedersachsen,Sachsen,1.0000,test,surnames
-Nordrhein-Westfalen,Baden-Württemberg,258.0000,test,surnames
-Nordrhein-Westfalen,Bayern,1019.0000,test,surnames
-Nordrhein-Westfalen,Niedersachsen,1.0000,test,surnames
-Nordrhein-Westfalen,Nordrhein-Westfalen,4545.0000,test,surnames
-Nordrhein-Westfalen,Sachsen,2.0000,test,surnames
-Rheinland-Pfalz,Baden-Württemberg,82.0000,test,surnames
-Rheinland-Pfalz,Bayern,332.0000,test,surnames
-Rheinland-Pfalz,Nordrhein-Westfalen,1305.0000,test,surnames
-Saarland,Baden-Württemberg,18.0000,test,surnames
-Saarland,Bayern,90.0000,test,surnames
-Saarland,Nordrhein-Westfalen,213.0000,test,surnames
-Sachsen,Baden-Württemberg,178.0000,test,surnames
-Sachsen,Bayern,935.0000,test,surnames
-Sachsen,Niedersachsen,1.0000,test,surnames
-Sachsen,Nordrhein-Westfalen,2178.0000,test,surnames
-Sachsen,Sachsen,8.0000,test,surnames
-Sachsen-Anhalt,Baden-Württemberg,66.0000,test,surnames
-Sachsen-Anhalt,Bayern,338.0000,test,surnames
-Sachsen-Anhalt,Nordrhein-Westfalen,1191.0000,test,surnames
-Sachsen-Anhalt,Sachsen,1.0000,test,surnames
-Schleswig-Holstein,Baden-Württemberg,16.0000,test,surnames
-Schleswig-Holstein,Bayern,138.0000,test,surnames
-Schleswig-Holstein,Nordrhein-Westfalen,794.0000,test,surnames
-Thüringen,Baden-Württemberg,62.0000,test,surnames
-Thüringen,Bayern,390.0000,test,surnames
-Thüringen,Niedersachsen,1.0000,test,surnames
-Thüringen,Nordrhein-Westfalen,1153.0000,test,surnames
-Thüringen,Sachsen,4.0000,test,surnames
-vor 1900,vor 1900,32.0000,test,first_names
-vor 1900,1900er,17.0000,test,first_names
-vor 1900,1910er,7.0000,test,first_names
-vor 1900,1920er,9.0000,test,first_names
-vor 1900,1930er,11.0000,test,first_names
-vor 1900,1940er,7.0000,test,first_names
-vor 1900,1950er,7.0000,test,first_names
-vor 1900,1960er,8.0000,test,first_names
-vor 1900,1970er,6.0000,test,first_names
-vor 1900,1980er,9.0000,test,first_names
-vor 1900,1990er,10.0000,test,first_names
-vor 1900,2000er,9.0000,test,first_names
-vor 1900,2010er,11.0000,test,first_names
-vor 1900,2020er,38.0000,test,first_names
-1900er,vor 1900,15.0000,test,first_names
-1900er,1900er,11.0000,test,first_names
-1900er,1910er,4.0000,test,first_names
-1900er,1920er,5.0000,test,first_names
-1900er,1930er,8.0000,test,first_names
-1900er,1940er,3.0000,test,first_names
-1900er,1950er,2.0000,test,first_names
+Mecklenburg-Vorpommern,Nordrhein-Westfalen,695.0000,test,surnames
+Niedersachsen,Baden-Württemberg,112.0000,test,surnames
+Niedersachsen,Bayern,370.0000,test,surnames
+Niedersachsen,Niedersachsen,14.0000,test,surnames
+Niedersachsen,Nordrhein-Westfalen,2343.0000,test,surnames
+Niedersachsen,Sachsen,4.0000,test,surnames
+Nordrhein-Westfalen,Baden-Württemberg,217.0000,test,surnames
+Nordrhein-Westfalen,Bayern,933.0000,test,surnames
+Nordrhein-Westfalen,Niedersachsen,17.0000,test,surnames
+Nordrhein-Westfalen,Nordrhein-Westfalen,4643.0000,test,surnames
+Nordrhein-Westfalen,Sachsen,12.0000,test,surnames
+Rheinland-Pfalz,Baden-Württemberg,114.0000,test,surnames
+Rheinland-Pfalz,Bayern,325.0000,test,surnames
+Rheinland-Pfalz,Niedersachsen,1.0000,test,surnames
+Rheinland-Pfalz,Nordrhein-Westfalen,1276.0000,test,surnames
+Rheinland-Pfalz,Sachsen,2.0000,test,surnames
+Saarland,Baden-Württemberg,19.0000,test,surnames
+Saarland,Bayern,87.0000,test,surnames
+Saarland,Nordrhein-Westfalen,215.0000,test,surnames
+Sachsen,Baden-Württemberg,182.0000,test,surnames
+Sachsen,Bayern,542.0000,test,surnames
+Sachsen,Niedersachsen,2.0000,test,surnames
+Sachsen,Nordrhein-Westfalen,2563.0000,test,surnames
+Sachsen,Sachsen,6.0000,test,surnames
+Sachsen-Anhalt,Baden-Württemberg,76.0000,test,surnames
+Sachsen-Anhalt,Bayern,249.0000,test,surnames
+Sachsen-Anhalt,Niedersachsen,1.0000,test,surnames
+Sachsen-Anhalt,Nordrhein-Westfalen,1268.0000,test,surnames
+Schleswig-Holstein,Baden-Württemberg,42.0000,test,surnames
+Schleswig-Holstein,Bayern,111.0000,test,surnames
+Schleswig-Holstein,Niedersachsen,2.0000,test,surnames
+Schleswig-Holstein,Nordrhein-Westfalen,792.0000,test,surnames
+Schleswig-Holstein,Schleswig-Holstein,1.0000,test,surnames
+Thüringen,Baden-Württemberg,79.0000,test,surnames
+Thüringen,Bayern,336.0000,test,surnames
+Thüringen,Niedersachsen,2.0000,test,surnames
+Thüringen,Nordrhein-Westfalen,1192.0000,test,surnames
+Thüringen,Sachsen,1.0000,test,surnames
+vor 1900,vor 1900,30.0000,test,first_names
+vor 1900,1900er,13.0000,test,first_names
+vor 1900,1910er,8.0000,test,first_names
+vor 1900,1920er,12.0000,test,first_names
+vor 1900,1930er,8.0000,test,first_names
+vor 1900,1940er,6.0000,test,first_names
+vor 1900,1950er,6.0000,test,first_names
+vor 1900,1960er,11.0000,test,first_names
+vor 1900,1970er,8.0000,test,first_names
+vor 1900,1980er,12.0000,test,first_names
+vor 1900,1990er,11.0000,test,first_names
+vor 1900,2000er,10.0000,test,first_names
+vor 1900,2010er,8.0000,test,first_names
+vor 1900,2020er,36.0000,test,first_names
+1900er,vor 1900,13.0000,test,first_names
+1900er,1900er,8.0000,test,first_names
+1900er,1910er,5.0000,test,first_names
+1900er,1920er,6.0000,test,first_names
+1900er,1930er,6.0000,test,first_names
+1900er,1940er,2.0000,test,first_names
+1900er,1950er,3.0000,test,first_names
 1900er,1960er,4.0000,test,first_names
-1900er,1970er,2.0000,test,first_names
-1900er,1980er,4.0000,test,first_names
-1900er,1990er,8.0000,test,first_names
-1900er,2000er,4.0000,test,first_names
-1900er,2010er,5.0000,test,first_names
-1900er,2020er,20.0000,test,first_names
-1910er,vor 1900,14.0000,test,first_names
-1910er,1900er,10.0000,test,first_names
-1910er,1910er,5.0000,test,first_names
-1910er,1920er,4.0000,test,first_names
-1910er,1930er,9.0000,test,first_names
-1910er,1940er,7.0000,test,first_names
-1910er,1950er,3.0000,test,first_names
-1910er,1960er,6.0000,test,first_names
-1910er,1970er,4.0000,test,first_names
-1910er,1980er,7.0000,test,first_names
-1910er,1990er,4.0000,test,first_names
-1910er,2000er,3.0000,test,first_names
-1910er,2010er,4.0000,test,first_names
-1910er,2020er,15.0000,test,first_names
-1920er,vor 1900,16.0000,test,first_names
-1920er,1900er,11.0000,test,first_names
-1920er,1910er,8.0000,test,first_names
-1920er,1920er,10.0000,test,first_names
-1920er,1930er,10.0000,test,first_names
-1920er,1940er,5.0000,test,first_names
-1920er,1950er,2.0000,test,first_names
-1920er,1960er,6.0000,test,first_names
-1920er,1970er,7.0000,test,first_names
-1920er,1980er,6.0000,test,first_names
-1920er,1990er,7.0000,test,first_names
-1920er,2000er,5.0000,test,first_names
-1920er,2010er,9.0000,test,first_names
-1920er,2020er,29.0000,test,first_names
-1930er,vor 1900,15.0000,test,first_names
-1930er,1900er,10.0000,test,first_names
-1930er,1910er,8.0000,test,first_names
-1930er,1920er,8.0000,test,first_names
-1930er,1930er,9.0000,test,first_names
-1930er,1940er,7.0000,test,first_names
+1900er,1970er,7.0000,test,first_names
+1900er,1980er,5.0000,test,first_names
+1900er,1990er,5.0000,test,first_names
+1900er,2000er,3.0000,test,first_names
+1900er,2010er,6.0000,test,first_names
+1900er,2020er,22.0000,test,first_names
+1910er,vor 1900,9.0000,test,first_names
+1910er,1900er,7.0000,test,first_names
+1910er,1910er,7.0000,test,first_names
+1910er,1920er,6.0000,test,first_names
+1910er,1930er,6.0000,test,first_names
+1910er,1940er,8.0000,test,first_names
+1910er,1950er,2.0000,test,first_names
+1910er,1960er,5.0000,test,first_names
+1910er,1970er,8.0000,test,first_names
+1910er,1980er,9.0000,test,first_names
+1910er,1990er,2.0000,test,first_names
+1910er,2000er,5.0000,test,first_names
+1910er,2010er,2.0000,test,first_names
+1910er,2020er,18.0000,test,first_names
+1920er,vor 1900,12.0000,test,first_names
+1920er,1900er,9.0000,test,first_names
+1920er,1910er,7.0000,test,first_names
+1920er,1920er,11.0000,test,first_names
+1920er,1930er,9.0000,test,first_names
+1920er,1940er,8.0000,test,first_names
+1920er,1950er,5.0000,test,first_names
+1920er,1960er,8.0000,test,first_names
+1920er,1970er,6.0000,test,first_names
+1920er,1980er,8.0000,test,first_names
+1920er,1990er,6.0000,test,first_names
+1920er,2000er,6.0000,test,first_names
+1920er,2010er,6.0000,test,first_names
+1920er,2020er,30.0000,test,first_names
+1930er,vor 1900,11.0000,test,first_names
+1930er,1900er,6.0000,test,first_names
+1930er,1910er,9.0000,test,first_names
+1930er,1920er,10.0000,test,first_names
+1930er,1930er,8.0000,test,first_names
+1930er,1940er,10.0000,test,first_names
 1930er,1950er,4.0000,test,first_names
 1930er,1960er,10.0000,test,first_names
-1930er,1970er,6.0000,test,first_names
-1930er,1980er,10.0000,test,first_names
-1930er,1990er,8.0000,test,first_names
-1930er,2000er,3.0000,test,first_names
-1930er,2010er,7.0000,test,first_names
-1930er,2020er,21.0000,test,first_names
-1940er,vor 1900,10.0000,test,first_names
-1940er,1900er,8.0000,test,first_names
-1940er,1910er,5.0000,test,first_names
-1940er,1920er,8.0000,test,first_names
-1940er,1930er,14.0000,test,first_names
-1940er,1940er,6.0000,test,first_names
-1940er,1950er,6.0000,test,first_names
-1940er,1960er,8.0000,test,first_names
+1930er,1970er,12.0000,test,first_names
+1930er,1980er,8.0000,test,first_names
+1930er,1990er,5.0000,test,first_names
+1930er,2000er,4.0000,test,first_names
+1930er,2010er,4.0000,test,first_names
+1930er,2020er,25.0000,test,first_names
+1940er,vor 1900,6.0000,test,first_names
+1940er,1900er,5.0000,test,first_names
+1940er,1910er,9.0000,test,first_names
+1940er,1920er,10.0000,test,first_names
+1940er,1930er,7.0000,test,first_names
+1940er,1940er,11.0000,test,first_names
+1940er,1950er,5.0000,test,first_names
+1940er,1960er,10.0000,test,first_names
 1940er,1970er,8.0000,test,first_names
-1940er,1980er,9.0000,test,first_names
-1940er,1990er,10.0000,test,first_names
-1940er,2000er,6.0000,test,first_names
-1940er,2010er,4.0000,test,first_names
-1940er,2020er,27.0000,test,first_names
-1950er,vor 1900,14.0000,test,first_names
-1950er,1900er,10.0000,test,first_names
-1950er,1910er,7.0000,test,first_names
-1950er,1920er,3.0000,test,first_names
-1950er,1930er,10.0000,test,first_names
-1950er,1940er,7.0000,test,first_names
-1950er,1950er,8.0000,test,first_names
-1950er,1960er,10.0000,test,first_names
-1950er,1970er,12.0000,test,first_names
-1950er,1980er,8.0000,test,first_names
-1950er,1990er,9.0000,test,first_names
-1950er,2000er,5.0000,test,first_names
-1950er,2010er,8.0000,test,first_names
-1950er,2020er,29.0000,test,first_names
+1940er,1980er,12.0000,test,first_names
+1940er,1990er,7.0000,test,first_names
+1940er,2000er,7.0000,test,first_names
+1940er,2010er,3.0000,test,first_names
+1940er,2020er,29.0000,test,first_names
+1950er,vor 1900,13.0000,test,first_names
+1950er,1900er,8.0000,test,first_names
+1950er,1910er,9.0000,test,first_names
+1950er,1920er,8.0000,test,first_names
+1950er,1930er,6.0000,test,first_names
+1950er,1940er,6.0000,test,first_names
+1950er,1950er,7.0000,test,first_names
+1950er,1960er,17.0000,test,first_names
+1950er,1970er,14.0000,test,first_names
+1950er,1980er,10.0000,test,first_names
+1950er,1990er,10.0000,test,first_names
+1950er,2000er,6.0000,test,first_names
+1950er,2010er,3.0000,test,first_names
+1950er,2020er,23.0000,test,first_names
 1960er,vor 1900,9.0000,test,first_names
-1960er,1900er,3.0000,test,first_names
+1960er,1900er,4.0000,test,first_names
 1960er,1910er,6.0000,test,first_names
-1960er,1920er,4.0000,test,first_names
-1960er,1930er,7.0000,test,first_names
-1960er,1940er,5.0000,test,first_names
-1960er,1950er,6.0000,test,first_names
-1960er,1960er,11.0000,test,first_names
-1960er,1970er,16.0000,test,first_names
-1960er,1980er,14.0000,test,first_names
-1960er,1990er,15.0000,test,first_names
+1960er,1920er,6.0000,test,first_names
+1960er,1930er,4.0000,test,first_names
+1960er,1940er,12.0000,test,first_names
+1960er,1950er,3.0000,test,first_names
+1960er,1960er,14.0000,test,first_names
+1960er,1970er,18.0000,test,first_names
+1960er,1980er,15.0000,test,first_names
+1960er,1990er,14.0000,test,first_names
 1960er,2000er,8.0000,test,first_names
-1960er,2010er,4.0000,test,first_names
-1960er,2020er,33.0000,test,first_names
-1970er,vor 1900,14.0000,test,first_names
-1970er,1900er,6.0000,test,first_names
-1970er,1910er,3.0000,test,first_names
-1970er,1920er,4.0000,test,first_names
-1970er,1930er,6.0000,test,first_names
-1970er,1940er,5.0000,test,first_names
-1970er,1950er,9.0000,test,first_names
-1970er,1960er,11.0000,test,first_names
-1970er,1970er,15.0000,test,first_names
+1960er,2010er,5.0000,test,first_names
+1960er,2020er,23.0000,test,first_names
+1970er,vor 1900,15.0000,test,first_names
+1970er,1900er,3.0000,test,first_names
+1970er,1910er,5.0000,test,first_names
+1970er,1920er,6.0000,test,first_names
+1970er,1930er,7.0000,test,first_names
+1970er,1940er,8.0000,test,first_names
+1970er,1950er,6.0000,test,first_names
+1970er,1960er,12.0000,test,first_names
+1970er,1970er,21.0000,test,first_names
 1970er,1980er,18.0000,test,first_names
-1970er,1990er,23.0000,test,first_names
+1970er,1990er,20.0000,test,first_names
 1970er,2000er,10.0000,test,first_names
-1970er,2010er,5.0000,test,first_names
-1970er,2020er,49.0000,test,first_names
-1980er,vor 1900,14.0000,test,first_names
-1980er,1900er,4.0000,test,first_names
+1970er,2010er,6.0000,test,first_names
+1970er,2020er,41.0000,test,first_names
+1980er,vor 1900,13.0000,test,first_names
+1980er,1900er,3.0000,test,first_names
 1980er,1910er,3.0000,test,first_names
 1980er,1920er,4.0000,test,first_names
-1980er,1930er,6.0000,test,first_names
-1980er,1940er,6.0000,test,first_names
-1980er,1950er,7.0000,test,first_names
-1980er,1960er,15.0000,test,first_names
-1980er,1970er,16.0000,test,first_names
-1980er,1980er,22.0000,test,first_names
-1980er,1990er,25.0000,test,first_names
-1980er,2000er,9.0000,test,first_names
-1980er,2010er,9.0000,test,first_names
-1980er,2020er,61.0000,test,first_names
+1980er,1930er,8.0000,test,first_names
+1980er,1940er,8.0000,test,first_names
+1980er,1950er,3.0000,test,first_names
+1980er,1960er,17.0000,test,first_names
+1980er,1970er,25.0000,test,first_names
+1980er,1980er,24.0000,test,first_names
+1980er,1990er,18.0000,test,first_names
+1980er,2000er,10.0000,test,first_names
+1980er,2010er,12.0000,test,first_names
+1980er,2020er,53.0000,test,first_names
 1990er,vor 1900,8.0000,test,first_names
-1990er,1900er,3.0000,test,first_names
-1990er,1910er,1.0000,test,first_names
-1990er,1920er,1.0000,test,first_names
-1990er,1930er,7.0000,test,first_names
+1990er,1900er,2.0000,test,first_names
+1990er,1910er,3.0000,test,first_names
+1990er,1920er,2.0000,test,first_names
+1990er,1930er,5.0000,test,first_names
 1990er,1940er,4.0000,test,first_names
 1990er,1950er,3.0000,test,first_names
-1990er,1960er,9.0000,test,first_names
-1990er,1970er,12.0000,test,first_names
-1990er,1980er,15.0000,test,first_names
+1990er,1960er,10.0000,test,first_names
+1990er,1970er,14.0000,test,first_names
+1990er,1980er,16.0000,test,first_names
 1990er,1990er,15.0000,test,first_names
 1990er,2000er,6.0000,test,first_names
-1990er,2010er,8.0000,test,first_names
-1990er,2020er,41.0000,test,first_names
-2000er,vor 1900,6.0000,test,first_names
-2000er,1900er,2.0000,test,first_names
-2000er,1910er,3.0000,test,first_names
+1990er,2010er,12.0000,test,first_names
+1990er,2020er,33.0000,test,first_names
+2000er,vor 1900,3.0000,test,first_names
+2000er,1900er,1.0000,test,first_names
+2000er,1910er,1.0000,test,first_names
+2000er,1920er,2.0000,test,first_names
 2000er,1930er,4.0000,test,first_names
-2000er,1940er,1.0000,test,first_names
-2000er,1950er,1.0000,test,first_names
-2000er,1960er,1.0000,test,first_names
-2000er,1970er,5.0000,test,first_names
-2000er,1980er,7.0000,test,first_names
-2000er,1990er,7.0000,test,first_names
-2000er,2000er,5.0000,test,first_names
-2000er,2010er,4.0000,test,first_names
-2000er,2020er,30.0000,test,first_names
-2010er,vor 1900,72.0000,test,first_names
-2010er,1900er,37.0000,test,first_names
-2010er,1910er,20.0000,test,first_names
-2010er,1920er,15.0000,test,first_names
-2010er,1930er,39.0000,test,first_names
-2010er,1940er,27.0000,test,first_names
-2010er,1950er,21.0000,test,first_names
-2010er,1960er,53.0000,test,first_names
-2010er,1970er,60.0000,test,first_names
-2010er,1980er,82.0000,test,first_names
-2010er,1990er,113.0000,test,first_names
-2010er,2000er,45.0000,test,first_names
-2010er,2010er,71.0000,test,first_names
+2000er,1940er,2.0000,test,first_names
+2000er,1950er,2.0000,test,first_names
+2000er,1960er,7.0000,test,first_names
+2000er,1970er,4.0000,test,first_names
+2000er,1980er,11.0000,test,first_names
+2000er,1990er,5.0000,test,first_names
+2000er,2000er,4.0000,test,first_names
+2000er,2010er,3.0000,test,first_names
+2000er,2020er,27.0000,test,first_names
+2010er,vor 1900,75.0000,test,first_names
+2010er,1900er,36.0000,test,first_names
+2010er,1910er,21.0000,test,first_names
+2010er,1920er,27.0000,test,first_names
+2010er,1930er,35.0000,test,first_names
+2010er,1940er,23.0000,test,first_names
+2010er,1950er,15.0000,test,first_names
+2010er,1960er,54.0000,test,first_names
+2010er,1970er,83.0000,test,first_names
+2010er,1980er,79.0000,test,first_names
+2010er,1990er,110.0000,test,first_names
+2010er,2000er,38.0000,test,first_names
+2010er,2010er,59.0000,test,first_names
 2010er,2020er,591.0000,test,first_names
-2020er,vor 1900,59.0000,test,first_names
-2020er,1900er,29.0000,test,first_names
-2020er,1910er,16.0000,test,first_names
-2020er,1920er,13.0000,test,first_names
-2020er,1930er,29.0000,test,first_names
-2020er,1940er,17.0000,test,first_names
-2020er,1950er,15.0000,test,first_names
-2020er,1960er,42.0000,test,first_names
-2020er,1970er,51.0000,test,first_names
-2020er,1980er,73.0000,test,first_names
-2020er,1990er,100.0000,test,first_names
-2020er,2000er,38.0000,test,first_names
-2020er,2010er,52.0000,test,first_names
-2020er,2020er,548.0000,test,first_names
+2020er,vor 1900,57.0000,test,first_names
+2020er,1900er,28.0000,test,first_names
+2020er,1910er,15.0000,test,first_names
+2020er,1920er,25.0000,test,first_names
+2020er,1930er,21.0000,test,first_names
+2020er,1940er,15.0000,test,first_names
+2020er,1950er,10.0000,test,first_names
+2020er,1960er,48.0000,test,first_names
+2020er,1970er,73.0000,test,first_names
+2020er,1980er,60.0000,test,first_names
+2020er,1990er,99.0000,test,first_names
+2020er,2000er,35.0000,test,first_names
+2020er,2010er,51.0000,test,first_names
+2020er,2020er,545.0000,test,first_names
