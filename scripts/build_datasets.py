@@ -84,6 +84,7 @@ def show_distribution(df, label):
 
 
 def apply_threshold(df, totals, min_count, label):
+    """Keep rows whose name's total count across all bins is >= min_count, and print what is dropped."""
     keep = df["name"].map(totals) >= min_count
     dropped = totals[totals < min_count]
     print(f"{label}: threshold {min_count} drops {len(dropped)} of {len(totals)} distinct names "

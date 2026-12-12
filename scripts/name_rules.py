@@ -63,6 +63,7 @@ def normalize(name):
 
 
 def is_valid_name(name):
+    """True if the name is Latin letters only, with single '-', "'" or ' ' allowed between letter runs."""
     if not isinstance(name, str) or not SHAPE.fullmatch(name):
         return False
     # Every character except the separators must be a Latin letter: "ß", "ğ", "ș", "ạ" pass;

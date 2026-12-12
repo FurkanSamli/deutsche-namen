@@ -73,6 +73,7 @@ def weights_json(tensor):
 
 
 def model_json(model, stoi, cond_vocab):
+    """The model's vocabularies and weights as a JSON-ready dict for web/model.js."""
     return {
         "block_size": model.block_size,
         "chars": sorted(stoi, key=stoi.get),  # index -> character, "." = 0
@@ -85,6 +86,7 @@ def model_json(model, stoi, cond_vocab):
 
 
 def reference_values(model, stoi, cond_vocab, names, cells):
+    """Python log-likelihoods of each name in each condition cell, for web/check.js to match."""
     grid = torch.tensor([[cond_vocab[c][cell[c]] for c in cond_vocab] for cell in cells])
     loglik = log_likelihood(model, stoi, names, grid)
     return [{"name": name, "condition": cell, "loglik": loglik[i, k].item()}

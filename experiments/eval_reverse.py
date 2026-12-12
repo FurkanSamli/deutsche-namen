@@ -47,6 +47,7 @@ def cond_grid(cond_vocab):
 
 
 def onehot(index, k):
+    """A boolean (len(index), k) matrix with one True per row at the given column."""
     out = np.zeros((len(index), k), dtype=bool)
     out[np.arange(len(index)), index] = True
     return out
@@ -70,6 +71,7 @@ def bootstrap_counts(n_names, rng):
 
 
 def interval(prefix, values):
+    """The 95% percentile interval of bootstrap values as {prefix_low, prefix_high}."""
     low, high = np.percentile(values, [2.5, 97.5])
     return {f"{prefix}_low": low, f"{prefix}_high": high}
 
@@ -137,6 +139,7 @@ def setup(task, split):
 
 
 def eval_villages(split, rng):
+    """Bundesland inference for villages on one split; a name counts as right if it exists in the predicted state."""
     data, stoi, cond_vocab, model, rows, names, index = setup("villages", split)
     labels = sorted(cond_vocab["state"], key=cond_vocab["state"].get)
     K, n = len(labels), len(names)
@@ -166,6 +169,7 @@ def eval_villages(split, rng):
 
 
 def eval_surnames(split, rng):
+    """Bundesland inference for surnames on one split, by rows and by people, with a training-share prior as a check."""
     data, stoi, cond_vocab, model, rows, names, index = setup("surnames", split)
     labels = sorted(cond_vocab["state"], key=cond_vocab["state"].get)
     K, n = len(labels), len(names)
@@ -249,6 +253,7 @@ def period_metrics(probs, owner, period, people, base_scores, labels, M):
 
 
 def eval_first_names(split, rng):
+    """Period inference for first names on one split (gender marginalized), also with 2010er+2020er merged."""
     data, stoi, cond_vocab, model, rows, names, index = setup("first_names", split)
     labels = sorted(cond_vocab["period"], key=cond_vocab["period"].get)
     G, P, S = (len(cond_vocab[c]) for c in ("gender", "period", "state"))

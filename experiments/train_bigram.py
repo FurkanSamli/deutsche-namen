@@ -32,6 +32,7 @@ def show_heaviest_test_names(data, n=10):
 
 
 def run(task, splits):
+    """Fit the three bigram baselines for one task, choosing k and lambda on the unweighted val NLL; return the NLL tables."""
     data, stoi, itos, cond_vocab = load_task(task)
     N = count_bigrams(data, stoi, cond_vocab)     # one count table per cell
     U = N.sum(dim=tuple(range(len(cond_vocab))))  # unconditional counts: summed over all cells

@@ -39,12 +39,14 @@ CENSORED_COUNT = 2
 
 
 def parse_count(value):
+    """A count cell as a number; censored "N oder weniger" counts become CENSORED_COUNT, other text NaN."""
     if isinstance(value, str) and "oder we" in value:  # "4 oder weniger" / "4 oder wenniger" / "5 oder weniger"
         return CENSORED_COUNT
     return pd.to_numeric(value, errors="coerce")
 
 
 def read_city_file(path):
+    """One city CSV as (name, gender, year, count); if it lists given-name positions, only the first is kept."""
     # sep=None lets pandas detect "," vs ";"; utf-8-sig removes the byte-order mark some files start with.
     df = pd.read_csv(path, sep=None, engine="python", encoding="utf-8-sig", dtype=str)
     df.columns = [c.strip().lower() for c in df.columns]  # e.g. "Jahr " -> "jahr"
