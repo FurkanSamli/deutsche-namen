@@ -12,6 +12,8 @@ the test split is not used here. For each task:
 4. ablation: the chosen model without condition embeddings, also with every seed, to separate the effect
    of the longer context from that of the conditions and to compare the difference with the seed noise.
 The reported model of each kind is the one trained with seed 42.
+Since v1.2 the kept settings are frozen to the v1.1 choices (FROZEN); the rules above still run and print
+their choice next to the kept one.
 Writes
   results/mlp.csv                 the chosen models with train/val NLL and the mean/std over the seeds
   results/mlp_seeds.csv           train/val NLL of every size and seed, and of every ablation seed
@@ -47,7 +49,10 @@ SEED = 42                  # the seed of every reported model
 SEEDS = [42, 43, 44]       # the model size and the ablation are trained with each, to measure the seed noise
 SIZES = [64, 128, 256, 512]  # n_hidden candidates of step 3
 # Steps 1 and 2 train one seed per setting. Differences below the seed noise are not counted: about
-# 0.005 nats, the median standard deviation over 3 seeds in the model-size runs (0.0045).
+# 0.005 nats, the median standard deviation over 3 seeds of the 15 v1.1 size and ablation groups
+# (0.0045 with ddof=0; 0.0055 with ddof=1, the definition used in step 3). The first-name runs are
+# noisier (std 0.008-0.017 over the sizes), so for first names a single-seed difference of up to ~0.015
+# is still within the noise.
 MIN_GAIN = 0.005
 BLOCK_SIZES = [3, 5, 8]
 BATCH_SIZE = 64
@@ -61,7 +66,8 @@ DEFAULTS = {"n_hidden": 256, "weight_decay": 0.01, "n_cond_embd": 8, "balance_st
 # Extra settings per task, tried at the chosen block_size: (selection metric, changes to DEFAULTS).
 # The empty change {} is the default model of the block_size search.
 GRIDS = {
-    # First names overfit (unweighted NLL train 1.66 vs val 2.29; the other tasks have a gap of ~0.08):
+    # First names overfit (unweighted NLL train ~1.7 vs val ~2.3 with the defaults; the other tasks have a
+    # gap of ~0.08):
     # stronger weight decay, chosen on the unweighted val NLL. (Smaller hidden layers are compared
     # for every task in step 3.)
     "first_names": ("val_unw", [{}, {"weight_decay": 0.1}, {"weight_decay": 0.3}]),
@@ -71,6 +77,15 @@ GRIDS = {
     # once), because the val NLL over all rows is dominated by the large states.
     "villages": ("val_state_mean", [{}, {"balance_states": True}, {"n_cond_embd": 32},
                                     {"balance_states": True, "n_cond_embd": 32}]),
+}
+# v1.2 fixed a data bug (Köln encodings, placeholders); the model settings stay those chosen in v1.1, so the
+# new numbers measure the data fix, not a new tuning. The selection steps below still run and print what
+# their rule would choose now; the model that is kept uses these settings. (On the v1.2 data the rule would
+# pick block size 8 for first names: val 2.3013 vs 2.3163 with one seed, about one seed standard deviation.)
+FROZEN = {
+    "first_names": {"block_size": 5, "grid_run": 1, "n_hidden": 512},  # grid run 1 = weight decay 0.1
+    "surnames": {"block_size": 5, "n_hidden": 512},
+    "villages": {"block_size": 5, "grid_run": 0, "n_hidden": 512},     # grid run 0 = the default settings
 }
 SPLITS = ("train", "val")  # the test split is only built with --test
 RESULTS, CHECKPOINTS = Path("results"), Path("checkpoints")
@@ -93,7 +108,7 @@ def train(datasets, vocab_size, cond_sizes, block_size, n_hidden=256, weight_dec
     # lowering it at a plateau makes the weights settle. patience=4: lower on the 5th bad evaluation.
     # threshold=1e-4 (the default, written out): the scheduler counts only improvements of more
     # than 0.01% as better, while best_val below takes any improvement. So the best weights can
-    # come from the very step where training stops (villages, block 3: 1.7383 vs 1.7384).
+    # come from the very step where training stops (this happened in a v1.1 village run).
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, factor=0.1, patience=PATIENCE - 1,
                                                            threshold=1e-4)
     X, C, Y, W = datasets["train"]
@@ -240,9 +255,10 @@ def main():
                         **c} for c in curve]
             results.append((evaluate(model, *datasets["val"], weighted=False), block_size, model, steps, datasets))
         best_val = min(r[0] for r in results)
-        _, block_size, model, steps, datasets = next(r for r in results if r[0] <= best_val + MIN_GAIN)
+        rule_block = next(r for r in results if r[0] <= best_val + MIN_GAIN)[1]
+        _, block_size, model, steps, datasets = next(r for r in results if r[1] == FROZEN[task]["block_size"])
         settings = {"block_size": block_size, **DEFAULTS}
-        print(f"  chosen block_size {block_size}")
+        print(f"  block_size by the rule: {rule_block}; kept (frozen): {block_size}")
 
         # 2. the task's extra settings at this block_size, chosen on the task's metric
         if task in GRIDS:
@@ -265,11 +281,12 @@ def main():
                 candidates.append((scores[metric], run, s, m, st))
             # the first setting of the list (the default comes first) within MIN_GAIN of the best
             best_score = min(c[0] for c in candidates)
-            _, chosen_run, settings, model, steps = next(c for c in candidates if c[0] <= best_score + MIN_GAIN)
+            rule_run = next(c for c in candidates if c[0] <= best_score + MIN_GAIN)[1]
+            _, chosen_run, settings, model, steps = candidates[FROZEN[task]["grid_run"]]
             for row in tuning:
                 if row["task"] == task:
                     row["chosen"] = row["run"] == chosen_run
-            print(f"  chosen run {chosen_run} on {metric}: {settings}")
+            print(f"  run by the rule on {metric}: {rule_run}; kept (frozen): {chosen_run} {settings}")
 
         # 3. model size: every n_hidden with every seed, the other settings fixed
         size_models = {}
@@ -286,9 +303,10 @@ def main():
                 seed_runs.append(seed_row(task, "conditional", s, seed, st, m, datasets))
         runs = pd.DataFrame(seed_runs)
         runs = runs[runs["task"] == task]
-        settings["n_hidden"] = smallest_good_size(runs)
+        rule_size = smallest_good_size(runs)
+        settings["n_hidden"] = FROZEN[task]["n_hidden"]
         model, steps = size_models[settings["n_hidden"], SEED]
-        print(f"  chosen n_hidden {settings['n_hidden']}")
+        print(f"  n_hidden by the rule: {rule_size}; kept (frozen): {settings['n_hidden']}")
 
         # 4. ablation: the same settings without condition embeddings, batches by the row weights
         # (without conditions, balancing the states would change the distribution the model learns)
