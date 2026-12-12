@@ -105,6 +105,15 @@ export function logLikelihoods(model, name, conds) {
   return conds.map((cond) => logLikelihood(model, name, cond));
 }
 
+// P(next character | prefix, condition) at a temperature: the softmax of one forward pass over the
+// last blockSize characters of the prefix (padded with "." at the start). Returns one probability per
+// character index, the same distribution sample() draws from; index 0 (".") = the name ends here.
+export function nextCharProbs(model, prefix, cond, temperature = 1) {
+  const ixs = [...prefix].map((ch) => model.stoi[ch]);
+  const context = [...new Array(model.blockSize).fill(0), ...ixs].slice(-model.blockSize);
+  return Array.from(logSoftmax(logits(model, context, cond).map((v) => v / temperature)), Math.exp);
+}
+
 // Generate one name character by character (the makemore sampling loop).
 // temperature 1 = the model's own distribution; rng: a function returning numbers in [0, 1).
 export function sample(model, cond, temperature = 1, rng = Math.random, maxLen = 50) {

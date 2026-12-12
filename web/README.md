@@ -38,7 +38,7 @@ evaluation models.
 ## Functions (`api.js`)
 
 ```js
-import { load, options, generateNames, generateProfile, whereFrom, periodOf, RANDOM } from "./api.js";
+import { load, options, generateNames, generateProfile, whereFrom, periodOf, nextLetters, RANDOM } from "./api.js";
 
 await load("models/");            // fetch the three models and meta.json (once)
 options();                        // menu values: genders, periods, defaultPeriods, states, villageStates
@@ -50,6 +50,7 @@ options();                        // menu values: genders, periods, defaultPerio
 | `generateProfile(temperature)` | `{firstName, surname, gender, period, birthYear, state, birthplace, text}` |
 | `whereFrom(placeName)` | `{name, posterior: [{state, prob, ratio}], typical: {state, ratio}}` |
 | `periodOf(firstName)` | `{name, posterior: [{period, prob}]}` |
+| `nextLetters(task, conditions, prefix, temperature)` | `[{char, prob}]`, most likely first |
 
 **`generateNames(task, conditions, n, temperature)`**
 
@@ -104,6 +105,13 @@ generateNames("villages", { state: RANDOM }, 5);
 - The estimate is coarse (balanced accuracy 11.5% vs 7.1% by chance over 14 periods), so show it as
   distribution bars.
 
+**`nextLetters(task, conditions, prefix, temperature)`** shows one step of the sampling loop:
+
+- It returns $P(\text{next character} \mid \text{last 5 characters}, \text{conditions})$ after `prefix`,
+  with the logits divided by `temperature`: the same distribution `generateNames` draws from.
+- `task` is `"first_names"`, `"surnames"` or `"villages"`; every condition must be given (no `RANDOM`).
+- `char` `"."` means the name ends here. The probabilities sum to 1.
+
 `whereFrom` and `periodOf` throw an `Error` with a German message for an empty input or for characters the
 model does not know (`"Unbekannte Zeichen: …"`); show `error.message`.
 
@@ -123,7 +131,8 @@ cd web && python -m http.server    # then open http://localhost:8000/test.html
 ```
 
 `check.js` also runs as part of `python -m pytest` (`tests/test_web.py`; skipped without Node or without
-`web/models/`). The test page must be served over HTTP, because browsers block `fetch` for `file://`.
+`web/models/`). The same file checks `nextLetters` against the PyTorch softmax for a few prefixes (needs
+`checkpoints/<task>_all.pt`). The test page must be served over HTTP, because browsers block `fetch` for `file://`.
 
 ## Required on the website
 

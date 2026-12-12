@@ -2,8 +2,8 @@
 // The model math (forward pass, sampling, likelihood) is in model.js; this file adds the sampling
 // of random conditions, the priors and the formatting of the results.
 import {
-  conditionIndices, loadModel, logLikelihood, logLikelihoods, logSumExp, normalizeName, posterior, sample,
-  unknownChars,
+  conditionIndices, loadModel, logLikelihood, logLikelihoods, logSumExp, nextCharProbs, normalizeName, posterior,
+  sample, unknownChars,
 } from "./model.js";
 
 // The value of a condition that means "choose at random"; for the Bundesland this is
@@ -146,6 +146,22 @@ export function generateProfile(temperature = 1) {
   const birthplace = isCity ? cell.state : generate("villages", { state: cell.state }, temperature);
   const place = isCity ? birthplace : `${birthplace} (${cell.state})`;
   return { firstName, surname, ...cell, birthYear, birthplace, text: `${firstName} ${surname}, *${birthYear} in ${place}` };
+}
+
+// The next-letter distribution after a prefix, for a step-by-step look inside the sampling loop.
+// task: "first_names", "surnames" or "villages"; conditions: all given, no RANDOM (e.g. {gender: "f",
+// period: "1950er", state: "Bayern"}); prefix: the letters so far ("" = the first letter).
+// Returns [{char, prob}] for every character, most likely first; char "." = the name ends.
+// Throws an Error for unknown characters or conditions.
+export function nextLetters(task, conditions, prefix = "", temperature = 1) {
+  const model = models[task];
+  if (!model) throw new Error(`unknown task: ${task}`);
+  // not normalizeName: a prefix may end in a space or hyphen ("groß "), which trimming would drop
+  const text = prefix.normalize("NFC").replaceAll("İ", "i").toLowerCase();
+  const bad = unknownChars(model, text);
+  if (bad.length) throw new Error(`Unbekannte Zeichen: ${bad.join(" ")}`);
+  const probs = nextCharProbs(model, text, conditionIndices(model, conditions), temperature);
+  return probs.map((prob, i) => ({ char: model.chars[i], prob })).sort((a, b) => b.prob - a.prob);
 }
 
 // "Woher kommt dieser Ort?": P(state | place name) by Bayes' rule, with the share of places per state as
