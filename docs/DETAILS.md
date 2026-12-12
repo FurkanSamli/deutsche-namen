@@ -1,7 +1,8 @@
 # Deutsche Namen – full method and all results
 
 This is the long version of the [README](../README.md): every method detail, result and check. All numbers are
-from model version v1.2 (see [Changes in v1.2](#changes-in-v12)).
+from model version v1.2 (see [Changes in v1.2](#changes-in-v12)), unless marked otherwise (the human
+evaluation used an earlier version).
 
 Character-level generative models in the style of Andrej Karpathy's *makemore* that generate first names,
 surnames and village names seen in Germany, conditioned on gender, birth decade and Bundesland. Many generated
@@ -28,8 +29,8 @@ training or model selection):
   (always answering Bayern gets 26.2%), with well-calibrated probabilities.
 - The model never sees a map, yet its learned state representations place bordering states closer together
   than other pairs (permutation test, p = 0.0001).
-- Some results are negative: surnames carry no measurable regional signal in this data (the state condition
-  does not improve the likelihood), and the model weakens the typical endings of small states such as
+- Some results are negative: surnames carry almost no regional signal in this data (the state condition
+  does not improve the likelihood, and in reverse the model is only 1.4 points above always answering NRW), and the model weakens the typical endings of small states such as
   Saarland.
 
 ![Share of place names with a regional ending: real names in the typical state, generated names for that state, real names in all other states](../figures/regional_endings.png)
@@ -108,8 +109,8 @@ in this file and in the README come from the held-out evaluation models.
   44) stopped at the cap, not at a plateau. Both are far worse than the chosen size, so the choice is not
   affected.
 - Sampling: a generated string with a broken separator (a "-", "'" or space at the start or end, or two in a
-  row) or without an end within 50 characters is rejected and drawn again (about 0.1–0.3% of the samples at
-  temperature 1–1.2). This only affects generated names; the likelihoods and "Woher?" are unaffected.
+  row) or without an end within 50 characters is rejected and drawn again (at most about 0.1% of the samples at
+  temperature 1 and 0.1–0.3% at 1.2). This only affects generated names; the likelihoods and "Woher?" are unaffected.
 - Training runs on the CPU, with fixed seeds and deterministic algorithms.
 
 **Model selection** uses the validation split only. The main metric is the *unweighted* NLL per character,
@@ -120,13 +121,13 @@ result. The steps:
 2. Regularization:
    - first names: weight decay 0.01, 0.1 or 0.3 → 0.1;
    - place names: batches with every state equally often, or larger condition embeddings → neither was
-     better.
+     better (here the metric is the validation NLL averaged over states, `val_state_mean`).
 3. Hidden size 64, 128, 256 or 512, with 3 seeds each. The rule: take the smallest size within one seed
    standard deviation of the best → 512 for all tasks.
 
 A more complex option is chosen only if it is better by more than 0.005 nats, about the typical seed noise
-(median standard deviation over 3 seeds 0.0045 with ddof=0, 0.0055 with ddof=1). First names are noisier
-(0.008–0.017), so the single-seed choices of steps 1 and 2 are less certain there.
+(median standard deviation over 3 seeds, v1.1: 0.0045 with ddof=0, 0.0055 with ddof=1; v1.2: 0.0034 and
+0.0042). First names are noisier (v1.1: 0.008–0.017; v1.2: 0.004–0.013), so the single-seed choices of steps 1 and 2 are less certain there.
 
 In v1.2 the settings were kept fixed at these v1.1 choices (see [Changes in v1.2](#changes-in-v12)). The test
 split was used once at the end of v1.1 and a second time for the v1.2 rerun.
@@ -138,7 +139,7 @@ separate classifier.
 - **Place name → Bundesland:** the prior is each state's share of the training place names.
 - **Surname → Bundesland:** the prior is each state's share of the population (Destatis 2024).
 - **First name → period:** the prior is uniform over the 14 periods; gender (0.5/0.5) and state (population
-  share) are summed out.
+  share among the states with at least 50 examples in that gender and period) are summed out.
 - No Bundesland is estimated from first names: it would mostly reflect where the data come from (München,
   Köln, Bonn). Origin or nationality is never estimated.
 
@@ -221,8 +222,8 @@ New first names and surnames are the first ten of a random sample:
 
 ### Regional endings
 
-See the chart at the top. Every regional ending is far more common in its own state than in the rest, both in the data and in the
-generated names. For example, *-ing* ends 9.4% of the training place names in Bayern, 0.3% elsewhere, and
+See the chart at the top. Every regional ending is more common in its own state than in the rest, both in the data and in the
+generated names (in the generated names only about 2× for *-hausen* and *-stedt*). For example, *-ing* ends 9.4% of the training place names in Bayern, 0.3% elsewhere, and
 8.2% of the names generated for Bayern; *-dorf* is the control and is common everywhere.
 
 However, the model pulls the shares towards the national average, most strongly for small states:
@@ -230,8 +231,8 @@ However, the model pulls the shares towards the national average, most strongly 
 - *-weiler* ends 14.2% of the Saarland names but only 3.2% of the names generated for Saarland.
 - Saarland has 0.8% of all place names, so the one shared network gets few training updates for it.
 - Batches with every state equally often raised *-weiler* to 11.3%, but did not improve the validation
-  likelihood: Saarland's train NLL fell from 1.50 to 1.16 (memorization), and Bayern became worse. So the
-  default model stayed.
+  likelihood: Saarland's train NLL fell from 1.50 to 1.16 and its val NLL from 1.55 to 1.51, but the val NLL averaged
+  over states got worse (1.660 → 1.671, 256-unit models) and Bayern became worse. So the default model stayed.
 
 ### Other checks
 
@@ -348,8 +349,8 @@ accuracy from the name alone. For balanced accuracy it is only a reference point
   NLL.
 - **Small states:** the regional endings of small states are weakened (see Regional endings).
 - **Human evaluation:** single rater, 50 names, earlier model version.
-- **Reproducibility:** results were reproduced byte for byte on macOS (arm64); other hardware may differ in
-  the last digits.
+- **Reproducibility:** the v1.1 results were reproduced byte for byte on macOS (arm64); this was not repeated
+  for v1.2. Other hardware may differ in the last digits.
 
 ## Future work
 
@@ -367,7 +368,7 @@ Not tried in this project:
 - **Filtering city districts (PPLX) out of the place names.**
 - **Block size for first names with 3 seeds:** on the v1.2 data a single-seed comparison prefers 8 over 5
   characters (val NLL 2.3013 vs 2.3163, measured in the first selection step with 256 units and the default
-  weight decay, not with the final model), about one seed standard deviation (0.011 at 256 units); a 3-seed
+  weight decay, not with the final model), about 1.4 seed standard deviations (0.0106 at 256 units); a 3-seed
   comparison would settle it.
 - **Extra training data for place names, marked as such:** add other GeoNames place types, Austrian/Swiss
   place names and selected German words to the training split only, each row with a source label (real
@@ -404,8 +405,8 @@ python run_all.py
 - **Outputs:** tables go to `results/`, models to `checkpoints/`, website models to `web/models/`, README
   charts to `figures/`.
 - **Expected match:** with the package versions in `requirements.txt` the results should be identical to the
-  numbers in this file. A fresh clone in a new Python 3.12 virtual environment (macOS, arm64) reproduced
-  every file in `results/` byte for byte. Other hardware may differ in the last digits.
+  numbers in this file. For v1.1, a fresh clone in a new Python 3.12 virtual environment (macOS, arm64)
+  reproduced every file in `results/` byte for byte; this was not repeated for v1.2. Other hardware may differ in the last digits.
 
 **B) Start from freshly downloaded data:**
 
@@ -460,11 +461,11 @@ The notebooks only read `results/` and do not train anything:
 
 - **Data bug fixed:** in the Köln 2010–2018 file, capital letters such as Ö, Ç, É and Ä were broken in a way
   the repair did not cover ("í–mer" for "Ömer"), so 137 rows (304 newborns) were dropped; names such as Ömer
-  and Çağla were lost systematically. Also removed: the placeholder "ohne" (no first name) and Wikidata people
+  and Çağla were lost systematically. Also removed: the placeholders "ohne" (no first name) and "Baby" and Wikidata people
   with two different first given names.
 - **Settings unchanged:** the model settings stay those chosen in v1.1. The selection rules still run on the
   new data; only one would now choose differently (first names, block size 8 instead of 5 by 0.015 nats with
-  one seed, about one seed standard deviation), see Future work.
+  one seed, about 1.4 seed standard deviations at 256 units), see Future work.
 - **Sampling:** broken generated strings are now rejected and drawn again (see Training).
 - **Test set used again:** the test split was used once for v1.1 and a second time for this rerun, with the
   same settings. The new numbers measure the data fix, not a new round of tuning.

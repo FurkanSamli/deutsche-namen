@@ -71,7 +71,7 @@ options();                        // menu values: genders, periods, defaultPerio
 - `enoughData` is `false` when the data has fewer than 50 first names for this gender × period × state. The
   model extrapolates there, and the UI should say so.
 - Broken strings (a `-`, `'` or space at the start or end or twice in a row, or no end before 50 characters;
-  about 0.1–0.3% at temperature 1–1.2) are rejected and drawn again. `isClean()` in `model.js` uses the same
+  at most about 0.1% at temperature 1 and 0.1–0.3% at 1.2) are rejected and drawn again. `isClean()` in `model.js` uses the same
   rule as `is_clean()` in `src/mlp.py`.
 
 ```js

@@ -100,7 +100,7 @@ def sample_raw(model, itos, cond, n, temperature=1.0, generator=None, max_len=50
 # shape of every training name. The same rule is isClean() in web/model.js, so the evaluation
 # here and the website show the same kind of names.
 NAME_SHAPE = re.compile(r"[^-' ]+(?:[-' ][^-' ]+)*")
-MAX_ROUNDS = 20  # broken strings are ~0.1-0.3% at T = 1-1.2, so one extra round is almost always enough
+MAX_ROUNDS = 20  # broken strings are <= 0.1% at T = 1 and 0.1-0.3% at T = 1.2, so one extra round is almost always enough
 
 
 def is_clean(name, max_len=50):

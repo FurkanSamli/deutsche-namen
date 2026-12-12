@@ -93,7 +93,7 @@ function personCell({ gender, period, state } = {}) {
 }
 
 // One name; broken strings ("anna-", "a--b", cut off at the length limit) are rejected and redrawn
-// (~0.1-0.3% at temperature 1-1.2), like sample() in src/mlp.py.
+// (<= 0.1% at temperature 1, 0.1-0.3% at 1.2), like sample() in src/mlp.py.
 const MAX_TRIES = 20;
 function generate(task, labels, temperature) {
   const model = models[task];

@@ -24,7 +24,9 @@ place names). To predict the next character, a model looks at the last 5 charact
 conditions. Each character and each condition is turned into a short list of learned numbers (an
 *embedding*), and these go through one hidden layer of 512 units. The output is a probability for every
 possible next character. To generate a name, the model draws a character, appends it and repeats until it
-draws the end sign. Training makes the real names as likely as possible: it minimizes the *negative
+draws the end sign. Generated names with broken separators (a leading, trailing or double `-`, `'` or space) or
+hitting the length cap are rejected and redrawn (at most about 0.1% at temperature 1, 0.1–0.3% at 1.2); the
+likelihoods and "Woher?" are unaffected. Training makes the real names as likely as possible: it minimizes the *negative
 log-likelihood* (NLL), the average surprise per character, measured in *nats* (lower is better). The reverse
 direction needs no extra model, only Bayes' rule:
 
