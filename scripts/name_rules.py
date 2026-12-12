@@ -19,6 +19,12 @@ SHAPE = re.compile(r"[^\W\d_]+(?:[-' ][^\W\d_]+)*")
 ESCAPED = re.compile(r"<U\+([0-9A-Fa-f]{4,6})>")
 
 
+# The characters that the second byte (0x80-0xBF) of a two-byte UTF-8 character becomes when the
+# text is read as Windows-1252 (one per byte; the 5 undefined bytes as control characters, see to_byte).
+SECOND_BYTE = re.escape("".join(bytes([b]).decode("cp1252", errors="ignore") or chr(b)
+                                for b in range(0x80, 0xC0)))
+
+
 def to_byte(ch):
     """The byte that ch stands for in a UTF-8 text that was read as Windows-1252."""
     try:
@@ -40,8 +46,10 @@ def fix_mojibake(name):
     (the bytes are not valid UTF-8), so it stays unchanged.
     """
     # The same file also writes the first byte "Ã" (0xC3) as "í": "Leí³n" = "León".
-    # "í" followed by one of the symbols U+0080-U+00BF never occurs in a real name.
-    name = re.sub(r"í(?=[\u0080-¿])", "Ã", name)
+    # The second byte can be 0x80-0xBF. 0xA0-0xBF show as U+00A0-U+00BF; 0x80-0x9F show as
+    # the Windows-1252 symbols ("–" in "í–mer" = "Ömer", "‡" in "í‡aÄŸla" = "Çağla") or as
+    # control characters. "í" followed by any of these never occurs in a real name.
+    name = re.sub(f"í(?=[{SECOND_BYTE}])", "Ã", name)
 
     def repair(match):
         try:
