@@ -338,6 +338,10 @@ Not tried in this project:
 - **A discriminative model for the reverse direction:** the logistic regression check is already better
   than the generative model.
 - **Filtering city districts (PPLX) out of the place names.**
+- **More training data for place names:** labelled augmentation in train only (other GeoNames place types,
+  Austrian/Swiss place names, selected words), first a structure analysis of the names; accepted only if
+  the validation NLL improves beyond the seed noise and the C2ST and structure distribution do not get
+  worse.
 
 ## Quickstart / reproduce
 
