@@ -40,8 +40,8 @@ SUFFIX_LENGTHS = range(2, 6)
 MIN_SHARE = 0.01   # a typical suffix ends at least 1% of the state's training names ...
 MIN_LIFT = 3       # ... and is at least 3 times as common there as in the rest of Germany
 N_TOP_SUFFIXES = 3
-# Bundesländer that share a border (the village model merges Berlin into Brandenburg, Bremen into
-# Niedersachsen and Hamburg into Schleswig-Holstein)
+# Bundesländer that share a border. The village model has no Berlin, Hamburg or Bremen (their places are
+# city districts and are dropped in clean_geonames.py), so the city states are left out here.
 NEIGHBORS = {
     "Baden-Württemberg": ["Bayern", "Hessen", "Rheinland-Pfalz"],
     "Bayern": ["Baden-Württemberg", "Hessen", "Thüringen", "Sachsen"],

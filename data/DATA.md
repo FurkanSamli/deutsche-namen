@@ -65,7 +65,8 @@ header (the GeoNames `.txt` files have no header).
   2013–2025, via `scripts/fetch_cities.py`.
 - License: [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0)
   (dl-de/by-2-0). Attribution: "Statistisches Amt München, Vornamen von Neugeborenen, dl-de/by-2-0".
-  Changes: names cleaned and combined with the other sources; small counts ("4 oder weniger") set to 2.
+  Changes: names cleaned and combined with the other sources; small counts ("4 oder weniger", in 2025
+  "5 oder weniger") set to 2.
 
 | File | Size | Rows | SHA-256 |
 |---|---|---|---|

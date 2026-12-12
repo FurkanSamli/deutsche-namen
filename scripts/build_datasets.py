@@ -8,7 +8,7 @@ Frequency threshold: a name is kept if its TOTAL count over all sources and
 years is at least the threshold. This removes typos and one-off spellings. It
 is the same rule for every name, independent of where a name comes from.
 The thresholds below were chosen from the distribution this script prints:
-- First names >= 3: München stores its censored counts ("4 oder weniger") as 2,
+- First names >= 3: München stores its censored counts ("4 oder weniger", 2025 "5 oder weniger") as 2,
   so with a threshold of 2 every München name would pass automatically and the
   threshold would not filter München at all. With 3, a name must be seen more
   than once: e.g. in two München years, or in München and in another source.

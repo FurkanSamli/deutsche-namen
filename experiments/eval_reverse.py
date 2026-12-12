@@ -9,9 +9,11 @@ Bayes' rule with the trained conditional MLPs (src/reverse.py), on names of a he
   share among the states with data for that gender and period) are summed out. Unit: a (name, period) row.
   Main metric: balanced accuracy (mean recall over the periods). Also with 2010er and 2020er merged, as on
   the website (the model cannot separate them).
-Every metric is reported as majority baseline <-> model <-> oracle. The baseline always predicts the most
-frequent class(es) of the training data; the oracle predicts each name's most frequent class in the split
-itself, the best any method that only sees the name can do (one name, one prediction).
+Every metric is reported as majority baseline <-> model <-> majority oracle. The baseline always predicts the
+most frequent class(es) of the training data; the majority oracle predicts each name's most frequent class in
+the split itself. That is the best any method that only sees the name can do for top-1 accuracy (one name, one
+prediction); for balanced accuracy and "within 1 period" another choice per name can score higher, so there it
+is a reference point, not an upper bound. (The column is called "oracle" in the results.)
 Calibration (reliability table and ECE) uses the weighting that matches what the probability means:
 villages only names that exist in one state; surnames weighted by people; first names weighted so that every
 period has the same total weight (the prior is uniform), within a period by people.

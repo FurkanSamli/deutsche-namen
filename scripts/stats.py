@@ -101,7 +101,7 @@ def main():
     per_state = pd.DataFrame({
         "surname persons": surnames.groupby("state")["count"].sum(),
         "distinct surnames": surnames.groupby("state")["name"].nunique(),
-        "villages (merged)": villages.groupby("state").size(),
+        "villages": villages.groupby("state").size(),
     })
     print(per_state.fillna(0).astype(int).sort_values("surname persons").to_string())
 

@@ -34,7 +34,7 @@ GENDER = {"m": "m", "w": "f"}
 # "4 oder weniger" (2016-2019 misspelled "4 oder wenniger", 2025 "5 oder weniger")
 # instead of a number. These are ~87% of all München rows, so dropping them would
 # remove almost every rare name. We keep them with count 2, roughly the middle of
-# the range 1-4.
+# the range 1-4 (also for 2025, where the range is 1-5).
 CENSORED_COUNT = 2
 
 # Placeholders written in the name column for a child without a (known) first name: Köln and München
