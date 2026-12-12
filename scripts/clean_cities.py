@@ -37,12 +37,22 @@ GENDER = {"m": "m", "w": "f"}
 # the range 1-4.
 CENSORED_COUNT = 2
 
+# Placeholders written in the name column for a child without a (known) first name: Köln and München
+# use "ohne" (10 rows), Köln once "Baby". They pass is_valid_name, so they are removed by this list
+# (compared in lowercase). "unbekannt" does not occur yet but is the obvious next one.
+PLACEHOLDERS = {"ohne", "baby", "unbekannt"}
+
 
 def parse_count(value):
     """A count cell as a number; censored "N oder weniger" counts become CENSORED_COUNT, other text NaN."""
     if isinstance(value, str) and "oder we" in value:  # "4 oder weniger" / "4 oder wenniger" / "5 oder weniger"
         return CENSORED_COUNT
     return pd.to_numeric(value, errors="coerce")
+
+
+def is_placeholder(names):
+    """True for names like "ohne" or "Baby" that stand for a missing first name."""
+    return names.str.lower().isin(PLACEHOLDERS)
 
 
 def read_city_file(path):
@@ -80,6 +90,11 @@ def main():
     valid = complete & names["name"].map(is_valid_name)
     print(f"dropping {(~valid).sum()} broken rows, e.g. {names.loc[~valid, 'name'].unique()[:8].tolist()}")
     names = names[valid].astype({"year": int, "count": int})
+
+    placeholder = is_placeholder(names["name"])
+    print(f"dropping {placeholder.sum()} placeholder rows ({names.loc[placeholder, 'count'].sum()} babies): "
+          f"{sorted(names.loc[placeholder, 'name'].unique())}")
+    names = names[~placeholder]
 
     # A name can appear twice in one file (e.g. same name listed for two positions); sum them.
     names = names.groupby(["name", "gender", "year", "state", "city"], as_index=False)["count"].sum()
